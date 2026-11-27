@@ -67,7 +67,7 @@ public final class SeatEntity extends Entity {
         var state=level().getBlockState(anchor());
         Entity passenger=getFirstPassenger();
         if(anchorBlock==null || !state.is(anchorBlock) || !(anchorBlock instanceof SittableBlock block) || !block.isSittable(state)
-                || state.getValue(BlockStateProperties.HORIZONTAL_FACING)!=facing
+                || block.seatFacing(state)!=facing
                 || !(passenger instanceof Player player) || !player.isAlive() || player.isSpectator() || player.isRemoved()) {
             ejectPassengers(); discard();
         }
@@ -89,8 +89,9 @@ public final class SeatEntity extends Entity {
     }
 
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        Direction direction=level().getBlockState(anchor()).hasProperty(BlockStateProperties.HORIZONTAL_FACING)
-                ? level().getBlockState(anchor()).getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.fromYRot(getYRot());
+        var state=level().getBlockState(anchor());
+        Direction direction=state.getBlock() instanceof SittableBlock block && block.isSittable(state)
+                ? block.seatFacing(state) : state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.fromYRot(getYRot()));
         Vec3 exit=safeExit(level(),anchor(),direction,passenger);
         return exit!=null ? exit : super.getDismountLocationForPassenger(passenger);
     }

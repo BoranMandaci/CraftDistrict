@@ -1,0 +1,234 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "craftdistrict:block/particles/particle_blue_gray",
+    "arcade": "craftdistrict:block/game/arcade_and_hobby",
+    "pad_arrows": "craftdistrict:block/game/dance_pad_arrows"
+  },
+  "elements": [
+    {
+      "name": "Rubber platform skirt",
+      "from": [1.02, 0.0, 0.28],
+      "to": [16, 0.39, 16],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [0.5, 0.03125, 0.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [0.03125, 0.03125, 0.66292, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [0.03125, 0.03125, 0.5, 0.66292]},
+        "down": {"texture": "#arcade", "uv": [0.03125, 0.33708, 0.5, 0.96875]}
+      }
+    },
+    {
+      "name": "Continuous platform underframe",
+      "from": [1.2, 0.39, 0.379],
+      "to": [16, 1.28, 16],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [2.5, 0.03125, 2.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.661617, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.5, 0.661617]},
+        "down": {"texture": "#arcade", "uv": [1.03125, 0.338383, 1.5, 0.96875]}
+      }
+    },
+    {
+      "name": "Left stainless platform rim",
+      "from": [1.24, 1.28, 0.489],
+      "to": [2.85, 1.68, 16],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.699244, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [3.300756, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [4.03125, 0.03125, 4.96875, 0.699244]}
+      }
+    },
+    {
+      "name": "Frontal rubber-edged threshold",
+      "from": [2.85, 1.28, 0.489],
+      "to": [16, 1.68, 1.314],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [2.5, 0.03125, 2.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.5, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [4.03125, 0.03125, 4.5, 0.96875]}
+      }
+    },
+    {
+      "name": "Pad separator underlay",
+      "from": [2.85, 1.28, 1.314],
+      "to": [16, 1.47, 16],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [1.5, 0.03125, 1.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.688628, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.5, 0.688628]}
+      }
+    },
+    {
+      "name": "Brushed corner dance plate",
+      "from": [2.94, 1.47, 1.413],
+      "to": [11.52, 1.68, 8.233],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [2.03125, 9.03125, 3.96875, 10.96875]}
+      }
+    },
+    {
+      "name": "Directional dance step",
+      "from": [11.65, 1.47, 1.413],
+      "to": [16, 1.68, 8.233],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.493444, 0.03125, 3.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.506556, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#pad_arrows", "uv": [1.125, 1.625, 4.04021, 6.375]}
+      }
+    },
+    {
+      "name": "Directional dance step",
+      "from": [2.94, 1.47, 8.365],
+      "to": [11.52, 1.68, 15.185],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#pad_arrows", "uv": [9.125, 9.625, 14.875, 14.375]}
+      }
+    },
+    {
+      "name": "Center dance plate",
+      "from": [11.65, 1.47, 8.365],
+      "to": [16, 1.68, 15.185],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.493444, 0.03125, 3.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.506556, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [4.03125, 9.03125, 5.013549, 10.96875]}
+      }
+    },
+    {
+      "name": "Brushed corner dance plate",
+      "from": [2.94, 1.47, 15.317],
+      "to": [11.52, 1.68, 16],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.125137, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [3.874863, 0.03125, 3.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [2.03125, 9.03125, 3.96875, 9.225284]}
+      }
+    },
+    {
+      "name": "Directional dance step",
+      "from": [11.65, 1.47, 15.317],
+      "to": [16, 1.68, 16],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [3.493444, 0.03125, 3.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.125137, 0.96875]},
+        "up": {"texture": "#pad_arrows", "uv": [1.125, 9.625, 4.04021, 10.100696]}
+      }
+    },
+    {
+      "name": "Platform rail mounting shoe",
+      "from": [3.26, 1.68, 1.22],
+      "to": [4.42, 2.14, 2.72],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]}
+      }
+    },
+    {
+      "name": "Painted rear safety post",
+      "from": [3.4, 2.14, 1.55],
+      "to": [4.28, 11.81, 2.39],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [11.03125, 0.03125, 11.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "west": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "east": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "up": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]}
+      }
+    },
+    {
+      "name": "Angled handrail shoulder",
+      "from": [3.44, 11.25, 1.53],
+      "to": [4.24, 12.45, 2.41],
+      "rotation": {"origin": [3.84, 11.55, 1.97], "axis": "z", "angle": -22.5, "rescale": false},
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "south": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "west": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "east": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "up": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "down": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]}
+      }
+    },
+    {
+      "name": "Platform rail mounting shoe",
+      "from": [11.13, 1.68, 1.22],
+      "to": [12.29, 2.14, 2.72],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [6.03125, 0.03125, 6.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [3.03125, 0.03125, 3.96875, 0.96875]}
+      }
+    },
+    {
+      "name": "Painted rear safety post",
+      "from": [11.27, 2.14, 1.55],
+      "to": [12.15, 11.81, 2.39],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [11.03125, 0.03125, 11.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "west": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "east": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "up": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]}
+      }
+    },
+    {
+      "name": "Angled handrail shoulder",
+      "from": [11.31, 11.25, 1.53],
+      "to": [12.11, 12.45, 2.41],
+      "rotation": {"origin": [11.71, 11.55, 1.97], "axis": "z", "angle": 22.5, "rescale": false},
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "south": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "west": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "east": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]},
+        "up": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "down": {"texture": "#arcade", "uv": [0.03125, 1.03125, 0.96875, 1.96875]}
+      }
+    },
+    {
+      "name": "Rear support handle",
+      "from": [4.03, 11.87, 1.49],
+      "to": [11.52, 12.68, 2.45],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "south": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "west": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "east": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]},
+        "up": {"texture": "#arcade", "uv": [12.03125, 1.03125, 12.96875, 1.96875]},
+        "down": {"texture": "#arcade", "uv": [1.03125, 1.03125, 1.96875, 1.96875]}
+      }
+    },
+    {
+      "name": "Rubber grip over rear support",
+      "from": [6.105, 11.82, 1.4],
+      "to": [9.445, 12.73, 2.54],
+      "faces": {
+        "north": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.96875, 0.96875]},
+        "south": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.96875, 0.96875]},
+        "west": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.96875, 0.96875]},
+        "east": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.96875, 0.96875]},
+        "up": {"texture": "#arcade", "uv": [2.03125, 0.03125, 2.96875, 0.96875]},
+        "down": {"texture": "#arcade", "uv": [1.03125, 0.03125, 1.96875, 0.96875]}
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -122,13 +122,15 @@ public final class CraftDistrictClient {
                     CraftDistrictBlocks.Sports.ARROW_RACK.get(), CraftDistrictBlocks.Sports.GOLF_HOLE_FLAG.get(),
                     CraftDistrictBlocks.Sports.BICYCLE.get(), CraftDistrictBlocks.Game.FOOSBALL_TABLE.get(), CraftDistrictBlocks.Game.BILLIARD_TABLE.get(),
                     CraftDistrictBlocks.Game.TABLE_TENNIS_TABLE.get(), CraftDistrictBlocks.Game.DART_BOARD.get(),
-                    CraftDistrictBlocks.Game.FOUR_IN_A_ROW.get());
+                    CraftDistrictBlocks.Game.FOUR_IN_A_ROW.get(), CraftDistrictBlocks.Game.CLAW_MACHINE.get(),
+                    CraftDistrictBlocks.Game.GAMING_PC_TOWER.get());
             RenderTypeRegistry.register(RenderType.translucent(), CraftDistrictBlocks.Police.ONE_WAY_OBSERVATION_GLASS.get(),
                     CraftDistrictBlocks.Police.ONE_WAY_GLASS_BLOCK.get(), CraftDistrictBlocks.Hospital.IV_STAND.get(),
                     CraftDistrictBlocks.Hospital.MAMMOGRAPHY_MACHINE.get(), CraftDistrictBlocks.Hospital.INCUBATOR.get(),
                     CraftDistrictBlocks.Hotel.SHOWER_ENCLOSURE.get(), CraftDistrictBlocks.Hotel.FIXED_SHOWER_GLASS.get(),
                     CraftDistrictBlocks.Hotel.WASHING_MACHINE.get(), CraftDistrictBlocks.Hotel.DRYER.get(),
-                    CraftDistrictBlocks.Hotel.JACUZZI.get(), CraftDistrictBlocks.Hotel.POOL_WATERFALL.get());
+                    CraftDistrictBlocks.Hotel.JACUZZI.get(), CraftDistrictBlocks.Hotel.POOL_WATERFALL.get(),
+                    CraftDistrictBlocks.Game.COIN_PUSHER_MACHINE.get());
         });
     }
 }

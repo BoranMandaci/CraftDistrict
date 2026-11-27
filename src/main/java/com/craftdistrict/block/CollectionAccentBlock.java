@@ -21,13 +21,15 @@ import java.util.Locale;
 public final class CollectionAccentBlock extends RotatableDecorationBlock {
     public enum Design implements StringRepresentable {
         NOTICE_BOARD, POST_IT_NOTES, FIRE_HYDRANT, BILLIARD_CUE_RACK, DART_BOARD,
-        CHESS_BOARD, CHECKERS_BOARD, BACKGAMMON_BOARD, JENGA_TOWER, FOUR_IN_A_ROW, DOMINO_SET;
+        CHESS_BOARD, CHECKERS_BOARD, BACKGAMMON_BOARD, JENGA_TOWER, FOUR_IN_A_ROW, DOMINO_SET,
+        PLAYSTATION_4, PLAYSTATION_5, XBOX_SERIES_X, VR_HEADSET, NINTENDO_SWITCH, GAMING_PC_TOWER, GAMING_PC_SETUP;
 
         boolean wallMounted() {
             return switch (this) {
                 case NOTICE_BOARD, POST_IT_NOTES, BILLIARD_CUE_RACK, DART_BOARD -> true;
                 case FIRE_HYDRANT, CHESS_BOARD, CHECKERS_BOARD, BACKGAMMON_BOARD,
-                        JENGA_TOWER, FOUR_IN_A_ROW, DOMINO_SET -> false;
+                        JENGA_TOWER, FOUR_IN_A_ROW, DOMINO_SET, PLAYSTATION_4, PLAYSTATION_5,
+                        XBOX_SERIES_X, VR_HEADSET, NINTENDO_SWITCH, GAMING_PC_TOWER, GAMING_PC_SETUP -> false;
             };
         }
 
@@ -76,7 +78,35 @@ public final class CollectionAccentBlock extends RotatableDecorationBlock {
             RestaurantKitchenBlock.rotations(Shapes.or(
                     box(2.35, 0, 4.07, 3.65, .35, 9.61), box(3.14, 0, 2.60, 11.58, .35, 3.90),
                     box(11.82, 0, 3.40, 13.12, .35, 8.93), box(5.25, 0, 9.38, 7.99, .35, 11.70),
-                    box(8.96, 0, 10.12, 11.28, .70, 12.86)))
+                    box(8.96, 0, 10.12, 11.28, .70, 12.86))),
+            // Game Collection hardware, with separate low shapes for the accessories.
+            RestaurantKitchenBlock.rotations(Shapes.or(
+                    box(1.50, 0, 5.62, 14.50, 2.48, 14.29), box(4.83, 0, 1.49, 10.57, 1.63, 5.01))),
+            RestaurantKitchenBlock.rotations(Shapes.or(
+                    box(6.59, 0, 5.07, 12.95, .59, 13.91), box(6.93, .59, 6.10, 12.61, 12.80, 13.73),
+                    box(6.60, 12.80, 6.06, 12.94, 13.76, 13.73),
+                    box(6.03, 13.76, 6.06, 7.42, 15.22, 13.72), box(12.12, 13.76, 6.06, 13.51, 15.22, 13.72),
+                    box(2.55, 0, 1.20, 8.49, 1.63, 4.97))),
+            RestaurantKitchenBlock.rotations(Shapes.or(
+                    box(6.64, 0, 6.53, 13.32, 13.78, 13.23), box(3.07, 0, 1.69, 8.73, 1.63, 5.12))),
+            RestaurantKitchenBlock.rotations(Shapes.or(
+                    box(4.07, 0, 5.97, 11.93, 4.34, 10.66),
+                    box(4.38, 2.22, 10.66, 5.41, 3.36, 13.64), box(10.59, 2.22, 10.66, 11.62, 3.36, 13.64),
+                    box(4.50, 2.26, 13.64, 11.50, 3.40, 14.40), box(7.46, 3.40, 9.40, 8.54, 5.19, 14.20),
+                    box(7.49, 2.81, 13.38, 8.51, 3.40, 14.20),
+                    box(1.74, 0, 2.46, 4.14, 3.83, 4.83), box(11.86, 0, 2.46, 14.26, 3.83, 4.83))),
+            RestaurantKitchenBlock.rotations(Shapes.or(
+                    box(4.31, 0, 5.02, 11.69, .79, 10.98),
+                    box(2.09, 0, 5.06, 4.31, 1.12, 11.11), box(11.69, 0, 5.06, 13.91, 1.12, 11.11))),
+            RestaurantKitchenBlock.rotations(box(4.54, 0, 3.21, 11.46, 15.94, 12.86)),
+            RestaurantKitchenBlock.rotations(Shapes.or(
+                    box(7.80, 0, 7.58, 13.59, .40, 11.91), box(9.67, .40, 8.98, 11.73, 7.96, 10.83),
+                    box(6.00, 5.78, 8.12, 15.38, 12.29, 9.50),
+                    box(1.38, 0, 8.02, 4.63, .35, 11.34), box(2.02, .35, 8.67, 3.90, 7.99, 10.53),
+                    box(.81, 5.92, 7.66, 2.35, 13.92, 9.49), box(2.35, 5.92, 8.08, 3.90, 13.92, 10.13),
+                    box(3.90, 5.92, 8.70, 5.46, 13.92, 10.46),
+                    box(5.06, 0, 1.17, 14.80, .78, 5.45), box(.78, 0, 1.28, 4.65, .14, 6.19),
+                    box(1.47, .14, 2.09, 3.97, 1.13, 5.53)))
     };
     private final Design design;
 

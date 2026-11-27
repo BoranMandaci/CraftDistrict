@@ -90,6 +90,7 @@ import com.craftdistrict.block.BasketballHoopBlock;
 import com.craftdistrict.block.SportsNetBlock;
 import com.craftdistrict.block.SportsPostBlock;
 import com.craftdistrict.block.GymEquipmentBlock;
+import com.craftdistrict.block.GameFixtureBlock;
 import com.craftdistrict.block.GameTableBlock;
 import com.craftdistrict.block.BilliardCueRackBlock;
 import com.craftdistrict.block.BoardGameShelfBlock;
@@ -537,6 +538,36 @@ public final class CraftDistrictBlocks {
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.FOUR_IN_A_ROW, properties().strength(.95F)));
         public static final RegistrySupplier<CollectionAccentBlock> DOMINO_SET = register("domino_set",
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.DOMINO_SET, properties().strength(.55F).sound(SoundType.STONE)));
+        public static final RegistrySupplier<GameFixtureBlock.Cabinet> CLAW_MACHINE = register("claw_machine",
+                () -> new GameFixtureBlock.Cabinet(GameFixtureBlock.Cabinet.Design.CLAW, properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<GameFixtureBlock.Racing> RACING_ARCADE_MACHINE = register("racing_arcade_machine",
+                () -> new GameFixtureBlock.Racing(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<GameFixtureBlock.Dance> DANCE_ARCADE_MACHINE = register("dance_arcade_machine",
+                () -> new GameFixtureBlock.Dance(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<GameFixtureBlock.Cabinet> COIN_PUSHER_MACHINE = register("coin_pusher_machine",
+                () -> new GameFixtureBlock.Cabinet(GameFixtureBlock.Cabinet.Design.COIN_PUSHER, properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<GameFixtureBlock.Table> SHUFFLEBOARD_TABLE = register("shuffleboard_table",
+                () -> new GameFixtureBlock.Table(GameFixtureBlock.Table.Design.SHUFFLEBOARD, properties()));
+        public static final RegistrySupplier<GameFixtureBlock.Table> TABLETOP_RPG_TABLE = register("tabletop_rpg_table",
+                () -> new GameFixtureBlock.Table(GameFixtureBlock.Table.Design.TABLETOP_RPG, properties()));
+        public static final RegistrySupplier<CollectionAccentBlock> PLAYSTATION_4 = register("playstation_4",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.PLAYSTATION_4, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> PLAYSTATION_5 = register("playstation_5",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.PLAYSTATION_5, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> XBOX_SERIES_X = register("xbox_series_x",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.XBOX_SERIES_X, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> VR_HEADSET = register("vr_headset",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.VR_HEADSET, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> NINTENDO_SWITCH = register("nintendo_switch",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.NINTENDO_SWITCH, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> GAMING_PC_TOWER = register("gaming_pc_tower",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.GAMING_PC_TOWER, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> GAMING_PC_SETUP = register("gaming_pc_setup",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.GAMING_PC_SETUP, hardwareProperties()));
+
+        private static BlockBehaviour.Properties hardwareProperties() {
+            return properties().strength(1.05F).sound(SoundType.METAL);
+        }
 
         private static BlockBehaviour.Properties properties() {
             return BlockBehaviour.Properties.of().strength(1.9F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK);

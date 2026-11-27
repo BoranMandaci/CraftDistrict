@@ -647,7 +647,20 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Game.JENGA_TOWER,
             CraftDistrictBlocks.Game.BOARD_GAME_SHELF,
             CraftDistrictBlocks.Game.FOUR_IN_A_ROW,
-            CraftDistrictBlocks.Game.DOMINO_SET);
+            CraftDistrictBlocks.Game.DOMINO_SET,
+            CraftDistrictBlocks.Game.CLAW_MACHINE,
+            CraftDistrictBlocks.Game.RACING_ARCADE_MACHINE,
+            CraftDistrictBlocks.Game.DANCE_ARCADE_MACHINE,
+            CraftDistrictBlocks.Game.COIN_PUSHER_MACHINE,
+            CraftDistrictBlocks.Game.SHUFFLEBOARD_TABLE,
+            CraftDistrictBlocks.Game.TABLETOP_RPG_TABLE,
+            CraftDistrictBlocks.Game.PLAYSTATION_4,
+            CraftDistrictBlocks.Game.PLAYSTATION_5,
+            CraftDistrictBlocks.Game.XBOX_SERIES_X,
+            CraftDistrictBlocks.Game.VR_HEADSET,
+            CraftDistrictBlocks.Game.NINTENDO_SWITCH,
+            CraftDistrictBlocks.Game.GAMING_PC_TOWER,
+            CraftDistrictBlocks.Game.GAMING_PC_SETUP);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

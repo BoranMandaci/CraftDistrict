@@ -12,7 +12,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -30,7 +29,7 @@ public final class Seating {
                 BlockState state=player.level().getBlockState(pos);
                 if(!(state.getBlock() instanceof SittableBlock block) || !block.isSittable(state)
                         || player.level().noCollision(player,player.getBoundingBox())) continue;
-                Vec3 exit=SeatEntity.safeExit(player.level(),pos,state.getValue(BlockStateProperties.HORIZONTAL_FACING),player);
+                Vec3 exit=SeatEntity.safeExit(player.level(),pos,block.seatFacing(state),player);
                 if(exit!=null) {
                     player.setPos(exit.x,exit.y,exit.z);
                     player.connection.teleport(exit.x,exit.y,exit.z,player.getYRot(),player.getXRot());
@@ -55,7 +54,7 @@ public final class Seating {
             if(seat.isVehicle()) return InteractionResult.CONSUME;
             seat.discard();
         }
-        Direction facing=state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        Direction facing=block.seatFacing(state);
         double x=pos.getX()+.5+facing.getStepX()*block.forwardOffset();
         double z=pos.getZ()+.5+facing.getStepZ()*block.forwardOffset();
         double top=pos.getY()+block.seatHeight();
