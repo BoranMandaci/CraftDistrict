@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#trough",
+    "wood": "craftdistrict:block/game/bowling/lane_wood",
+    "trough": "craftdistrict:block/game/bowling/gutter"
+  },
+  "elements": [
+    {
+      "name": "Half-width maple lane", "from": [8, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "up": {"texture": "#wood", "uv": [8, 0, 16, 16], "cullface": "up"},
+        "down": {"texture": "#wood", "uv": [8, 0, 16, 16], "cullface": "down"},
+        "east": {"texture": "#wood", "uv": [0, 0, 16, 16], "cullface": "east"},
+        "north": {"texture": "#wood", "uv": [0, 0, 8, 16], "cullface": "north"},
+        "south": {"texture": "#wood", "uv": [8, 0, 16, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Outer gutter wall", "from": [0, 0, 0], "to": [1.125, 15.25, 16],
+      "faces": {
+        "west": {"texture": "#trough", "uv": [0, 0.75, 16, 16], "cullface": "west"}
+      }
+    },
+    {
+      "name": "Gutter underside", "from": [0, 0, 0], "to": [8, 11.375, 16],
+      "faces": {
+        "down": {"texture": "#trough", "uv": [0, 0, 8, 16], "cullface": "down"}
+      }
+    },
+    {
+      "name": "Wood bordering the trough", "from": [8, 15.25, 0], "to": [16, 16, 16],
+      "faces": {
+        "west": {"texture": "#wood", "uv": [0, 0, 16, 0.75]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [0, 0, 0], "to": [1.125, 15.25, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [0, 0, 1.125, 16]},
+        "north": {"texture": "#trough", "uv": [14.875, 0.75, 16, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [0, 0.75, 1.125, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Inner slope of trough", "from": [0, 13.75, 0], "to": [1.125, 15.25, 16],
+      "faces": {
+        "east": {"texture": "#trough", "uv": [0, 0.75, 16, 2.25]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [1.125, 0, 0], "to": [2.25, 13.75, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [1.125, 0, 2.25, 16]},
+        "north": {"texture": "#trough", "uv": [13.75, 2.25, 14.875, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [1.125, 2.25, 2.25, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Inner slope of trough", "from": [1.125, 12.25, 0], "to": [2.25, 13.75, 16],
+      "faces": {
+        "east": {"texture": "#trough", "uv": [0, 2.25, 16, 3.75]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [2.25, 0, 0], "to": [3.375, 12.25, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [2.25, 0, 3.375, 16]},
+        "north": {"texture": "#trough", "uv": [12.625, 3.75, 13.75, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [2.25, 3.75, 3.375, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Inner slope of trough", "from": [2.25, 11.375, 0], "to": [3.375, 12.25, 16],
+      "faces": {
+        "east": {"texture": "#trough", "uv": [0, 3.75, 16, 4.625]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [3.375, 0, 0], "to": [4.625, 11.375, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [3.375, 0, 4.625, 16]},
+        "north": {"texture": "#trough", "uv": [11.375, 4.625, 12.625, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [3.375, 4.625, 4.625, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Inner slope of trough", "from": [4.625, 11.375, 0], "to": [5.75, 12.25, 16],
+      "faces": {
+        "west": {"texture": "#trough", "uv": [0, 3.75, 16, 4.625]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [4.625, 0, 0], "to": [5.75, 12.25, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [4.625, 0, 5.75, 16]},
+        "north": {"texture": "#trough", "uv": [10.25, 3.75, 11.375, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [4.625, 3.75, 5.75, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Inner slope of trough", "from": [5.75, 12.25, 0], "to": [6.875, 13.75, 16],
+      "faces": {
+        "west": {"texture": "#trough", "uv": [0, 2.25, 16, 3.75]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [5.75, 0, 0], "to": [6.875, 13.75, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [5.75, 0, 6.875, 16]},
+        "north": {"texture": "#trough", "uv": [9.125, 2.25, 10.25, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [5.75, 2.25, 6.875, 16], "cullface": "south"}
+      }
+    },
+    {
+      "name": "Inner slope of trough", "from": [6.875, 13.75, 0], "to": [8, 15.25, 16],
+      "faces": {
+        "west": {"texture": "#trough", "uv": [0, 0.75, 16, 2.25]}
+      }
+    },
+    {
+      "name": "Profile of recessed trough", "from": [6.875, 0, 0], "to": [8, 15.25, 16],
+      "faces": {
+        "up": {"texture": "#trough", "uv": [6.875, 0, 8, 16]},
+        "north": {"texture": "#trough", "uv": [8, 0.75, 9.125, 16], "cullface": "north"},
+        "south": {"texture": "#trough", "uv": [6.875, 0.75, 8, 16], "cullface": "south"}
+      }
+    }
+  ]
+}

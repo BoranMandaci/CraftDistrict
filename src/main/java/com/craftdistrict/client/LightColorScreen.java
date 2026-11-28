@@ -40,6 +40,15 @@ public final class LightColorScreen extends AbstractContainerScreen<LightColorMe
     private static Component modeName(LightMode mode) { return text("mode." + mode.key()); }
     private static Component effectName(LightEffect effect) { return text("effect." + effect.getSerializedName()); }
 
+    private Component colorHint() {
+        var player = minecraft == null ? null : minecraft.player;
+        boolean creative = player != null && player.getAbilities().instabuild;
+        if (menu.tablecloth()) return menu.colorMessage(creative ? "hint_creative" : "hint");
+        if (creative) return menu.colorMessage("hint_creative");
+        if (player != null && menu.requiredDyes() > 1) return text("hint.group", menu.requiredDyes());
+        return paletteText("hint");
+    }
+
     @Override protected void init() {
         if (menu.colorOnly()) tab = Tab.COLOR;
         int longest = 0;
@@ -123,16 +132,11 @@ public final class LightColorScreen extends AbstractContainerScreen<LightColorMe
             case MISSING_DYE -> menu.requiredDyes() > 1
                     ? text("missing_dyes", menu.requiredDyes(), colorNames[Math.max(0, menu.requestedColor())])
                     : paletteText("missing_dye", colorNames[Math.max(0, menu.requestedColor())]);
-            case STALE -> menu.tablecloth() ? Component.translatable("screen.craftdistrict.tablecloth_color.stale")
-                    : menu.colorOnly() ? Component.translatable("screen.craftdistrict.bedding_color.stale") : paletteText("stale");
+            case STALE -> menu.colorMessage("stale");
             case READY -> switch (tab) {
                 case MODE -> text("hint.mode");
                 case EFFECT -> text("hint.effect");
-                case COLOR -> menu.tablecloth() ? Component.translatable("screen.craftdistrict.tablecloth_color."
-                        + (minecraft != null && minecraft.player != null && minecraft.player.getAbilities().instabuild ? "hint_creative" : "hint"))
-                        : menu.requiredDyes() > 1 && minecraft != null && minecraft.player != null && !minecraft.player.getAbilities().instabuild
-                        ? text("hint.group", menu.requiredDyes()) : minecraft != null && minecraft.player != null && minecraft.player.getAbilities().instabuild
-                        ? menu.colorOnly() ? Component.translatable("screen.craftdistrict.bedding_color.hint_creative") : paletteText("hint_creative") : paletteText("hint");
+                case COLOR -> colorHint();
             };
         };
         if (tab == Tab.MODE && menu.selectedMode() != LightMode.MANUAL) {

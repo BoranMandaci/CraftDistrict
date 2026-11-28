@@ -97,6 +97,10 @@ import com.craftdistrict.block.GymEquipmentBlock;
 import com.craftdistrict.block.GameFixtureBlock;
 import com.craftdistrict.block.GameTableBlock;
 import com.craftdistrict.block.BilliardCueRackBlock;
+import com.craftdistrict.block.BowlingBallBlock;
+import com.craftdistrict.block.BowlingBallReturnBlock;
+import com.craftdistrict.block.BowlingPinsBlock;
+import com.craftdistrict.block.BowlingSurfaceBlock;
 import com.craftdistrict.block.BoardGameShelfBlock;
 import com.craftdistrict.block.GymFloorPropBlock;
 import com.craftdistrict.block.GymLockersBlock;
@@ -589,6 +593,18 @@ public final class CraftDistrictBlocks {
                 () -> new GameFixtureBlock.CardTable(properties()));
         public static final RegistrySupplier<ClassicArcadeBlock> CLASSIC_ARCADE_MACHINE = register("classic_arcade_machine",
                 () -> new ClassicArcadeBlock(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<BowlingBallBlock> BOWLING_BALL = register("bowling_ball",
+                () -> new BowlingBallBlock(properties().strength(.65F).sound(SoundType.STONE)));
+        public static final RegistrySupplier<BowlingPinsBlock> BOWLING_PINS = register("bowling_pins",
+                () -> new BowlingPinsBlock(properties().strength(.8F)));
+        public static final RegistrySupplier<BowlingBallReturnBlock> BOWLING_BALL_RETURN = register("bowling_ball_return",
+                () -> new BowlingBallReturnBlock(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<OfficeBookshelfBlock> BOWLING_SHOE_RACK = register("bowling_shoe_rack",
+                () -> new OfficeBookshelfBlock(properties()));
+        public static final RegistrySupplier<BowlingSurfaceBlock> BOWLING_LANE = register("bowling_lane",
+                () -> new BowlingSurfaceBlock(false, BlockBehaviour.Properties.of().strength(1.7F).sound(SoundType.WOOD)));
+        public static final RegistrySupplier<BowlingSurfaceBlock> BOWLING_GUTTER = register("bowling_gutter",
+                () -> new BowlingSurfaceBlock(true, BlockBehaviour.Properties.of().strength(1.7F).sound(SoundType.METAL)));
 
         private static BlockBehaviour.Properties hardwareProperties() {
             return properties().strength(1.05F).sound(SoundType.METAL);

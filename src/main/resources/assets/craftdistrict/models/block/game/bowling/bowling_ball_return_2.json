@@ -1,0 +1,231 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "craftdistrict:block/particles/particle_metal",
+    "equipment": "craftdistrict:block/game/bowling/equipment"
+  },
+  "elements": [
+    {
+      "name": "Left ball rail", "from": [5.96, 4.38, 0], "to": [6.65, 4.97, 6.45],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [12.0625, 0.0625, 13.9375, 0.40539]},
+        "up": {"texture": "#equipment", "uv": [12.0625, 1.59461, 13.9375, 1.9375]},
+        "south": {"texture": "#equipment", "uv": [12.0625, 0.0625, 13.9375, 1.9375]},
+        "west": {"texture": "#equipment", "uv": [13.59461, 0.0625, 13.9375, 1.9375]},
+        "east": {"texture": "#equipment", "uv": [12.0625, 0.0625, 12.40539, 1.9375]}
+      }
+    },
+    {
+      "name": "Right ball rail", "from": [9.35, 4.38, 0], "to": [10.04, 4.97, 6.45],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [12.0625, 0.0625, 13.9375, 0.40539]},
+        "up": {"texture": "#equipment", "uv": [12.0625, 1.59461, 13.9375, 1.9375]},
+        "south": {"texture": "#equipment", "uv": [12.0625, 0.0625, 13.9375, 1.9375]},
+        "west": {"texture": "#equipment", "uv": [13.59461, 0.0625, 13.9375, 1.9375]},
+        "east": {"texture": "#equipment", "uv": [12.0625, 0.0625, 12.40539, 1.9375]}
+      }
+    },
+    {
+      "name": "Ball return foot", "from": [1.25, 0, 0], "to": [14.75, 0.57, 14.95],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [10.0625, 0.0625, 11.9375, 1.77695], "cullface": "down"},
+        "south": {"texture": "#equipment", "uv": [10.0625, 0.0625, 11.9375, 1.9375]},
+        "west": {"texture": "#equipment", "uv": [10.22305, 0.0625, 11.9375, 1.9375]},
+        "east": {"texture": "#equipment", "uv": [10.0625, 0.0625, 11.77695, 1.9375]}
+      }
+    },
+    {
+      "name": "Return plinth", "from": [1.25, 0.57, 0], "to": [14.75, 3.76, 14.95],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [0.0625, 2.22305, 1.9375, 3.9375]},
+        "south": {"texture": "#equipment", "uv": [0.0625, 2.0625, 1.9375, 3.9375]},
+        "west": {"texture": "#equipment", "uv": [4.22305, 2.0625, 5.9375, 3.9375]},
+        "east": {"texture": "#equipment", "uv": [4.0625, 2.0625, 5.77695, 3.9375]}
+      }
+    },
+    {
+      "name": "Left hood wall", "from": [1.37, 3.76, 0], "to": [4.02, 9.6, 14.54],
+      "faces": {
+        "south": {"texture": "#equipment", "uv": [4.0625, 2.0625, 5.9375, 3.9375]},
+        "west": {"texture": "#equipment", "uv": [4.1626, 2.0625, 5.9375, 3.9375]},
+        "east": {"texture": "#equipment", "uv": [14.0625, 0.0625, 15.8374, 1.9375]}
+      }
+    },
+    {
+      "name": "Right hood wall", "from": [11.98, 3.76, 0], "to": [14.63, 9.6, 14.54],
+      "faces": {
+        "south": {"texture": "#equipment", "uv": [4.0625, 2.0625, 5.9375, 3.9375]},
+        "west": {"texture": "#equipment", "uv": [14.1626, 0.0625, 15.9375, 1.9375]},
+        "east": {"texture": "#equipment", "uv": [4.0625, 2.0625, 5.8374, 3.9375]}
+      }
+    },
+    {
+      "name": "Back of the return chute", "from": [4.02, 3.76, 12], "to": [11.98, 9.6, 14.54],
+      "faces": {
+        "north": {"texture": "#equipment", "uv": [14.0625, 0.0625, 15.9375, 1.9375]},
+        "south": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]}
+      }
+    },
+    {
+      "name": "Return chute floor", "from": [4.02, 3.76, 0.1], "to": [11.98, 4.28, 12],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [14.0625, 0.0625, 15.9375, 1.9375]},
+        "north": {"texture": "#equipment", "uv": [14.0625, 0.0625, 15.9375, 1.9375]}
+      }
+    },
+    {
+      "name": "Hood crown lip", "from": [1.37, 9.6, 0], "to": [14.63, 10.56, 14.54],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [14.0625, 0.0625, 15.9375, 1.8374]},
+        "up": {"texture": "#equipment", "uv": [2.0625, 2.1626, 3.9375, 3.9375]},
+        "south": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]},
+        "west": {"texture": "#equipment", "uv": [2.1626, 2.0625, 3.9375, 3.9375]},
+        "east": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.8374, 3.9375]}
+      }
+    },
+    {
+      "name": "Hood curve", "from": [1.93, 10.56, 0], "to": [14.07, 11.49, 14.04],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [2.0625, 2.08623, 3.9375, 3.9375]},
+        "south": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]},
+        "west": {"texture": "#equipment", "uv": [2.08623, 2.0625, 3.9375, 3.9375]},
+        "east": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.91377, 3.9375]}
+      }
+    },
+    {
+      "name": "Hood crown", "from": [2.78, 11.49, 0.58], "to": [13.22, 12.28, 13.38],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]},
+        "north": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]},
+        "south": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]},
+        "west": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]},
+        "east": {"texture": "#equipment", "uv": [2.0625, 2.0625, 3.9375, 3.9375]}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.96, 4.65, 2.17], "to": [9.04, 4.97, 3.53],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [7.32, 4.65, 1.81], "to": [8.68, 4.97, 2.17],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [7.32, 4.65, 3.53], "to": [8.68, 4.97, 3.89],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.18, 4.97, 1.6], "to": [9.82, 5.85, 4.1],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.75, 4.97, 1.03], "to": [9.25, 5.85, 1.6],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.75, 4.97, 4.1], "to": [9.25, 5.85, 4.67],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [5.69, 5.85, 1.19], "to": [10.31, 7.84, 4.51],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "up": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.34, 5.85, 0.54], "to": [9.66, 7.84, 1.19],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "up": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.34, 5.85, 4.51], "to": [9.66, 7.84, 5.16],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "up": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.17, 7.84, 1.58], "to": [9.83, 8.87, 4.12],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.73, 7.84, 1.02], "to": [9.27, 8.87, 1.58],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball shell", "from": [6.73, 7.84, 4.12], "to": [9.27, 8.87, 4.68],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    },
+    {
+      "name": "Ball crown", "from": [6.745, 8.87, 1.595], "to": [9.255, 9.27, 4.105],
+      "faces": {
+        "up": {"texture": "#equipment", "uv": [2.0625, 0.0625, 3.9375, 1.9375], "tintindex": 88244115},
+        "north": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "south": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "west": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115},
+        "east": {"texture": "#equipment", "uv": [0.0625, 0.0625, 1.9375, 1.9375], "tintindex": 88244115}
+      }
+    }
+  ]
+}

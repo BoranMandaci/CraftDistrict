@@ -53,16 +53,17 @@ public final class LightingColors {
     private LightingColors() { }
 
     public static void init() {
-        Block[] lights = Stream.concat(DecorationCollection.LIGHTING.items().stream()
+        Block[] tintable = Stream.concat(DecorationCollection.LIGHTING.items().stream()
                 .map(item -> ((BlockItem)item).getBlock()),
                 Stream.of(CraftDistrictBlocks.Hospital.SURGICAL_LIGHT.get(), CraftDistrictBlocks.Hotel.BEDSIDE_LAMP.get(),
                         CraftDistrictBlocks.Hotel.READING_LIGHT.get(), CraftDistrictBlocks.Hotel.SINGLE_BED.get(),
                         CraftDistrictBlocks.Hotel.DOUBLE_BED.get(),
-                        CraftDistrictBlocks.Restaurant.TABLECLOTH_MODULAR_TABLE.get())).toArray(Block[]::new);
+                        CraftDistrictBlocks.Restaurant.TABLECLOTH_MODULAR_TABLE.get(), CraftDistrictBlocks.Game.BOWLING_BALL.get(),
+                        CraftDistrictBlocks.Game.BOWLING_BALL_RETURN.get())).toArray(Block[]::new);
         ColorHandlerRegistry.registerBlockColors((state, level, pos, tint) -> color(state, tint,
                 level == null || pos == null || tint < 0 || (tint & 0x1000000) == 0
-                        || (tint & 0x4000000) != 0 ? -1 : dye(pos)), lights);
-        ColorHandlerRegistry.registerItemColors((stack, tint) -> color(tint, -1), lights);
+                        || (tint & 0x4000000) != 0 ? -1 : dye(pos)), tintable);
+        ColorHandlerRegistry.registerItemColors((stack, tint) -> color(tint, -1), tintable);
         LightDyeNetworking.receiveWith(LightingColors::receive);
         ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> clear());
     }

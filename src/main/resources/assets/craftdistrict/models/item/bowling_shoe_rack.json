@@ -1,0 +1,1167 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "craftdistrict:block/particles/particle_metal",
+    "equipment": "craftdistrict:block/game/bowling/equipment",
+    "shoes": "craftdistrict:block/game/bowling/shoes"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        14,
+        146,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.63285,
+        0.63285,
+        0.63285
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        13,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62361,
+        0.62361,
+        0.62361
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        4.35,
+        0
+      ],
+      "scale": [
+        0.40625,
+        0.40625,
+        0.40625
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        9,
+        139,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.37833,
+        0.37833,
+        0.37833
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "Full-height back", "from": [0, 0, 14.82], "to": [16.0, 16.0, 15.92],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [2.0625, 4.0625, 3.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [2.0625, 4.0625, 3.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [2.0625, 4.0625, 3.9375, 5.9375]},
+        "south": {"texture": "#equipment", "uv": [2.0625, 4.0625, 3.9375, 5.9375]},
+        "west": {"texture": "#equipment", "uv": [2.0625, 4.0625, 3.9375, 5.9375]},
+        "east": {"texture": "#equipment", "uv": [2.0625, 4.0625, 3.9375, 5.9375]}
+      }
+    },
+    {
+      "name": "Lower shelf", "from": [0.76, 0, 0.39], "to": [15.24, 1.17, 14.82],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 4.0625, 1.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [0.0625, 4.0625, 1.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [6.0625, 4.0625, 7.9375, 5.9375]}
+      }
+    },
+    {
+      "name": "Middle shelf", "from": [0.76, 7.49, 0.39], "to": [15.24, 8.43, 14.82],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [0.0625, 4.0625, 1.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [0.0625, 4.0625, 1.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [6.0625, 4.0625, 7.9375, 5.9375]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 1.1", "from": [2.02, 1.17, 1.94], "to": [3.8, 1.58, 2.37],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 1.1", "from": [1.75, 1.17, 2.37], "to": [4.07, 1.6, 4.62],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 1.1", "from": [1.683, 1.17, 5.48], "to": [4.223, 1.56, 8.78],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 1.1", "from": [1.87, 1.596, 2.32], "to": [3.95, 2.3, 4.6],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 2.23983, 6.74015, 3.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 2.23983, 6.15931, 3.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 1.1", "from": [2.12, 1.575, 2.12], "to": [3.7, 3.25, 2.63],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 0.125, 9.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 1.1", "from": [1.895, 1.599, 2.22], "to": [2.365, 3.155, 2.69], "rotation": {"origin": [2.13, 2.47, 2.455], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 0.37573, 6.25357, 3.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 1.1", "from": [3.455, 1.599, 2.22], "to": [3.925, 3.155, 2.69], "rotation": {"origin": [3.69, 2.47, 2.455], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 1.1", "from": [1.825, 2.255, 2.565], "to": [2.205, 2.995, 4.86],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 0.72456, 6.80639, 2.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 1.1", "from": [3.615, 2.255, 2.565], "to": [3.995, 2.995, 4.86],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 0.72456, 6.22172, 2.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 1.1", "from": [1.96933, 1.26, 4.52], "to": [3.87933, 2.66, 6.12],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 1.45494, 7.12738, 3.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 1.45494, 6.71977, 3.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 1.1", "from": [1.823, 1.553, 6.12], "to": [4.083, 1.838, 8.78],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 3.24709, 7.80503, 3.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 3.24709, 7.12738, 3.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 1.1", "from": [2.063, 1.17, 8.78], "to": [3.843, 1.776, 9.27],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 0.125, 15.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 0.125, 15.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 0.125, 15.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 1.1", "from": [1.92433, 1.97, 4.74], "to": [3.92433, 3.03, 7.14], "rotation": {"origin": [2.92433, 2.72, 5.82], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 0.64826, 7.38723, 2.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 0.64826, 6.77582, 2.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 0.125, 3.9375, 3.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 1.1", "from": [1.882, 1.71, 6.92], "to": [4.024, 2.195, 8.73], "rotation": {"origin": [2.953, 2.11, 7.8], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 2.46875, 7.79229, 3.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 2.46875, 7.33118, 3.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 1.2", "from": [4.94, 1.17, 2.16], "to": [6.72, 1.58, 2.59],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 1.2", "from": [4.67, 1.17, 2.59], "to": [6.99, 1.6, 4.84],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 1.2", "from": [4.517, 1.17, 5.7], "to": [7.057, 1.56, 9.0],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 0.125, 11.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 1.2", "from": [4.79, 1.596, 2.54], "to": [6.87, 2.3, 4.82],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 2.23983, 6.74015, 3.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 2.23983, 6.15931, 3.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 1.2", "from": [5.04, 1.575, 2.34], "to": [6.62, 3.25, 2.85],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 0.125, 9.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 1.2", "from": [4.815, 1.599, 2.44], "to": [5.285, 3.155, 2.91], "rotation": {"origin": [5.05, 2.47, 2.675], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 0.37573, 6.25357, 3.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 1.2", "from": [6.375, 1.599, 2.44], "to": [6.845, 3.155, 2.91], "rotation": {"origin": [6.61, 2.47, 2.675], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 1.2", "from": [4.745, 2.255, 2.785], "to": [5.125, 2.995, 5.08],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 0.72456, 6.80639, 2.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 1.2", "from": [6.535, 2.255, 2.785], "to": [6.915, 2.995, 5.08],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 0.72456, 6.22172, 2.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 0.125, 5.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 1.2", "from": [4.86067, 1.26, 4.74], "to": [6.77067, 2.66, 6.34],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 1.45494, 7.12738, 3.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 1.45494, 6.71977, 3.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 1.2", "from": [4.657, 1.553, 6.34], "to": [6.917, 1.838, 9.0],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 3.24709, 7.80503, 3.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 3.24709, 7.12738, 3.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 1.2", "from": [4.897, 1.17, 9.0], "to": [6.677, 1.776, 9.49],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 0.125, 15.9375, 3.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 0.125, 15.9375, 3.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 0.125, 15.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 1.2", "from": [4.81567, 1.97, 4.96], "to": [6.81567, 3.03, 7.36], "rotation": {"origin": [5.81567, 2.72, 6.04], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 0.125, 13.9375, 3.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 0.64826, 7.38723, 2.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 0.64826, 6.77582, 2.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 0.125, 3.9375, 3.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 0.125, 7.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 1.2", "from": [4.716, 1.71, 7.14], "to": [6.858, 2.195, 8.95], "rotation": {"origin": [5.787, 2.11, 8.02], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 2.46875, 7.79229, 3.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 2.46875, 7.33118, 3.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 0.125, 1.9375, 3.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 2.1", "from": [9.23, 1.17, 2.29], "to": [11.01, 1.58, 2.72],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 2.1", "from": [8.96, 1.17, 2.72], "to": [11.28, 1.6, 4.97],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 2.1", "from": [8.893, 1.17, 5.83], "to": [11.433, 1.56, 9.13],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 2.1", "from": [9.08, 1.596, 2.67], "to": [11.16, 2.3, 4.95],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 6.23983, 6.74015, 7.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 6.23983, 6.15931, 7.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 2.1", "from": [9.33, 1.575, 2.47], "to": [10.91, 3.25, 2.98],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 4.125, 9.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 2.1", "from": [9.105, 1.599, 2.57], "to": [9.575, 3.155, 3.04], "rotation": {"origin": [9.34, 2.47, 2.805], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 4.37573, 6.25357, 7.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 2.1", "from": [10.665, 1.599, 2.57], "to": [11.135, 3.155, 3.04], "rotation": {"origin": [10.9, 2.47, 2.805], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 2.1", "from": [9.035, 2.255, 2.915], "to": [9.415, 2.995, 5.21],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 4.72456, 6.80639, 6.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 2.1", "from": [10.825, 2.255, 2.915], "to": [11.205, 2.995, 5.21],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 4.72456, 6.22172, 6.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 2.1", "from": [9.17933, 1.26, 4.87], "to": [11.08933, 2.66, 6.47],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 5.45494, 7.12738, 7.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 5.45494, 6.71977, 7.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 2.1", "from": [9.033, 1.553, 6.47], "to": [11.293, 1.838, 9.13],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 7.24709, 7.80503, 7.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 7.24709, 7.12738, 7.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 2.1", "from": [9.273, 1.17, 9.13], "to": [11.053, 1.776, 9.62],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 4.125, 15.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 4.125, 15.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 4.125, 15.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 2.1", "from": [9.13433, 1.97, 5.09], "to": [11.13433, 3.03, 7.49], "rotation": {"origin": [10.13433, 2.72, 6.17], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 4.64826, 7.38723, 6.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 4.64826, 6.77582, 6.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 4.125, 3.9375, 7.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 2.1", "from": [9.092, 1.71, 7.27], "to": [11.234, 2.195, 9.08], "rotation": {"origin": [10.163, 2.11, 8.15], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 6.46875, 7.79229, 7.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 6.46875, 7.33118, 7.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 2.2", "from": [12.15, 1.17, 2.07], "to": [13.93, 1.58, 2.5],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 2.2", "from": [11.88, 1.17, 2.5], "to": [14.2, 1.6, 4.75],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 2.2", "from": [11.727, 1.17, 5.61], "to": [14.267, 1.56, 8.91],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 4.125, 11.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 2.2", "from": [12.0, 1.596, 2.45], "to": [14.08, 2.3, 4.73],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 6.23983, 6.74015, 7.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 6.23983, 6.15931, 7.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 2.2", "from": [12.25, 1.575, 2.25], "to": [13.83, 3.25, 2.76],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 4.125, 9.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 2.2", "from": [12.025, 1.599, 2.35], "to": [12.495, 3.155, 2.82], "rotation": {"origin": [12.26, 2.47, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 4.37573, 6.25357, 7.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 2.2", "from": [13.585, 1.599, 2.35], "to": [14.055, 3.155, 2.82], "rotation": {"origin": [13.82, 2.47, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 2.2", "from": [11.955, 2.255, 2.695], "to": [12.335, 2.995, 4.99],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 4.72456, 6.80639, 6.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 2.2", "from": [13.745, 2.255, 2.695], "to": [14.125, 2.995, 4.99],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 4.72456, 6.22172, 6.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 4.125, 5.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 2.2", "from": [12.07067, 1.26, 4.65], "to": [13.98067, 2.66, 6.25],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 5.45494, 7.12738, 7.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 5.45494, 6.71977, 7.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 2.2", "from": [11.867, 1.553, 6.25], "to": [14.127, 1.838, 8.91],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 7.24709, 7.80503, 7.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 7.24709, 7.12738, 7.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 2.2", "from": [12.107, 1.17, 8.91], "to": [13.887, 1.776, 9.4],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 4.125, 15.9375, 7.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 4.125, 15.9375, 7.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 4.125, 15.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 2.2", "from": [12.02567, 1.97, 4.87], "to": [14.02567, 3.03, 7.27], "rotation": {"origin": [13.02567, 2.72, 5.95], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 4.125, 13.9375, 7.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 4.64826, 7.38723, 6.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 4.64826, 6.77582, 6.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 4.125, 3.9375, 7.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 4.125, 7.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 2.2", "from": [11.926, 1.71, 7.05], "to": [14.068, 2.195, 8.86], "rotation": {"origin": [12.997, 2.11, 7.93], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 6.46875, 7.79229, 7.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 6.46875, 7.33118, 7.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 4.125, 1.9375, 7.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 3.1", "from": [2.02, 8.43, 2.07], "to": [3.8, 8.84, 2.5],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 3.1", "from": [1.75, 8.43, 2.5], "to": [4.07, 8.86, 4.75],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 3.1", "from": [1.683, 8.43, 5.61], "to": [4.223, 8.82, 8.91],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 3.1", "from": [1.87, 8.856, 2.45], "to": [3.95, 9.56, 4.73],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 10.23983, 6.74015, 11.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 10.23983, 6.15931, 11.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 3.1", "from": [2.12, 8.835, 2.25], "to": [3.7, 10.51, 2.76],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 8.125, 9.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 3.1", "from": [1.895, 8.859, 2.35], "to": [2.365, 10.415, 2.82], "rotation": {"origin": [2.13, 9.73, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 8.37573, 6.25357, 11.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 3.1", "from": [3.455, 8.859, 2.35], "to": [3.925, 10.415, 2.82], "rotation": {"origin": [3.69, 9.73, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 3.1", "from": [1.825, 9.515, 2.695], "to": [2.205, 10.255, 4.99],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 8.72456, 6.80639, 10.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 3.1", "from": [3.615, 9.515, 2.695], "to": [3.995, 10.255, 4.99],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 8.72456, 6.22172, 10.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 3.1", "from": [1.96933, 8.52, 4.65], "to": [3.87933, 9.92, 6.25],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 9.45494, 7.12738, 11.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 9.45494, 6.71977, 11.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 3.1", "from": [1.823, 8.813, 6.25], "to": [4.083, 9.098, 8.91],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 11.24709, 7.80503, 11.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 11.24709, 7.12738, 11.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 3.1", "from": [2.063, 8.43, 8.91], "to": [3.843, 9.036, 9.4],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 8.125, 15.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 8.125, 15.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 8.125, 15.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 3.1", "from": [1.92433, 9.23, 4.87], "to": [3.92433, 10.29, 7.27], "rotation": {"origin": [2.92433, 9.98, 5.95], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 8.64826, 7.38723, 10.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 8.64826, 6.77582, 10.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 8.125, 3.9375, 11.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 3.1", "from": [1.882, 8.97, 7.05], "to": [4.024, 9.455, 8.86], "rotation": {"origin": [2.953, 9.37, 7.93], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 10.46875, 7.79229, 11.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 10.46875, 7.33118, 11.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 3.2", "from": [4.94, 8.43, 2.29], "to": [6.72, 8.84, 2.72],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 3.2", "from": [4.67, 8.43, 2.72], "to": [6.99, 8.86, 4.97],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 3.2", "from": [4.517, 8.43, 5.83], "to": [7.057, 8.82, 9.13],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 8.125, 11.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 3.2", "from": [4.79, 8.856, 2.67], "to": [6.87, 9.56, 4.95],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 10.23983, 6.74015, 11.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 10.23983, 6.15931, 11.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 3.2", "from": [5.04, 8.835, 2.47], "to": [6.62, 10.51, 2.98],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 8.125, 9.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 3.2", "from": [4.815, 8.859, 2.57], "to": [5.285, 10.415, 3.04], "rotation": {"origin": [5.05, 9.73, 2.805], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 8.37573, 6.25357, 11.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 3.2", "from": [6.375, 8.859, 2.57], "to": [6.845, 10.415, 3.04], "rotation": {"origin": [6.61, 9.73, 2.805], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 3.2", "from": [4.745, 9.515, 2.915], "to": [5.125, 10.255, 5.21],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 8.72456, 6.80639, 10.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 3.2", "from": [6.535, 9.515, 2.915], "to": [6.915, 10.255, 5.21],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 8.72456, 6.22172, 10.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 8.125, 5.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 3.2", "from": [4.86067, 8.52, 4.87], "to": [6.77067, 9.92, 6.47],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 9.45494, 7.12738, 11.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 9.45494, 6.71977, 11.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 3.2", "from": [4.657, 8.813, 6.47], "to": [6.917, 9.098, 9.13],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 11.24709, 7.80503, 11.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 11.24709, 7.12738, 11.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 3.2", "from": [4.897, 8.43, 9.13], "to": [6.677, 9.036, 9.62],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 8.125, 15.9375, 11.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 8.125, 15.9375, 11.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 8.125, 15.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 3.2", "from": [4.81567, 9.23, 5.09], "to": [6.81567, 10.29, 7.49], "rotation": {"origin": [5.81567, 9.98, 6.17], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 8.125, 13.9375, 11.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 8.64826, 7.38723, 10.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 8.64826, 6.77582, 10.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 8.125, 3.9375, 11.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 8.125, 7.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 3.2", "from": [4.716, 8.97, 7.27], "to": [6.858, 9.455, 9.08], "rotation": {"origin": [5.787, 9.37, 8.15], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 10.46875, 7.79229, 11.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 10.46875, 7.33118, 11.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 8.125, 1.9375, 11.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 4.1", "from": [9.23, 8.43, 2.17], "to": [11.01, 8.84, 2.6],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 4.1", "from": [8.96, 8.43, 2.6], "to": [11.28, 8.86, 4.85],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 4.1", "from": [8.893, 8.43, 5.71], "to": [11.433, 8.82, 9.01],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 4.1", "from": [9.08, 8.856, 2.55], "to": [11.16, 9.56, 4.83],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 14.23983, 6.74015, 15.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 14.23983, 6.15931, 15.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 4.1", "from": [9.33, 8.835, 2.35], "to": [10.91, 10.51, 2.86],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 12.125, 9.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 4.1", "from": [9.105, 8.859, 2.45], "to": [9.575, 10.415, 2.92], "rotation": {"origin": [9.34, 9.73, 2.685], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 12.37573, 6.25357, 15.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 4.1", "from": [10.665, 8.859, 2.45], "to": [11.135, 10.415, 2.92], "rotation": {"origin": [10.9, 9.73, 2.685], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 4.1", "from": [9.035, 9.515, 2.795], "to": [9.415, 10.255, 5.09],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 12.72456, 6.80639, 14.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 4.1", "from": [10.825, 9.515, 2.795], "to": [11.205, 10.255, 5.09],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 12.72456, 6.22172, 14.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 4.1", "from": [9.17933, 8.52, 4.75], "to": [11.08933, 9.92, 6.35],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 13.45494, 7.12738, 15.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 13.45494, 6.71977, 15.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 4.1", "from": [9.033, 8.813, 6.35], "to": [11.293, 9.098, 9.01],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 15.24709, 7.80503, 15.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 15.24709, 7.12738, 15.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 4.1", "from": [9.273, 8.43, 9.01], "to": [11.053, 9.036, 9.5],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 12.125, 15.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 12.125, 15.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 12.125, 15.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 4.1", "from": [9.13433, 9.23, 4.97], "to": [11.13433, 10.29, 7.37], "rotation": {"origin": [10.13433, 9.98, 6.05], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 12.64826, 7.38723, 14.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 12.64826, 6.77582, 14.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 12.125, 3.9375, 15.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 4.1", "from": [9.092, 8.97, 7.15], "to": [11.234, 9.455, 8.96], "rotation": {"origin": [10.163, 9.37, 8.03], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 14.46875, 7.79229, 15.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 14.46875, 7.33118, 15.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Rounded heel sole edge 4.2", "from": [12.15, 8.43, 1.95], "to": [13.93, 8.84, 2.38],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Heel grip and midsole 4.2", "from": [11.88, 8.43, 2.38], "to": [14.2, 8.86, 4.63],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Sliding forefoot sole 4.2", "from": [11.727, 8.43, 5.49], "to": [14.267, 8.82, 8.79],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "north": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [10.0625, 12.125, 11.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Heel cup and recessed footbed 4.2", "from": [12.0, 8.856, 2.33], "to": [14.08, 9.56, 4.61],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.15931, 14.23983, 6.74015, 15.77471]},
+        "east": {"texture": "#shoes", "uv": [6.74015, 14.23983, 6.15931, 15.77471]},
+        "up": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Padded heel counter 4.2", "from": [12.25, 8.835, 2.13], "to": [13.83, 10.51, 2.64],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [8.0625, 12.125, 9.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Left beveled heel corner 4.2", "from": [12.025, 8.859, 2.23], "to": [12.495, 10.415, 2.7], "rotation": {"origin": [12.26, 9.73, 2.465], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.13383, 12.37573, 6.25357, 15.76817]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Right beveled heel corner 4.2", "from": [13.585, 8.859, 2.23], "to": [14.055, 10.415, 2.7], "rotation": {"origin": [13.82, 9.73, 2.465], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Left padded quarter 4.2", "from": [11.955, 9.515, 2.575], "to": [12.335, 10.255, 4.87],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [6.22172, 12.72456, 6.80639, 14.33794]},
+        "east": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Right padded quarter 4.2", "from": [13.745, 9.515, 2.575], "to": [14.125, 10.255, 4.87],
+      "faces": {
+        "east": {"texture": "#shoes", "uv": [6.80639, 12.72456, 6.22172, 14.33794]},
+        "west": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [4.0625, 12.125, 5.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Sculpted instep and raised arch 4.2", "from": [12.07067, 8.52, 4.53], "to": [13.98067, 9.92, 6.13],
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.71977, 13.45494, 7.12738, 15.875]},
+        "east": {"texture": "#shoes", "uv": [7.12738, 13.45494, 6.71977, 15.875]},
+        "up": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]},
+        "down": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Tapered forefoot leather 4.2", "from": [11.867, 8.813, 6.13], "to": [14.127, 9.098, 8.79],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [7.12738, 15.24709, 7.80503, 15.86846]},
+        "east": {"texture": "#shoes", "uv": [7.80503, 15.24709, 7.12738, 15.86846]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Tapered leather toe and bumper 4.2", "from": [12.107, 8.43, 8.79], "to": [13.887, 9.036, 9.28],
+      "faces": {
+        "west": {"texture": "#shoes", "uv": [14.0625, 12.125, 15.9375, 15.875]},
+        "east": {"texture": "#shoes", "uv": [14.0625, 12.125, 15.9375, 15.875]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [14.0625, 12.125, 15.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Sloping laced vamp 4.2", "from": [12.02567, 9.23, 4.75], "to": [14.02567, 10.29, 7.15], "rotation": {"origin": [13.02567, 9.98, 5.83], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [12.0625, 12.125, 13.9375, 15.875]},
+        "south": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [6.77582, 12.64826, 7.38723, 14.9593]},
+        "east": {"texture": "#shoes", "uv": [7.38723, 12.64826, 6.77582, 14.9593]},
+        "up": {"texture": "#shoes", "uv": [2.0625, 12.125, 3.9375, 15.875]},
+        "down": {"texture": "#shoes", "uv": [6.0625, 12.125, 7.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Curved forefoot cap 4.2", "from": [11.926, 8.97, 6.93], "to": [14.068, 9.455, 8.74], "rotation": {"origin": [12.997, 9.37, 7.81], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]},
+        "west": {"texture": "#shoes", "uv": [7.33118, 14.46875, 7.79229, 15.52616]},
+        "east": {"texture": "#shoes", "uv": [7.79229, 14.46875, 7.33118, 15.52616]},
+        "up": {"texture": "#shoes", "uv": [0.0625, 12.125, 1.9375, 15.875]}
+      }
+    },
+    {
+      "name": "Left outer panel", "from": [0, 0, 0.08], "to": [0.76, 16.0, 14.82],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "west": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "east": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]}
+      }
+    },
+    {
+      "name": "Right outer panel", "from": [15.24, 0, 0.08], "to": [16.0, 16.0, 14.82],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "west": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "east": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]}
+      }
+    },
+    {
+      "name": "Outer top cap", "from": [0.76, 14.85, 0.08], "to": [15.24, 16.0, 14.82],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [6.0625, 4.0625, 7.9375, 5.9375]}
+      }
+    },
+    {
+      "name": "Kick plate", "from": [0.76, 0, 0.08], "to": [15.24, 0.48, 0.39],
+      "faces": {
+        "down": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "up": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]},
+        "north": {"texture": "#equipment", "uv": [4.0625, 4.0625, 5.9375, 5.9375]}
+      }
+    }
+  ]
+}

@@ -156,7 +156,7 @@ final class GameFixtureShapes {
                 box(3.88, 10.35, middle - .50, 12.12, 11.39, middle + .50));
     }
 
-    private static Layout packed(int width, int depth, int upperRows, VoxelShape collision, VoxelShape details) {
+    static Layout packed(int width, int depth, int upperRows, VoxelShape collision, VoxelShape details) {
         int size = width * (depth + upperRows);
         var layout = new Layout(width, depth, upperRows, new VoxelShape[size][], new VoxelShape[size][]);
         VoxelShape outline = Shapes.or(collision, details);

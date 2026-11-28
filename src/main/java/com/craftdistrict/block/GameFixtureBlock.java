@@ -53,7 +53,11 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
 
     @Override public final boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return DecorationSupport.isPlaced(state, level, pos)
-                || GymEquipmentBlock.supported(level, pos.below(layout(state).height(partIndex(state)) + 1), Direction.UP);
+                || supportsPart(state, level, pos.below(layout(state).height(partIndex(state)) + 1));
+    }
+
+    protected boolean supportsPart(BlockState state, LevelReader level, BlockPos floor) {
+        return GymEquipmentBlock.supported(level, floor, Direction.UP);
     }
 
     @Override public final BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
@@ -72,7 +76,7 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
         return super.updateShape(state, side, neighbor, level, pos, neighborPos);
     }
 
-    @Override public final BlockState mirror(BlockState state, Mirror mirror) {
+    @Override public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState mirrored = super.mirror(state, mirror);
         GameFixtureShapes.Layout layout = layout(state);
         if (mirror == Mirror.NONE || layout.width() == 1) return mirrored;
@@ -113,13 +117,13 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
         //?}
     }
 
-    private abstract static class Indexed extends GameFixtureBlock {
+    abstract static class Indexed extends GameFixtureBlock {
         Indexed(GameFixtureShapes.Layout layout, Properties properties) { super(layout, properties); }
 
         protected abstract IntegerProperty partProperty();
         protected int firstPart(BlockState state) { return 0; }
 
-        @Override protected final void addPartProperties(StateDefinition.Builder<Block, BlockState> builder) {
+        @Override protected void addPartProperties(StateDefinition.Builder<Block, BlockState> builder) {
             builder.add(partProperty());
         }
 

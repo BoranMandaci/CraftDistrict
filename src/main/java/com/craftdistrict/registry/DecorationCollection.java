@@ -669,7 +669,13 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Game.GAMING_CHAIR,
             CraftDistrictBlocks.Game.BASKETBALL_ARCADE_MACHINE,
             CraftDistrictBlocks.Game.CARD_GAME_TABLE,
-            CraftDistrictBlocks.Game.CLASSIC_ARCADE_MACHINE);
+            CraftDistrictBlocks.Game.CLASSIC_ARCADE_MACHINE,
+            CraftDistrictBlocks.Game.BOWLING_BALL,
+            CraftDistrictBlocks.Game.BOWLING_PINS,
+            CraftDistrictBlocks.Game.BOWLING_BALL_RETURN,
+            CraftDistrictBlocks.Game.BOWLING_SHOE_RACK,
+            CraftDistrictBlocks.Game.BOWLING_LANE,
+            CraftDistrictBlocks.Game.BOWLING_GUTTER);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;
