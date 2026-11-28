@@ -32,7 +32,9 @@ public final class GymFloorPropBlock extends RotatableDecorationBlock {
         ARROW_RACK(OutdoorSportsShapes.ARROW_RACK),
         GOLF_HOLE_FLAG(OutdoorSportsShapes.GOLF_HOLE_FLAG),
         GOLF_BAG_CLUBS(OutdoorSportsShapes.GOLF_BAG_CLUBS),
-        SKATEBOARD(OutdoorSportsShapes.SKATEBOARD);
+        SKATEBOARD(OutdoorSportsShapes.SKATEBOARD),
+        AMERICAN_FOOTBALL(OutdoorSportsShapes.AMERICAN_FOOTBALL),
+        BASEBALL_EQUIPMENT(OutdoorSportsShapes.BASEBALL_EQUIPMENT);
 
         private final VoxelShape[] shapes;
 

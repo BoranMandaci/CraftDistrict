@@ -89,6 +89,8 @@ import com.craftdistrict.block.FootballGoalPostBlock;
 import com.craftdistrict.block.BasketballHoopBlock;
 import com.craftdistrict.block.SportsNetBlock;
 import com.craftdistrict.block.SportsPostBlock;
+import com.craftdistrict.block.SportsDisplayBlock;
+import com.craftdistrict.block.TrampolineBlock;
 import com.craftdistrict.block.GymEquipmentBlock;
 import com.craftdistrict.block.GameFixtureBlock;
 import com.craftdistrict.block.GameTableBlock;
@@ -494,6 +496,19 @@ public final class CraftDistrictBlocks {
                         properties().strength(.7F).sound(SoundType.WOOD)));
         public static final RegistrySupplier<GymEquipmentBlock> BICYCLE =
                 paired("bicycle", GymEquipmentBlock.Design.BICYCLE, SoundType.METAL);
+        public static final RegistrySupplier<SportsDisplayBlock> TROPHY_DISPLAY =
+                register("trophy_display", () -> new SportsDisplayBlock(SportsDisplayBlock.Design.TROPHY_DISPLAY,
+                        properties().sound(SoundType.WOOD)));
+        public static final RegistrySupplier<SportsDisplayBlock> REFEREE_CHAIR =
+                register("referee_chair", () -> new SportsDisplayBlock(SportsDisplayBlock.Design.REFEREE_CHAIR, properties()));
+        public static final RegistrySupplier<GymFloorPropBlock> AMERICAN_FOOTBALL =
+                register("american_football", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.AMERICAN_FOOTBALL,
+                        properties().strength(.4F).sound(SoundType.WOOL)));
+        public static final RegistrySupplier<GymFloorPropBlock> BASEBALL_EQUIPMENT =
+                register("baseball_equipment", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.BASEBALL_EQUIPMENT,
+                        properties().strength(.7F).sound(SoundType.WOOD)));
+        public static final RegistrySupplier<TrampolineBlock> TRAMPOLINE =
+                register("trampoline", () -> new TrampolineBlock(properties().strength(1.2F)));
 
         private static RegistrySupplier<GymEquipmentBlock> paired(String id, GymEquipmentBlock.Design design, SoundType sound) {
             return register(id, () -> new GymEquipmentBlock(design, properties().sound(sound)));
