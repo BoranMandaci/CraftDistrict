@@ -55,9 +55,10 @@ public final class Seating {
             seat.discard();
         }
         Direction facing=block.seatFacing(state);
-        double x=pos.getX()+.5+facing.getStepX()*block.forwardOffset();
-        double z=pos.getZ()+.5+facing.getStepZ()*block.forwardOffset();
-        double top=pos.getY()+block.seatHeight();
+        double forward=block.forwardOffset(state);
+        double x=pos.getX()+.5+facing.getStepX()*forward;
+        double z=pos.getZ()+.5+facing.getStepZ()*forward;
+        double top=pos.getY()+block.seatHeight(state);
         AABB headroom=new AABB(x-.25,top+.0625,z-.25,x+.25,top+1.125,z+.25);
         if(!level.noCollision(player,headroom) || SeatEntity.safeExit(level,pos,facing,player)==null) return InteractionResult.FAIL;
         SeatEntity seat=CraftDistrictEntities.SEAT.get().create(server);

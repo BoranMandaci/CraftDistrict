@@ -4,6 +4,7 @@ import com.craftdistrict.item.AccessCardItem;
 import com.craftdistrict.registry.CraftDistrictAccessControl;
 import com.craftdistrict.registry.CraftDistrictBlocks;
 import com.craftdistrict.registry.CraftDistrictEntities;
+import com.craftdistrict.registry.CraftDistrictGame;
 import com.craftdistrict.registry.CraftDistrictAssembly;
 import com.craftdistrict.registry.CraftDistrictRoomNumbers;
 import com.craftdistrict.registry.CraftDistrictItems;
@@ -54,6 +55,7 @@ public final class CraftDistrictClient {
             CraftDistrictAccessControl.ACCESS_CARD.listen(type -> MenuRegistry.registerScreenFactory(type, AccessCardScreen::new));
             CraftDistrictAccessControl.CARD_READER.listen(type -> MenuRegistry.registerScreenFactory(type, CardReaderScreen::new));
             com.craftdistrict.registry.CraftDistrictDoors.SETTINGS.listen(type -> MenuRegistry.registerScreenFactory(type,SlidingDoorScreen::new));
+            CraftDistrictGame.ARCADE_THEME.listen(type -> MenuRegistry.registerScreenFactory(type, ArcadeThemeScreen::new));
         }
         ClientLifecycleEvent.CLIENT_SETUP.register(client -> {
             LightingColors.init();
@@ -83,6 +85,7 @@ public final class CraftDistrictClient {
                 MenuRegistry.registerScreenFactory(CraftDistrictAccessControl.ACCESS_CARD.get(), AccessCardScreen::new);
                 MenuRegistry.registerScreenFactory(CraftDistrictAccessControl.CARD_READER.get(), CardReaderScreen::new);
                 MenuRegistry.registerScreenFactory(com.craftdistrict.registry.CraftDistrictDoors.SETTINGS.get(),SlidingDoorScreen::new);
+                MenuRegistry.registerScreenFactory(CraftDistrictGame.ARCADE_THEME.get(), ArcadeThemeScreen::new);
             }
             RenderTypeRegistry.register(
                 RenderType.cutout(), CraftDistrictBlocks.Bakery.DISPLAY_COUNTER.get(),
@@ -123,6 +126,7 @@ public final class CraftDistrictClient {
                     CraftDistrictBlocks.Sports.BICYCLE.get(), CraftDistrictBlocks.Sports.TRAMPOLINE.get(),
                     CraftDistrictBlocks.Game.FOOSBALL_TABLE.get(), CraftDistrictBlocks.Game.BILLIARD_TABLE.get(),
                     CraftDistrictBlocks.Game.TABLE_TENNIS_TABLE.get(), CraftDistrictBlocks.Game.DART_BOARD.get(),
+                    CraftDistrictBlocks.Game.BASKETBALL_ARCADE_MACHINE.get(),
                     CraftDistrictBlocks.Game.FOUR_IN_A_ROW.get(), CraftDistrictBlocks.Game.CLAW_MACHINE.get(),
                     CraftDistrictBlocks.Game.PLAYSTATION_4.get(), CraftDistrictBlocks.Game.PLAYSTATION_5.get(),
                     CraftDistrictBlocks.Game.XBOX_SERIES_X.get(), CraftDistrictBlocks.Game.VR_HEADSET.get(),

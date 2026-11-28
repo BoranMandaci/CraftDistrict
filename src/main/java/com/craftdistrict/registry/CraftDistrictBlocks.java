@@ -6,6 +6,8 @@ import com.craftdistrict.block.CasinoTabletopBlock;
 import com.craftdistrict.block.HotelSingleElevatorDoorBlock;
 import com.craftdistrict.block.SmallCasinoChandelierBlock;
 import com.craftdistrict.block.CollectionAccentBlock;
+import com.craftdistrict.block.ClassicArcadeBlock;
+import com.craftdistrict.block.GamingChairBlock;
 import com.craftdistrict.block.DriveThruMenuBoardBlock;
 import com.craftdistrict.block.DriveThruSpeakerBlock;
 import com.craftdistrict.block.BankAtmBlock;
@@ -579,6 +581,14 @@ public final class CraftDistrictBlocks {
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.GAMING_PC_TOWER, hardwareProperties()));
         public static final RegistrySupplier<GameTableBlock.PcSetup> GAMING_PC_SETUP = register("gaming_pc_setup",
                 () -> new GameTableBlock.PcSetup(hardwareProperties()));
+        public static final RegistrySupplier<GamingChairBlock> GAMING_CHAIR = register("gaming_chair",
+                () -> new GamingChairBlock(properties().strength(1.15F).sound(SoundType.WOOL)));
+        public static final RegistrySupplier<GameFixtureBlock.Basketball> BASKETBALL_ARCADE_MACHINE = register("basketball_arcade_machine",
+                () -> new GameFixtureBlock.Basketball(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<GameFixtureBlock.CardTable> CARD_GAME_TABLE = register("card_game_table",
+                () -> new GameFixtureBlock.CardTable(properties()));
+        public static final RegistrySupplier<ClassicArcadeBlock> CLASSIC_ARCADE_MACHINE = register("classic_arcade_machine",
+                () -> new ClassicArcadeBlock(properties().sound(SoundType.METAL)));
 
         private static BlockBehaviour.Properties hardwareProperties() {
             return properties().strength(1.05F).sound(SoundType.METAL);

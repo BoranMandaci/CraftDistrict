@@ -1,0 +1,699 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "surface": "craftdistrict:block/game/game_room",
+    "particle": "craftdistrict:block/particles/particle_blue_gray",
+    "panels": "craftdistrict:block/game/basketball_arcade_panels",
+    "mesh": "craftdistrict:block/game/basketball_arcade_nets"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "name": "Low rubber plinth",
+      "from": [
+        1.03,
+        0,
+        0
+      ],
+      "to": [
+        14.97,
+        0.54,
+        15.22
+      ],
+      "faces": {
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            0.0275,
+            1.9725,
+            1.9725
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            0.98475,
+            0.0275,
+            1.9725,
+            1.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            0.0275,
+            1.01525,
+            1.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            0.0275,
+            1.9725,
+            1.01525
+          ]
+        }
+      }
+    },
+    {
+      "name": "Powder-coated chassis",
+      "from": [
+        1.14,
+        0.54,
+        0
+      ],
+      "to": [
+        14.86,
+        2.04,
+        15.14
+      ],
+      "faces": {
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            1.9725,
+            5.9725
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            0.98367,
+            4.0275,
+            1.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            1.01633,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            1.9725,
+            5.01633
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            2.0275,
+            4.98367,
+            3.9725,
+            5.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Deep blue side shell",
+      "from": [
+        1.14,
+        2.04,
+        0
+      ],
+      "to": [
+        2.28,
+        7.2,
+        13.05
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            1.00776,
+            4.0275,
+            1.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            0.99224,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            1.9725,
+            4.99224
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            6.0275,
+            11.00776,
+            7.9725,
+            11.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Orange side stripe",
+      "from": [
+        1.127,
+        4.7,
+        0
+      ],
+      "to": [
+        1.127,
+        5.04,
+        12.64
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            4.99068,
+            4.0275,
+            5.9725,
+            5.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Deep blue side shell",
+      "from": [
+        13.72,
+        2.04,
+        0
+      ],
+      "to": [
+        14.86,
+        7.2,
+        13.05
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            1.00776,
+            4.0275,
+            1.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            0.99224,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            1.9725,
+            4.99224
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            6.0275,
+            11.00776,
+            7.9725,
+            11.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Orange side stripe",
+      "from": [
+        14.873,
+        4.7,
+        0
+      ],
+      "to": [
+        14.873,
+        5.04,
+        12.64
+      ],
+      "faces": {
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            4.0275,
+            4.0275,
+            5.00932,
+            5.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rising ball-return ramp",
+      "from": [
+        2.18,
+        6.71136,
+        0
+      ],
+      "to": [
+        13.82,
+        7.33136,
+        14.26593
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            14.0275,
+            8.0275,
+            15.9725,
+            9.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            14.0275,
+            8.0275,
+            15.9725,
+            9.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            14.0275,
+            8.0275,
+            15.9725,
+            9.9725
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            14.0275,
+            8.0275,
+            15.9725,
+            9.9725
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8,
+          7.33136,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Back housing",
+      "from": [
+        1.1,
+        2.04,
+        13.05
+      ],
+      "to": [
+        14.9,
+        16,
+        15.24
+      ],
+      "faces": {
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.92979,
+            1.9725,
+            5.9725
+          ]
+        },
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            6.0275,
+            10.92979,
+            7.9725,
+            11.9725
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.92979,
+            1.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.92979,
+            1.9725,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            0.0275,
+            4.0275,
+            1.9725,
+            5.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear cage upright",
+      "from": [
+        1.48,
+        6.91,
+        12.92
+      ],
+      "to": [
+        2.12,
+        16,
+        13.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            4.0275,
+            1.11963,
+            5.9725,
+            1.9725
+          ]
+        },
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            5.11963,
+            9.9725,
+            5.9725
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            5.11963,
+            9.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            5.11963,
+            9.9725,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Raised cage rail",
+      "from": [
+        1.48,
+        14.24,
+        0
+      ],
+      "to": [
+        2.12,
+        14.77,
+        3.21414
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8,
+          14.77,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Rear cage upright",
+      "from": [
+        13.88,
+        6.91,
+        12.92
+      ],
+      "to": [
+        14.52,
+        16,
+        13.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#surface",
+          "uv": [
+            4.0275,
+            1.11963,
+            5.9725,
+            1.9725
+          ]
+        },
+        "south": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            5.11963,
+            9.9725,
+            5.9725
+          ]
+        },
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            5.11963,
+            9.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            5.11963,
+            9.9725,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        }
+      }
+    },
+    {
+      "name": "Raised cage rail",
+      "from": [
+        13.88,
+        14.24,
+        0
+      ],
+      "to": [
+        14.52,
+        14.77,
+        3.21414
+      ],
+      "faces": {
+        "west": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        },
+        "east": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        },
+        "down": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        },
+        "up": {
+          "texture": "#surface",
+          "uv": [
+            8.0275,
+            4.0275,
+            9.9725,
+            5.9725
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8,
+          14.77,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Low-poly mesh sidewall",
+      "from": [
+        1.803,
+        6.98,
+        0
+      ],
+      "to": [
+        1.803,
+        16,
+        13.18
+      ],
+      "faces": {
+        "east": {
+          "texture": "#mesh",
+          "uv": [
+            15.2225,
+            2.64056,
+            7.80348,
+            7.5975
+          ]
+        },
+        "west": {
+          "texture": "#mesh",
+          "uv": [
+            7.80348,
+            2.64056,
+            15.2225,
+            7.5975
+          ]
+        }
+      }
+    },
+    {
+      "name": "Low-poly mesh sidewall",
+      "from": [
+        14.197,
+        6.98,
+        0
+      ],
+      "to": [
+        14.197,
+        16,
+        13.18
+      ],
+      "faces": {
+        "east": {
+          "texture": "#mesh",
+          "uv": [
+            15.2225,
+            2.64056,
+            7.80348,
+            7.5975
+          ]
+        },
+        "west": {
+          "texture": "#mesh",
+          "uv": [
+            7.80348,
+            2.64056,
+            15.2225,
+            7.5975
+          ]
+        }
+      }
+    }
+  ]
+}

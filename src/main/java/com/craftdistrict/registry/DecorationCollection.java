@@ -665,7 +665,11 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Game.VR_HEADSET,
             CraftDistrictBlocks.Game.NINTENDO_SWITCH,
             CraftDistrictBlocks.Game.GAMING_PC_TOWER,
-            CraftDistrictBlocks.Game.GAMING_PC_SETUP);
+            CraftDistrictBlocks.Game.GAMING_PC_SETUP,
+            CraftDistrictBlocks.Game.GAMING_CHAIR,
+            CraftDistrictBlocks.Game.BASKETBALL_ARCADE_MACHINE,
+            CraftDistrictBlocks.Game.CARD_GAME_TABLE,
+            CraftDistrictBlocks.Game.CLASSIC_ARCADE_MACHINE);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

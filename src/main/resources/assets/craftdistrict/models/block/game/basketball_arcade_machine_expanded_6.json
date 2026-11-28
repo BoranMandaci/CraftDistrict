@@ -1,0 +1,156 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "finish": "craftdistrict:block/game/game_room_refined",
+    "particle": "craftdistrict:block/particles/particle_blue_gray",
+    "court": "craftdistrict:block/game/basketball_arena_panels",
+    "mesh": "craftdistrict:block/game/basketball_arena_mesh"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "name": "Tubular cage upright",
+      "from": [
+        4.89,
+        0,
+        12.05
+      ],
+      "to": [
+        5.63,
+        4.3248,
+        12.82
+      ],
+      "faces": {
+        "north": {
+          "texture": "#finish",
+          "uv": [
+            6.0275,
+            0.0275,
+            7.9725,
+            0.70945
+          ]
+        },
+        "south": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            6.70945
+          ]
+        },
+        "west": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            6.70945
+          ]
+        },
+        "east": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            6.70945
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sloping steel cage rail",
+      "from": [
+        4.89,
+        -0.65,
+        0.67598
+      ],
+      "to": [
+        5.65,
+        0,
+        17.26258
+      ],
+      "faces": {
+        "west": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            7.9725
+          ]
+        },
+        "east": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            7.9725
+          ]
+        },
+        "down": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            7.9725
+          ]
+        },
+        "up": {
+          "texture": "#finish",
+          "uv": [
+            4.0275,
+            6.0275,
+            5.9725,
+            7.9725
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          4.89,
+          0,
+          0.67598
+        ]
+      }
+    },
+    {
+      "name": "Continuous mesh sidewall",
+      "from": [
+        5.257,
+        0,
+        0
+      ],
+      "to": [
+        5.257,
+        11.28,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#mesh",
+          "uv": [
+            11.17414,
+            0.26375,
+            5.2264,
+            4.81256
+          ]
+        },
+        "west": {
+          "texture": "#mesh",
+          "uv": [
+            5.2264,
+            0.26375,
+            11.17414,
+            4.81256
+          ]
+        }
+      }
+    }
+  ]
+}

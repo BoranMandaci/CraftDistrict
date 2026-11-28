@@ -13,6 +13,7 @@ import net.minecraft.util.StringRepresentable;
 *///?}
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -30,18 +31,21 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Locale;
 
-/** Static game fixtures. Tall fixtures reserve upper cells only over the back row. */
+/** Static game fixtures with cached shapes for the cells each model occupies. */
 public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
     private final GameFixtureShapes.Layout layout;
 
-    private GameFixtureBlock(GameFixtureShapes.Layout layout, Properties properties) {
+    GameFixtureBlock(GameFixtureShapes.Layout layout, Properties properties) {
         super(properties);
         this.layout = layout;
     }
 
     @Override protected final int partCount() { return layout.size(); }
+    protected GameFixtureShapes.Layout layout(BlockState state) { return layout; }
+    @Override protected final int partCount(BlockState state) { return layout(state).size(); }
 
     @Override protected final BlockPos partOffset(BlockState state, int index) {
+        GameFixtureShapes.Layout layout = layout(state);
         Direction front = state.getValue(FACING);
         return BlockPos.ZERO.relative(front.getClockWise(), layout.column(index))
                 .relative(front.getOpposite(), layout.row(index)).above(layout.height(index));
@@ -49,11 +53,12 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
 
     @Override public final boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return DecorationSupport.isPlaced(state, level, pos)
-                || GymEquipmentBlock.supported(level, pos.below(layout.height(partIndex(state)) + 1), Direction.UP);
+                || GymEquipmentBlock.supported(level, pos.below(layout(state).height(partIndex(state)) + 1), Direction.UP);
     }
 
     @Override public final BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                                   LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        GameFixtureShapes.Layout layout = layout(state);
         Direction front = state.getValue(FACING);
         int index = partIndex(state);
         int x = layout.column(index), z = layout.row(index), y = layout.height(index);
@@ -69,6 +74,7 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
 
     @Override public final BlockState mirror(BlockState state, Mirror mirror) {
         BlockState mirrored = super.mirror(state, mirror);
+        GameFixtureShapes.Layout layout = layout(state);
         if (mirror == Mirror.NONE || layout.width() == 1) return mirrored;
         int index = partIndex(state);
         int x = layout.width() - 1 - layout.column(index);
@@ -76,11 +82,11 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
     }
 
     @Override public final VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout.outline()[partIndex(state)][RestaurantKitchenBlock.turn(state)];
+        return layout(state).outline()[partIndex(state)][RestaurantKitchenBlock.turn(state)];
     }
 
     @Override public final VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout.collision()[partIndex(state)][RestaurantKitchenBlock.turn(state)];
+        return layout(state).collision()[partIndex(state)][RestaurantKitchenBlock.turn(state)];
     }
 
     public static final class Cabinet extends GameFixtureBlock {
@@ -111,13 +117,40 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
         Indexed(GameFixtureShapes.Layout layout, Properties properties) { super(layout, properties); }
 
         protected abstract IntegerProperty partProperty();
+        protected int firstPart(BlockState state) { return 0; }
 
         @Override protected final void addPartProperties(StateDefinition.Builder<Block, BlockState> builder) {
             builder.add(partProperty());
         }
 
-        @Override protected final int partIndex(BlockState state) { return state.getValue(partProperty()); }
-        @Override protected final BlockState stateForPart(BlockState state, int index) { return state.setValue(partProperty(), index); }
+        @Override protected final int partIndex(BlockState state) { return state.getValue(partProperty()) - firstPart(state); }
+        @Override protected final BlockState stateForPart(BlockState state, int index) {
+            return state.setValue(partProperty(), firstPart(state) + index);
+        }
+    }
+
+    /** Existing part values keep their original size; placement starts in the expanded range. */
+    abstract static class Resized extends Indexed {
+        private final GameFixtureShapes.Layout expanded;
+        private final int expandedStart;
+
+        Resized(GameFixtureShapes.Layout legacy, GameFixtureShapes.Layout expanded, Properties properties) {
+            super(legacy, properties);
+            this.expanded = expanded;
+            expandedStart = legacy.size();
+        }
+
+        @Override protected final int firstPart(BlockState state) {
+            return state.getValue(partProperty()) >= expandedStart ? expandedStart : 0;
+        }
+
+        @Override protected final GameFixtureShapes.Layout layout(BlockState state) {
+            return firstPart(state) == 0 ? super.layout(state) : expanded;
+        }
+
+        @Override protected final BlockState getPlacementState(BlockPlaceContext context) {
+            return super.getPlacementState(context).setValue(partProperty(), expandedStart);
+        }
     }
 
     public static final class Racing extends Indexed implements SittableBlock {
@@ -167,6 +200,34 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
 
         //? if >=1.21 {
         public static final MapCodec<Dance> CODEC = simpleCodec(Dance::new);
+        @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        //?}
+    }
+
+    public static final class Basketball extends Resized {
+        private static final IntegerProperty PART = IntegerProperty.create("part", 0, 12);
+
+        public Basketball(Properties properties) {
+            super(GameFixtureShapes.BASKETBALL_ARCADE, GameFixtureShapes.BASKETBALL_ARCADE_EXPANDED, properties);
+        }
+        @Override protected IntegerProperty partProperty() { return PART; }
+
+        //? if >=1.21 {
+        public static final MapCodec<Basketball> CODEC = simpleCodec(Basketball::new);
+        @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        //?}
+    }
+
+    public static final class CardTable extends Resized {
+        private static final IntegerProperty PART = IntegerProperty.create("part", 0, 4);
+
+        public CardTable(Properties properties) {
+            super(GameFixtureShapes.CARD_TABLE_LEGACY, GameFixtureShapes.CARD_TABLE, properties);
+        }
+        @Override protected IntegerProperty partProperty() { return PART; }
+
+        //? if >=1.21 {
+        public static final MapCodec<CardTable> CODEC = simpleCodec(CardTable::new);
         @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
         //?}
     }

@@ -6,6 +6,7 @@ import com.craftdistrict.client.CraftDistrictClient;
 import com.craftdistrict.registry.CraftDistrictBlocks;
 import com.craftdistrict.registry.CraftDistrictCreativeTabs;
 import com.craftdistrict.registry.CraftDistrictEntities;
+import com.craftdistrict.registry.CraftDistrictGame;
 import com.craftdistrict.registry.CraftDistrictItems;
 import com.craftdistrict.registry.CraftDistrictAssembly;
 import com.craftdistrict.registry.CraftDistrictRoomNumbers;
@@ -42,6 +43,7 @@ public final class CraftDistrict {
         PoliceOfficeSecurityBlock.registerLegacyCleanup();
         SecurityScannerBlock.registerPassageTracking();
         CraftDistrictAssembly.register();
+        CraftDistrictGame.register();
         CraftDistrictRoomNumbers.register();
         com.craftdistrict.registry.CraftDistrictDoors.register();
         com.craftdistrict.door.SlidingDoorSensors.register();
