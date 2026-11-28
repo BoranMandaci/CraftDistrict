@@ -123,7 +123,9 @@ public final class CraftDistrictClient {
                     CraftDistrictBlocks.Sports.BICYCLE.get(), CraftDistrictBlocks.Game.FOOSBALL_TABLE.get(), CraftDistrictBlocks.Game.BILLIARD_TABLE.get(),
                     CraftDistrictBlocks.Game.TABLE_TENNIS_TABLE.get(), CraftDistrictBlocks.Game.DART_BOARD.get(),
                     CraftDistrictBlocks.Game.FOUR_IN_A_ROW.get(), CraftDistrictBlocks.Game.CLAW_MACHINE.get(),
-                    CraftDistrictBlocks.Game.GAMING_PC_TOWER.get());
+                    CraftDistrictBlocks.Game.PLAYSTATION_4.get(), CraftDistrictBlocks.Game.PLAYSTATION_5.get(),
+                    CraftDistrictBlocks.Game.XBOX_SERIES_X.get(), CraftDistrictBlocks.Game.VR_HEADSET.get(),
+                    CraftDistrictBlocks.Game.GAMING_PC_TOWER.get(), CraftDistrictBlocks.Game.GAMING_PC_SETUP.get());
             RenderTypeRegistry.register(RenderType.translucent(), CraftDistrictBlocks.Police.ONE_WAY_OBSERVATION_GLASS.get(),
                     CraftDistrictBlocks.Police.ONE_WAY_GLASS_BLOCK.get(), CraftDistrictBlocks.Hospital.IV_STAND.get(),
                     CraftDistrictBlocks.Hospital.MAMMOGRAPHY_MACHINE.get(), CraftDistrictBlocks.Hospital.INCUBATOR.get(),

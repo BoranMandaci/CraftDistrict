@@ -16,8 +16,41 @@ final class GameTableShapes {
     static final Layout TABLE_TENNIS = tableTennis();
     static final Layout AIR_HOCKEY = airHockey();
     static final Layout AIR_HOCKEY_LEGACY = legacyAirHockey();
+    static final Layout PC_SETUP = pcSetup();
+    static final Layout PC_SETUP_LEGACY = legacyPcSetup();
 
     private GameTableShapes() { }
+
+    private static Layout pcSetup() {
+        // Short sections keep the angled display's hitbox close to the screen.
+        VoxelShape mouseSide = Shapes.or(
+                box(1.77, 4.64, 5.58, 4.11, 13.26, 7.44), box(4.11, 4.64, 6.41, 6.46, 13.26, 8.42),
+                box(6.46, 4.64, 7.39, 8.81, 13.26, 9.39), box(8.81, 4.64, 8.36, 11.16, 13.26, 10.36),
+                box(11.16, 4.64, 9.33, 13.51, 13.26, 11.34), box(13.51, 4.64, 10.31, 15.86, 13.26, 11.93),
+                box(6.69, 0, 6.30, 8.42, .34, 9.61), box(8.62, 0, 8.22, 11.93, .34, 9.95),
+                box(6.97, 0, 9.07, 9.21, .39, 11.95), box(7.76, .34, 9.53, 8.84, 8.78, 10.52),
+                box(7.58, 7.82, 8.91, 9.51, 9.69, 10.29),
+                box(3.02, 0, .36, 12.07, .0625, 6.10), box(6.56, .0625, 2.23, 8.69, .82, 5.28));
+        VoxelShape keyboardSide = Shapes.or(
+                box(.14, 4.64, 11.28, 15.12, 13.26, 11.97), box(1.63, 5.22, 11.97, 13.63, 12.74, 12.23),
+                box(4.80, 0, 10.03, 10.46, .34, 12.75), box(6.95, 0, 12.27, 8.31, .39, 14.82),
+                box(7.18, .34, 12.66, 8.08, 8.78, 13.44), box(6.64, 7.82, 12.23, 8.62, 9.69, 13),
+                box(.68, 0, 1.11, 14.94, .84, 6.12));
+        VoxelShape[][] halves = {rotations(mouseSide), rotations(keyboardSide)};
+        return new Layout(2, halves, halves);
+    }
+
+    private static Layout legacyPcSetup() {
+        VoxelShape[][] single = {rotations(Shapes.or(
+                box(7.80, 0, 7.58, 13.59, .40, 11.91), box(9.67, .40, 8.98, 11.73, 7.96, 10.83),
+                box(6.00, 5.78, 8.12, 15.38, 12.29, 9.50),
+                box(1.38, 0, 8.02, 4.63, .35, 11.34), box(2.02, .35, 8.67, 3.90, 7.99, 10.53),
+                box(.81, 5.92, 7.66, 2.35, 13.92, 9.49), box(2.35, 5.92, 8.08, 3.90, 13.92, 10.13),
+                box(3.90, 5.92, 8.70, 5.46, 13.92, 10.46),
+                box(5.06, 0, 1.17, 14.80, .78, 5.45), box(.78, 0, 1.28, 4.65, .14, 6.19),
+                box(1.47, .14, 2.09, 3.97, 1.13, 5.53)))};
+        return new Layout(1, single, single);
+    }
 
     private static Layout foosball() {
         VoxelShape collision = Shapes.or(

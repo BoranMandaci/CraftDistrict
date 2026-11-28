@@ -167,6 +167,37 @@ public abstract class GameTableBlock extends MultiBlockDecorationBlock {
         @Override protected IntegerProperty partProperty() { return PART; }
     }
 
+    /** Saved single-block setups lack a part property and load as part 0. New placements use 1 and 2. */
+    public static final class PcSetup extends GameTableBlock {
+        private static final IntegerProperty PART = IntegerProperty.create("part", 0, 2);
+
+        //? if >=1.21 {
+        public static final MapCodec<PcSetup> CODEC = simpleCodec(PcSetup::new);
+        @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        //?}
+
+        public PcSetup(Properties properties) {
+            super(GameTableShapes.PC_SETUP, properties);
+            registerDefaultState(defaultBlockState().setValue(PART, 0));
+        }
+
+        @Override protected void addPartProperties(StateDefinition.Builder<Block, BlockState> builder) { builder.add(PART); }
+        @Override protected BlockState getPlacementState(BlockPlaceContext context) {
+            return super.getPlacementState(context).setValue(PART, 1);
+        }
+        @Override protected GameTableShapes.Layout layout(BlockState state) {
+            return state.getValue(PART) == 0 ? GameTableShapes.PC_SETUP_LEGACY : super.layout(state);
+        }
+        @Override protected int partIndex(BlockState state) { return Math.max(0, state.getValue(PART) - 1); }
+        @Override protected BlockState stateForPart(BlockState state, int index) {
+            return state.getValue(PART) == 0 ? state : state.setValue(PART, index + 1);
+        }
+        @Override public BlockState mirror(BlockState state, Mirror mirror) {
+            BlockState rotated = super.mirror(state, mirror);
+            return mirror == Mirror.NONE ? rotated : stateForPart(rotated, partIndex(state) ^ 1);
+        }
+    }
+
     public static final class Wide extends GameTableBlock {
         private static final IntegerProperty PART = IntegerProperty.create("part", 0, 5);
 

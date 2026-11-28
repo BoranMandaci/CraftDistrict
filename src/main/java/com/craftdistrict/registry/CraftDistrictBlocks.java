@@ -562,8 +562,8 @@ public final class CraftDistrictBlocks {
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.NINTENDO_SWITCH, hardwareProperties()));
         public static final RegistrySupplier<CollectionAccentBlock> GAMING_PC_TOWER = register("gaming_pc_tower",
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.GAMING_PC_TOWER, hardwareProperties()));
-        public static final RegistrySupplier<CollectionAccentBlock> GAMING_PC_SETUP = register("gaming_pc_setup",
-                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.GAMING_PC_SETUP, hardwareProperties()));
+        public static final RegistrySupplier<GameTableBlock.PcSetup> GAMING_PC_SETUP = register("gaming_pc_setup",
+                () -> new GameTableBlock.PcSetup(hardwareProperties()));
 
         private static BlockBehaviour.Properties hardwareProperties() {
             return properties().strength(1.05F).sound(SoundType.METAL);

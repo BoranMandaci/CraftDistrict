@@ -1,40 +1,1999 @@
 {
-  "parent": "craftdistrict:block/game/gaming_pc_setup",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "craftdistrict:block/particles/particle_metal",
+    "hardware": "craftdistrict:block/game/gaming_hardware",
+    "detail": "craftdistrict:block/game/gaming_hardware_detail"
+  },
+  "render_type": "minecraft:cutout",
   "display": {
     "gui": {
       "rotation": [23, 199, 0],
-      "translation": [-0.6429, 1.582, 1.1857],
-      "scale": [0.7766, 0.7766, 0.7766]
+      "translation": [0.18633, 1.2293, 0.3235],
+      "scale": [0.44977, 0.44977, 0.44977]
     },
     "ground": {
       "rotation": [0, 0, 0],
-      "translation": [-0.0224, 3.0912, 0.4088],
-      "scale": [0.28, 0.28, 0.28]
+      "translation": [-0.08506, 3.06177, 0.07823],
+      "scale": [0.19081, 0.19081, 0.19081]
     },
     "fixed": {
       "rotation": [7, 199, 0],
-      "translation": [-0.5464, 0.9036, -0.4609],
-      "scale": [0.66, 0.66, 0.66]
+      "translation": [0.15562, 0.68375, -0.59108],
+      "scale": [0.37563, 0.37563, 0.37563]
     },
     "thirdperson_righthand": {
       "rotation": [75, 45, 0],
-      "translation": [0.5808, 2.7899, 0.5712],
-      "scale": [0.37, 0.37, 0.37]
+      "translation": [0.13871, 2.2014, 0.5602],
+      "scale": [0.25642, 0.25642, 0.25642]
     },
     "thirdperson_lefthand": {
       "rotation": [75, -45, 0],
-      "translation": [-0.4762, 2.6984, 0.8455],
-      "scale": [0.37, 0.37, 0.37]
+      "translation": [-0.13871, 2.2014, 0.5602],
+      "scale": [0.25642, 0.25642, 0.25642]
     },
     "firstperson_righthand": {
       "rotation": [8, 135, 0],
-      "translation": [0.5405, 1.1331, -0.1894],
-      "scale": [0.42, 0.42, 0.42]
+      "translation": [1.06484, 0.86159, 0.08064],
+      "scale": [0.32193, 0.32193, 0.32193]
     },
     "firstperson_lefthand": {
       "rotation": [8, 225, 0],
-      "translation": [-0.6593, 0.9543, -0.0776],
-      "scale": [0.42, 0.42, 0.42]
+      "translation": [-1.06484, 0.86159, 0.08064],
+      "scale": [0.32193, 0.32193, 0.32193]
     }
-  }
+  },
+  "elements": [
+    {
+      "name": "Side panel housing",
+      "from": [-7.12, 4.64, 11.32],
+      "to": [7.86, 13.25625, 11.97],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side display glass",
+      "from": [-6.92, 4.99, 11.287],
+      "to": [7.66, 13.05625, 11.32],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "east": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "down": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "up": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "north": {"texture": "#detail", "uv": [8.0625, 3.375, 11.4375, 5.3125]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side rear enclosure",
+      "from": [-5.622, 5.22, 11.97],
+      "to": [6.362, 12.73625, 12.23],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.90625, 7.40625, 13.28125, 9.21875]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side VESA mounting plate",
+      "from": [-0.62, 7.82, 12.23],
+      "to": [1.36, 9.69, 12.47],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side tilt hinge",
+      "from": [-0.36, 8.2, 12.47],
+      "to": [1.1, 9.15, 13.0],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side stand neck",
+      "from": [-0.07, 0.34, 12.67],
+      "to": [0.81, 8.78, 13.32],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side height adjustment slide",
+      "from": [0.09, 5.37, 13.31],
+      "to": [0.65, 8.53, 13.44],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side rear heel",
+      "from": [-0.31, 0.06, 12.27],
+      "to": [1.05, 0.39, 14.82],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side rear rubber foot",
+      "from": [-0.12, 0, 13.97],
+      "to": [0.86, 0.06, 14.64],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Side splayed stand foot",
+      "from": [-0.67475, 0, 6.26583],
+      "to": [-0.21475, 0.34, 9.64583],
+      "rotation": {"origin": [-0.44475, 0, 7.95583], "axis": "y", "angle": 22.5},
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Side splayed stand foot",
+      "from": [0.58146, 0, 8.85092],
+      "to": [3.96146, 0.34, 9.31092],
+      "rotation": {"origin": [2.27146, 0, 9.08092], "axis": "y", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Side status LED",
+      "from": [-5.4722, 4.75, 11.292],
+      "to": [-5.1726, 4.83, 11.32],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "east": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "down": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "up": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "north": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]}
+      },
+      "rotation": {"origin": [7.86, 0, 11.32], "axis": "y", "angle": -22.5}
+    },
+    {
+      "name": "Flat mousepad",
+      "from": [-4.98, 0, 0.36],
+      "to": [4.07, 0.0625, 6.1],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis caps",
+      "from": [-1.4378, 0.0625, 2.2396],
+      "to": [0.553, 0.3361, 5.2708],
+      "faces": {
+        "up": {"texture": "#detail", "uv": [1.71875, 6.0, 2.5, 7.1875]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [-0.9302, 0.0625, 2.2396],
+      "to": [0.0238, 0.3361, 2.2396],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [0.19232, 0.0625, 2.1698],
+      "to": [0.19232, 0.3361, 2.64645],
+      "rotation": {"origin": [0.19232, 0.1993, 2.40812], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [0.45692, 0.0625, 2.55754],
+      "to": [0.45692, 0.3361, 3.05966],
+      "rotation": {"origin": [0.45692, 0.1993, 2.80859], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [0.553, 0.0625, 3.04055],
+      "to": [0.553, 0.3361, 4.9648],
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [0.4, 0.0625, 4.90143],
+      "to": [0.4, 0.3361, 5.33417],
+      "rotation": {"origin": [0.4, 0.1993, 5.1178], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [-1.1714, 0.0625, 5.2708],
+      "to": [0.247, 0.3361, 5.2708],
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [-1.49297, 0.0625, 5.1376],
+      "to": [-1.11623, 0.3361, 5.1376],
+      "rotation": {"origin": [-1.3046, 0.1993, 5.1376], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [-1.4378, 0.0625, 2.99164],
+      "to": [-1.4378, 0.3361, 5.0044],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [-1.35138, 0.0625, 2.55716],
+      "to": [-1.35138, 0.3361, 3.00883],
+      "rotation": {"origin": [-1.35138, 0.1993, 2.783], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Low mouse chassis edge",
+      "from": [-1.33429, 0.0625, 2.40698],
+      "to": [-0.86087, 0.3361, 2.40698],
+      "rotation": {"origin": [-1.09758, 0.1993, 2.40698], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Curved palm shell caps",
+      "from": [-1.337, 0.3145, 2.3404],
+      "to": [0.391, 0.6241, 3.9748],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [15.09375, 7.59375, 15.78125, 8.21875]},
+        "up": {"texture": "#detail", "uv": [15.09375, 8.21875, 15.78125, 7.59375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [-0.887, 0.3145, 2.3404],
+      "to": [-0.0374, 0.6241, 2.3404],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [0.10056, 0.3145, 2.28325],
+      "to": [0.10056, 0.6241, 2.67346],
+      "rotation": {"origin": [0.10056, 0.4693, 2.47836], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [0.31476, 0.3145, 2.60116],
+      "to": [0.31476, 0.6241, 2.9996],
+      "rotation": {"origin": [0.31476, 0.4693, 2.80038], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [0.391, 0.3145, 2.98444],
+      "to": [0.391, 0.6241, 3.748],
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [0.2776, 0.3145, 3.70103],
+      "to": [0.2776, 0.6241, 4.02177],
+      "rotation": {"origin": [0.2776, 0.4693, 3.8614], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [-1.121, 0.3145, 3.9748],
+      "to": [0.1642, 0.6241, 3.9748],
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [-1.38173, 0.3145, 3.8668],
+      "to": [-1.07627, 0.6241, 3.8668],
+      "rotation": {"origin": [-1.229, 0.4693, 3.8668], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [-1.337, 0.3145, 3.04826],
+      "to": [-1.337, 0.6241, 3.7588],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [-1.24583, 0.3145, 2.58993],
+      "to": [-1.24583, 0.6241, 3.06639],
+      "rotation": {"origin": [-1.24583, 0.4693, 2.82816], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Curved palm shell edge",
+      "from": [-1.2101, 0.3145, 2.47423],
+      "to": [-0.83157, 0.6241, 2.47423],
+      "rotation": {"origin": [-1.02083, 0.4693, 2.47423], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown caps",
+      "from": [-1.1822, 0.6241, 2.5492],
+      "to": [0.33274, 0.8185, 3.802],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [13.84375, 8.8125, 14.4375, 9.3125]},
+        "up": {"texture": "#detail", "uv": [13.84375, 9.3125, 14.4375, 8.8125]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [-0.8438, 0.6241, 2.5492],
+      "to": [-0.077, 0.8185, 2.5492],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [0.03993, 0.6241, 2.50077],
+      "to": [0.03993, 0.8185, 2.83148],
+      "rotation": {"origin": [0.03993, 0.7213, 2.66613], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [0.2448, 0.6241, 2.76556],
+      "to": [0.2448, 0.8185, 3.22519],
+      "rotation": {"origin": [0.2448, 0.7213, 2.99537], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [0.24076, 0.6241, 3.1894],
+      "to": [0.24076, 0.8185, 3.67012],
+      "rotation": {"origin": [0.24076, 0.7213, 3.42976], "axis": "y", "angle": -22.5},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [0.07369, 0.6241, 3.62072],
+      "to": [0.07369, 0.8185, 3.8331],
+      "rotation": {"origin": [0.07369, 0.7213, 3.72691], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [-0.9194, 0.6241, 3.802],
+      "to": [-0.0014, 0.8185, 3.802],
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [-1.23662, 0.6241, 3.6706],
+      "to": [-0.86498, 0.8185, 3.6706],
+      "rotation": {"origin": [-1.0508, 0.7213, 3.6706], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [-1.1822, 0.6241, 3.00331],
+      "to": [-1.1822, 0.8185, 3.5392],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [-1.14129, 0.6241, 2.79764],
+      "to": [-1.14129, 0.8185, 3.01145],
+      "rotation": {"origin": [-1.14129, 0.7213, 2.90455], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Raised palm crown edge",
+      "from": [-1.15352, 0.6241, 2.67749],
+      "to": [-0.79066, 0.8185, 2.67749],
+      "rotation": {"origin": [-0.97209, 0.7213, 2.67749], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Thumb grip insert",
+      "from": [0.3658, 0.2425, 3.3052],
+      "to": [0.6322, 0.4585, 4.2988],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Button and wheel carrier",
+      "from": [-1.2542, 0.3289, 3.7948],
+      "to": [0.3226, 0.5089, 5.0692],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button caps",
+      "from": [-1.2794, 0.5089, 3.9748],
+      "to": [-0.5666, 0.6889, 5.1916],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [15.46875, 8.8125, 15.84375, 9.28125]},
+        "up": {"texture": "#detail", "uv": [15.46875, 8.8125, 15.84375, 9.28125]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-1.0958, 0.5089, 3.9748],
+      "to": [-0.5666, 0.6889, 3.9748],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-1.31742, 0.5089, 4.0666],
+      "to": [-1.05778, 0.6889, 4.0666],
+      "rotation": {"origin": [-1.1876, 0.5989, 4.0666], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-1.2794, 0.5089, 4.1584],
+      "to": [-1.2794, 0.6889, 5.0008],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-1.31891, 0.5089, 5.0962],
+      "to": [-1.04909, 0.6889, 5.0962],
+      "rotation": {"origin": [-1.184, 0.5989, 5.0962], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-1.0886, 0.5089, 5.1916],
+      "to": [-0.5666, 0.6889, 5.1916],
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-0.5666, 0.5089, 3.9748],
+      "to": [-0.5666, 0.6889, 5.1916],
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button caps",
+      "from": [-0.3434, 0.5089, 4.0324],
+      "to": [0.3694, 0.6889, 5.2492],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [15.84375, 8.8125, 15.46875, 9.28125]},
+        "up": {"texture": "#detail", "uv": [15.84375, 8.8125, 15.46875, 9.28125]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-0.3434, 0.5089, 4.0324],
+      "to": [0.1858, 0.6889, 4.0324],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [0.2776, 0.5089, 3.99438],
+      "to": [0.2776, 0.6889, 4.25402],
+      "rotation": {"origin": [0.2776, 0.5989, 4.1242], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [0.3694, 0.5089, 4.216],
+      "to": [0.3694, 0.6889, 5.0584],
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [0.274, 0.5089, 5.01889],
+      "to": [0.274, 0.6889, 5.28871],
+      "rotation": {"origin": [0.274, 0.5989, 5.1538], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-0.3434, 0.5089, 5.2492],
+      "to": [0.1786, 0.6889, 5.2492],
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Independent primary mouse button edge",
+      "from": [-0.3434, 0.5089, 4.0324],
+      "to": [-0.3434, 0.6889, 5.2492],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Scroll wheel well",
+      "from": [-0.5702, 0.5089, 4.1692],
+      "to": [-0.3398, 0.56074, 4.9108],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "east": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "up": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "north": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "south": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel caps",
+      "from": [-0.54356, 0.56074, 4.2412],
+      "to": [-0.36644, 0.8149, 4.7884],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [1.375, 13.0, 1.75, 13.375]},
+        "east": {"texture": "#detail", "uv": [1.375, 13.0, 1.75, 13.375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.61114, 4.66673],
+      "to": [-0.36644, 0.61114, 4.80927],
+      "rotation": {"origin": [-0.455, 0.61114, 4.738], "axis": "x", "angle": -45},
+      "faces": {
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.66154, 4.7884],
+      "to": [-0.36644, 0.7141, 4.7884],
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.69323, 4.738],
+      "to": [-0.36644, 0.83577, 4.738],
+      "rotation": {"origin": [-0.455, 0.7645, 4.738], "axis": "x", "angle": -45},
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.8149, 4.342],
+      "to": [-0.36644, 0.8149, 4.6876],
+      "faces": {
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.69323, 4.2916],
+      "to": [-0.36644, 0.83577, 4.2916],
+      "rotation": {"origin": [-0.455, 0.7645, 4.2916], "axis": "x", "angle": 45},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.66154, 4.2412],
+      "to": [-0.36644, 0.7141, 4.2412],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Faceted scroll wheel edge",
+      "from": [-0.54356, 0.61114, 4.22033],
+      "to": [-0.36644, 0.61114, 4.36287],
+      "rotation": {"origin": [-0.455, 0.61114, 4.2916], "axis": "x", "angle": 45},
+      "faces": {
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Independent thumb button",
+      "from": [0.553, 0.4297, 3.3988],
+      "to": [0.6898, 0.5521, 3.694],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+      }
+    },
+    {
+      "name": "Independent thumb button",
+      "from": [0.553, 0.4297, 3.8452],
+      "to": [0.6898, 0.5521, 4.1404],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+      }
+    },
+    {
+      "name": "Main panel housing",
+      "from": [8.14, 4.64, 11.32],
+      "to": [23.12, 13.25625, 11.97],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Main display glass",
+      "from": [8.34, 4.99, 11.287],
+      "to": [22.92, 13.05625, 11.32],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "east": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "down": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "up": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "north": {"texture": "#detail", "uv": [4.4375, 3.375, 7.8125, 5.3125]}
+      }
+    },
+    {
+      "name": "Main rear enclosure",
+      "from": [9.638, 5.22, 11.97],
+      "to": [21.622, 12.73625, 12.23],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.90625, 7.40625, 13.28125, 9.21875]}
+      }
+    },
+    {
+      "name": "Main VESA mounting plate",
+      "from": [14.64, 7.82, 12.23],
+      "to": [16.62, 9.69, 12.47],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Main tilt hinge",
+      "from": [14.9, 8.2, 12.47],
+      "to": [16.36, 9.15, 13.0],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+      }
+    },
+    {
+      "name": "Main stand neck",
+      "from": [15.19, 0.34, 12.67],
+      "to": [16.07, 8.78, 13.32],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Main height adjustment slide",
+      "from": [15.35, 5.37, 13.31],
+      "to": [15.91, 8.53, 13.44],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+      }
+    },
+    {
+      "name": "Main rear heel",
+      "from": [14.95, 0.06, 12.27],
+      "to": [16.31, 0.39, 14.82],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Main rear rubber foot",
+      "from": [15.14, 0, 13.97],
+      "to": [16.12, 0.06, 14.64],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Main splayed stand foot",
+      "from": [13.93, 0, 9.7],
+      "to": [14.39, 0.34, 13.08],
+      "rotation": {"origin": [14.16, 0, 11.39], "axis": "y", "angle": 45},
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Main splayed stand foot",
+      "from": [16.87, 0, 9.7],
+      "to": [17.33, 0.34, 13.08],
+      "rotation": {"origin": [17.1, 0, 11.39], "axis": "y", "angle": -45},
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Main status LED",
+      "from": [9.7878, 4.75, 11.292],
+      "to": [10.0874, 4.83, 11.32],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "east": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "down": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "up": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]},
+        "north": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]}
+      }
+    },
+    {
+      "name": "Keyboard lower chassis",
+      "from": [8.68, 0, 1.13],
+      "to": [22.94, 0.25, 6.12],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Keyboard switch plate",
+      "from": [8.76, 0.25, 1.24],
+      "to": [22.86, 0.42, 6.02],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Subtle front RGB diffuser",
+      "from": [8.97, 0.13, 1.112],
+      "to": [13.53, 0.2, 1.13],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [14.40625, 13.40625, 14.84375, 13.84375]}
+      }
+    },
+    {
+      "name": "Subtle front RGB diffuser",
+      "from": [13.53, 0.13, 1.112],
+      "to": [18.09, 0.2, 1.13],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]}
+      }
+    },
+    {
+      "name": "Subtle front RGB diffuser",
+      "from": [18.09, 0.13, 1.112],
+      "to": [22.65, 0.2, 1.13],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [12.90625, 13.40625, 13.34375, 13.84375]}
+      }
+    },
+    {
+      "name": "Key Esc",
+      "from": [21.933, 0.42, 5.42],
+      "to": [22.62, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F1",
+      "from": [20.7934, 0.42, 5.42],
+      "to": [21.4804, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F2",
+      "from": [20.0234, 0.42, 5.42],
+      "to": [20.7104, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F3",
+      "from": [19.2534, 0.42, 5.42],
+      "to": [19.9404, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F4",
+      "from": [18.4834, 0.42, 5.42],
+      "to": [19.1704, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F5",
+      "from": [17.4978, 0.42, 5.42],
+      "to": [18.1848, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F6",
+      "from": [16.7278, 0.42, 5.42],
+      "to": [17.4148, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F7",
+      "from": [15.9578, 0.42, 5.42],
+      "to": [16.6448, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F8",
+      "from": [15.1878, 0.42, 5.42],
+      "to": [15.8748, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F9",
+      "from": [14.2022, 0.42, 5.42],
+      "to": [14.8892, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F10",
+      "from": [13.4322, 0.42, 5.42],
+      "to": [14.1192, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F11",
+      "from": [12.6622, 0.42, 5.42],
+      "to": [13.3492, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F12",
+      "from": [11.8922, 0.42, 5.42],
+      "to": [12.5792, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key ~",
+      "from": [21.933, 0.42, 4.48],
+      "to": [22.62, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 1",
+      "from": [21.163, 0.42, 4.48],
+      "to": [21.85, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 2",
+      "from": [20.393, 0.42, 4.48],
+      "to": [21.08, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 3",
+      "from": [19.623, 0.42, 4.48],
+      "to": [20.31, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 4",
+      "from": [18.853, 0.42, 4.48],
+      "to": [19.54, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 5",
+      "from": [18.083, 0.42, 4.48],
+      "to": [18.77, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 6",
+      "from": [17.313, 0.42, 4.48],
+      "to": [18.0, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 7",
+      "from": [16.543, 0.42, 4.48],
+      "to": [17.23, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 8",
+      "from": [15.773, 0.42, 4.48],
+      "to": [16.46, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 9",
+      "from": [15.003, 0.42, 4.48],
+      "to": [15.69, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key 0",
+      "from": [14.233, 0.42, 4.48],
+      "to": [14.92, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key -",
+      "from": [13.463, 0.42, 4.48],
+      "to": [14.15, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key =",
+      "from": [12.693, 0.42, 4.48],
+      "to": [13.38, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Bk",
+      "from": [11.153, 0.42, 4.48],
+      "to": [12.61, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Tab",
+      "from": [21.548, 0.42, 3.74],
+      "to": [22.62, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Q",
+      "from": [20.778, 0.42, 3.74],
+      "to": [21.465, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key W",
+      "from": [20.008, 0.42, 3.74],
+      "to": [20.695, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key E",
+      "from": [19.238, 0.42, 3.74],
+      "to": [19.925, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key R",
+      "from": [18.468, 0.42, 3.74],
+      "to": [19.155, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key T",
+      "from": [17.698, 0.42, 3.74],
+      "to": [18.385, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Y",
+      "from": [16.928, 0.42, 3.74],
+      "to": [17.615, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key U",
+      "from": [16.158, 0.42, 3.74],
+      "to": [16.845, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key I",
+      "from": [15.388, 0.42, 3.74],
+      "to": [16.075, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key O",
+      "from": [14.618, 0.42, 3.74],
+      "to": [15.305, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key P",
+      "from": [13.848, 0.42, 3.74],
+      "to": [14.535, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key [",
+      "from": [13.078, 0.42, 3.74],
+      "to": [13.765, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key ]",
+      "from": [12.308, 0.42, 3.74],
+      "to": [12.995, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key |",
+      "from": [11.153, 0.42, 3.74],
+      "to": [12.225, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Caps",
+      "from": [21.3555, 0.42, 3.0],
+      "to": [22.62, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key A",
+      "from": [20.5855, 0.42, 3.0],
+      "to": [21.2725, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key S",
+      "from": [19.8155, 0.42, 3.0],
+      "to": [20.5025, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key D",
+      "from": [19.0455, 0.42, 3.0],
+      "to": [19.7325, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key F",
+      "from": [18.2755, 0.42, 3.0],
+      "to": [18.9625, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key G",
+      "from": [17.5055, 0.42, 3.0],
+      "to": [18.1925, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key H",
+      "from": [16.7355, 0.42, 3.0],
+      "to": [17.4225, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key J",
+      "from": [15.9655, 0.42, 3.0],
+      "to": [16.6525, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key K",
+      "from": [15.1955, 0.42, 3.0],
+      "to": [15.8825, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key L",
+      "from": [14.4255, 0.42, 3.0],
+      "to": [15.1125, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key ;",
+      "from": [13.6555, 0.42, 3.0],
+      "to": [14.3425, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key '",
+      "from": [12.8855, 0.42, 3.0],
+      "to": [13.5725, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Ent",
+      "from": [11.153, 0.42, 3.0],
+      "to": [12.8025, 0.76, 3.57],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Shift",
+      "from": [20.9705, 0.42, 2.26],
+      "to": [22.62, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Z",
+      "from": [20.2005, 0.42, 2.26],
+      "to": [20.8875, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key X",
+      "from": [19.4305, 0.42, 2.26],
+      "to": [20.1175, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key C",
+      "from": [18.6605, 0.42, 2.26],
+      "to": [19.3475, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key V",
+      "from": [17.8905, 0.42, 2.26],
+      "to": [18.5775, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key B",
+      "from": [17.1205, 0.42, 2.26],
+      "to": [17.8075, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key N",
+      "from": [16.3505, 0.42, 2.26],
+      "to": [17.0375, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key M",
+      "from": [15.5805, 0.42, 2.26],
+      "to": [16.2675, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key ,",
+      "from": [14.8105, 0.42, 2.26],
+      "to": [15.4975, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key .",
+      "from": [14.0405, 0.42, 2.26],
+      "to": [14.7275, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key /",
+      "from": [13.2705, 0.42, 2.26],
+      "to": [13.9575, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Sh",
+      "from": [11.153, 0.42, 2.26],
+      "to": [13.1875, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Ctrl",
+      "from": [21.7405, 0.42, 1.52],
+      "to": [22.62, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Fn",
+      "from": [20.778, 0.42, 1.52],
+      "to": [21.6575, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Alt",
+      "from": [19.8155, 0.42, 1.52],
+      "to": [20.695, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Space",
+      "from": [15.003, 0.42, 1.52],
+      "to": [19.7325, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Alt",
+      "from": [14.0405, 0.42, 1.52],
+      "to": [14.92, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Fn",
+      "from": [13.078, 0.42, 1.52],
+      "to": [13.9575, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key M",
+      "from": [12.1155, 0.42, 1.52],
+      "to": [12.995, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Ctrl",
+      "from": [11.153, 0.42, 1.52],
+      "to": [12.0325, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Pr",
+      "from": [10.4215, 0.42, 5.42],
+      "to": [11.0007, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Sc",
+      "from": [9.7362, 0.42, 5.42],
+      "to": [10.3154, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Pa",
+      "from": [9.0509, 0.42, 5.42],
+      "to": [9.6301, 0.835, 5.99],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Ins",
+      "from": [10.4215, 0.42, 4.48],
+      "to": [11.0007, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Hm",
+      "from": [9.7362, 0.42, 4.48],
+      "to": [10.3154, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key PU",
+      "from": [9.0509, 0.42, 4.48],
+      "to": [9.6301, 0.81, 5.05],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key Del",
+      "from": [10.4215, 0.42, 3.74],
+      "to": [11.0007, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key End",
+      "from": [9.7362, 0.42, 3.74],
+      "to": [10.3154, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key PD",
+      "from": [9.0509, 0.42, 3.74],
+      "to": [9.6301, 0.785, 4.31],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key ^",
+      "from": [9.7362, 0.42, 2.26],
+      "to": [10.3154, 0.735, 2.83],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key <",
+      "from": [10.4215, 0.42, 1.52],
+      "to": [11.0007, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key v",
+      "from": [9.7362, 0.42, 1.52],
+      "to": [10.3154, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    },
+    {
+      "name": "Key >",
+      "from": [9.0509, 0.42, 1.52],
+      "to": [9.6301, 0.71, 2.09],
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#detail", "uv": [5.15625, 11.71875, 5.625, 12.125]}
+      }
+    }
+  ]
 }

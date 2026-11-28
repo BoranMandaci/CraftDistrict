@@ -2,578 +2,1466 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "craftdistrict:block/particles/particle_metal",
-    "hardware": "craftdistrict:block/game/gaming_hardware"
+    "hardware": "craftdistrict:block/game/gaming_hardware",
+    "detail": "craftdistrict:block/game/gaming_hardware_detail"
   },
+  "render_type": "minecraft:cutout",
   "elements": [
     {
-      "name": "Low rubber rail",
-      "from": [2.35, 0.0, 6.91],
-      "to": [13.65, 0.2, 7.62],
+      "name": "Rubber foot bar",
+      "from": [2.54, 0, 6.55],
+      "to": [13.46, 0.2, 7.08],
       "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
         "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
       }
     },
     {
-      "name": "Low rubber rail",
-      "from": [2.35, 0.0, 12.9],
-      "to": [13.65, 0.2, 13.61],
+      "name": "Rubber foot bar",
+      "from": [2.54, 0, 13.68],
+      "to": [13.46, 0.2, 14.21],
       "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
         "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
       }
     },
     {
-      "name": "Lower slab",
-      "from": [1.74, 0.2, 6.12],
-      "to": [14.26, 1.11, 14.29],
+      "name": "Raked lower chassis caps",
+      "from": [1.51, 0.2, 5.1665],
+      "to": [14.49, 1.15, 15.5],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "west": {"texture": "#detail", "uv": [0.125, 12.375, 3.03125, 12.75]},
+        "east": {"texture": "#detail", "uv": [0.125, 12.75, 3.03125, 12.375]}
+      }
+    },
+    {
+      "name": "Raked lower chassis edge",
+      "from": [1.51, 0.2, 5.56],
+      "to": [14.49, 0.2, 15.5],
+      "faces": {
         "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Beveled lower front",
-      "from": [1.88, 0.26, 5.83],
-      "to": [14.12, 1.03, 6.23],
-      "rotation": {"origin": [8.0, 0.65, 6.03], "axis": "x", "angle": -22.5},
+      "name": "Raked lower chassis edge",
+      "from": [1.51, 0.16086, 15.30325],
+      "to": [14.49, 1.18914, 15.30325],
+      "rotation": {"origin": [8.0, 0.675, 15.30325], "axis": "x", "angle": -22.5},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 10.40625, 15.59375, 10.96875]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Recessed center seam and I/O",
-      "from": [2.07, 1.11, 6.3],
-      "to": [13.93, 1.47, 14.08],
+      "name": "Raked lower chassis edge",
+      "from": [1.51, 1.15, 5.1665],
+      "to": [14.49, 1.15, 15.1065],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [0.40625, 11.40625, 3.09375, 11.90625]},
-        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
-      }
-    },
-    {
-      "name": "Upper slab",
-      "from": [1.5, 1.47, 6.04],
-      "to": [14.5, 2.48, 13.95],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 0.40625, 15.59375, 2.21875]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
-      }
-    },
-    {
-      "name": "Sloped upper front",
-      "from": [1.65, 1.53, 5.76],
-      "to": [14.35, 2.31, 6.18],
-      "rotation": {"origin": [8.0, 1.92, 5.97], "axis": "x", "angle": -22.5},
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 10.40625, 15.59375, 10.96875]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
-      }
-    },
-    {
-      "name": "Lower controller shell",
-      "from": [6.35, 0.24, 2.74],
-      "to": [9.05, 0.92, 4.71],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
-      }
-    },
-    {
-      "name": "Center control deck",
-      "from": [6.45, 0.92, 2.77],
-      "to": [8.95, 1.21, 4.64],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
         "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Control shoulder",
-      "from": [5.27, 0.32, 2.81],
-      "to": [6.46, 1.18, 4.5],
+      "name": "Raked lower chassis edge",
+      "from": [1.51, 0.16086, 5.36325],
+      "to": [14.49, 1.18914, 5.36325],
+      "rotation": {"origin": [8.0, 0.675, 5.36325], "axis": "x", "angle": -22.5},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+      }
+    },
+    {
+      "name": "Recessed horizontal waist",
+      "from": [1.88, 1.15, 5.74],
+      "to": [14.12, 1.48, 15.0],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Matte lid panel caps",
+      "from": [1.45, 1.48, 4.8975],
+      "to": [9.82, 2.5, 15.27],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [0.125, 12.375, 3.03125, 12.75]},
+        "east": {"texture": "#detail", "uv": [0.125, 12.75, 3.03125, 12.375]}
+      }
+    },
+    {
+      "name": "Matte lid panel edge",
+      "from": [1.45, 1.48, 5.32],
+      "to": [9.82, 1.48, 15.27],
+      "faces": {
         "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Taper near trigger",
-      "from": [5.44, 0.44, 4.5],
-      "to": [6.43, 1.095, 4.75],
+      "name": "Matte lid panel edge",
+      "from": [1.45, 1.43798, 15.05875],
+      "to": [9.82, 2.54202, 15.05875],
+      "rotation": {"origin": [5.635, 1.99, 15.05875], "axis": "x", "angle": -22.5},
       "faces": {
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Trigger",
-      "from": [5.52, 0.51, 4.75],
-      "to": [6.35, 0.98, 5.01],
+      "name": "Matte lid panel edge",
+      "from": [1.45, 2.5, 4.8975],
+      "to": [9.82, 2.5, 14.8475],
       "faces": {
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
-      }
-    },
-    {
-      "name": "Grip sole",
-      "from": [5.48, 0.0, 1.76],
-      "to": [6.4, 0.23, 2.95],
-      "rotation": {"origin": [5.94, 0.0, 3.09], "axis": "y", "angle": 22.5},
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
-      }
-    },
-    {
-      "name": "Swept hand grip",
-      "from": [5.31, 0.16, 1.72],
-      "to": [6.57, 0.94, 3.24],
-      "rotation": {"origin": [5.94, 0.0, 3.09], "axis": "y", "angle": 22.5},
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
-      }
-    },
-    {
-      "name": "Rounded grip tip",
-      "from": [5.51, 0.22, 1.54],
-      "to": [6.37, 0.86, 1.72],
-      "rotation": {"origin": [5.94, 0.0, 3.09], "axis": "y", "angle": 22.5},
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
-      }
-    },
-    {
-      "name": "Hand grip crown",
-      "from": [5.4, 0.94, 1.88],
-      "to": [6.48, 1.06, 3.11],
-      "rotation": {"origin": [5.94, 0.0, 3.09], "axis": "y", "angle": 22.5},
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
         "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Control shoulder",
-      "from": [8.94, 0.32, 2.81],
-      "to": [10.13, 1.18, 4.5],
+      "name": "Matte lid panel edge",
+      "from": [1.45, 1.43798, 5.10875],
+      "to": [9.82, 2.54202, 5.10875],
+      "rotation": {"origin": [5.635, 1.99, 5.10875], "axis": "x", "angle": -22.5},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
       }
     },
     {
-      "name": "Taper near trigger",
-      "from": [8.97, 0.44, 4.5],
-      "to": [9.96, 1.095, 4.75],
+      "name": "Gloss lid panel caps",
+      "from": [9.96, 1.48, 4.8975],
+      "to": [14.55, 2.5, 15.27],
       "faces": {
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+        "west": {"texture": "#detail", "uv": [3.28125, 12.375, 6.1875, 12.75]},
+        "east": {"texture": "#detail", "uv": [3.28125, 12.75, 6.1875, 12.375]}
       }
     },
     {
-      "name": "Trigger",
-      "from": [9.05, 0.51, 4.75],
-      "to": [9.88, 0.98, 5.01],
+      "name": "Gloss lid panel edge",
+      "from": [9.96, 1.48, 5.32],
+      "to": [14.55, 1.48, 15.27],
       "faces": {
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "down": {"texture": "#detail", "uv": [2.0, 13.0, 2.1875, 13.1875]}
       }
     },
     {
-      "name": "Grip sole",
-      "from": [9.0, 0.0, 1.76],
-      "to": [9.92, 0.23, 2.95],
-      "rotation": {"origin": [9.46, 0.0, 3.09], "axis": "y", "angle": -22.5},
+      "name": "Gloss lid panel edge",
+      "from": [9.96, 1.43798, 15.05875],
+      "to": [14.55, 2.54202, 15.05875],
+      "rotation": {"origin": [12.255, 1.99, 15.05875], "axis": "x", "angle": -22.5},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "south": {"texture": "#detail", "uv": [2.0, 13.0, 2.1875, 13.1875]}
       }
     },
     {
-      "name": "Swept hand grip",
-      "from": [8.83, 0.16, 1.72],
-      "to": [10.09, 0.94, 3.24],
-      "rotation": {"origin": [9.46, 0.0, 3.09], "axis": "y", "angle": -22.5},
+      "name": "Gloss lid panel edge",
+      "from": [9.96, 2.5, 4.8975],
+      "to": [14.55, 2.5, 14.8475],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "up": {"texture": "#detail", "uv": [2.0, 13.0, 2.1875, 13.1875]}
       }
     },
     {
-      "name": "Rounded grip tip",
-      "from": [9.03, 0.22, 1.54],
-      "to": [9.89, 0.86, 1.72],
-      "rotation": {"origin": [9.46, 0.0, 3.09], "axis": "y", "angle": -22.5},
+      "name": "Gloss lid panel edge",
+      "from": [9.96, 1.43798, 5.10875],
+      "to": [14.55, 2.54202, 5.10875],
+      "rotation": {"origin": [12.255, 1.99, 5.10875], "axis": "x", "angle": -22.5},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "down": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+        "north": {"texture": "#detail", "uv": [2.0, 13.0, 2.1875, 13.1875]}
       }
     },
     {
-      "name": "Hand grip crown",
-      "from": [8.92, 0.94, 1.88],
-      "to": [10.0, 1.06, 3.11],
-      "rotation": {"origin": [9.46, 0.0, 3.09], "axis": "y", "angle": -22.5},
+      "name": "Inset blue lid seam",
+      "from": [9.82, 1.48, 5.35],
+      "to": [9.96, 2.39, 14.79],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+        "up": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "north": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "south": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]}
       }
     },
     {
-      "name": "Touch surface",
-      "from": [6.87, 1.21, 3.69],
-      "to": [8.53, 1.33, 4.43],
+      "name": "Slot-loading optical drive",
+      "from": [8.77, 1.24, 5.7],
+      "to": [13.83, 1.35, 5.74],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "west": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "east": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "down": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "up": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]},
+        "north": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
+      }
+    },
+    {
+      "name": "Front USB socket rim",
+      "from": [3.55, 1.16, 5.62],
+      "to": [4.25, 1.44, 5.74],
+      "faces": {
         "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
         "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [2.90625, 7.90625, 4.15625, 8.59375], "rotation": 180}
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "north": {"texture": "#detail", "uv": [5.5625, 10.71875, 6.3125, 11.03125]}
       }
     },
     {
-      "name": "Stick socket",
-      "from": [6.5704, 1.21, 2.7846],
-      "to": [7.2696, 1.29, 3.4654],
+      "name": "Front USB socket rim",
+      "from": [5.0, 1.16, 5.62],
+      "to": [5.7, 1.44, 5.74],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
         "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
         "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+        "down": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
+        "north": {"texture": "#detail", "uv": [5.5625, 10.71875, 6.3125, 11.03125]}
       }
     },
     {
-      "name": "Stick post",
-      "from": [6.7636, 1.29, 2.9686],
-      "to": [7.0764, 1.44, 3.2814],
+      "name": "Raked power and eject keys",
+      "from": [9.75, 0.54, 5.526],
+      "to": [9.859, 0.96, 5.56],
+      "rotation": {"origin": [8.0, 0.2, 5.56], "axis": "x", "angle": -22.5},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]}
+      }
+    },
+    {
+      "name": "Raked power and eject keys",
+      "from": [10.02, 0.54, 5.526],
+      "to": [10.129, 0.96, 5.56],
+      "rotation": {"origin": [8.0, 0.2, 5.56], "axis": "x", "angle": -22.5},
+      "faces": {
+        "north": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]}
+      }
+    },
+    {
+      "name": "Back ventilation grille",
+      "from": [3.06, 0.39, 15.5],
+      "to": [12.92, 0.91, 15.525],
+      "rotation": {"origin": [8.0, 0.2, 15.5], "axis": "x", "angle": -22.5},
+      "faces": {
+        "south": {"texture": "#hardware", "uv": [14.40625, 7.40625, 15.46875, 9.15625]}
+      }
+    },
+    {
+      "name": "Recessed rear connector",
+      "from": [3.5, 0.51, 15.525],
+      "to": [4.19, 0.77, 15.55],
+      "rotation": {"origin": [8.0, 0.2, 15.5], "axis": "x", "angle": -22.5},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
+      }
+    },
+    {
+      "name": "Recessed rear connector",
+      "from": [8.2, 0.51, 15.525],
+      "to": [8.76, 0.77, 15.55],
+      "rotation": {"origin": [8.0, 0.2, 15.5], "axis": "x", "angle": -22.5},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
+      }
+    },
+    {
+      "name": "Recessed rear connector",
+      "from": [9.04, 0.51, 15.525],
+      "to": [9.78, 0.77, 15.55],
+      "rotation": {"origin": [8.0, 0.2, 15.5], "axis": "x", "angle": -22.5},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
+      }
+    },
+    {
+      "name": "Recessed rear connector",
+      "from": [11.88, 0.51, 15.525],
+      "to": [12.5, 0.77, 15.55],
+      "rotation": {"origin": [8.0, 0.2, 15.5], "axis": "x", "angle": -22.5},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding caps",
+      "from": [4.13164, 0.19, 0.51809],
+      "to": [10.54836, 0.78, 4.13],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [5.0625, 5.5625, 6.875, 6.59375]},
+        "up": {"texture": "#detail", "uv": [7.125, 5.5625, 8.9375, 6.59375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.75826, 0.19, 3.97178],
+      "to": [5.58517, 0.78, 3.97178],
+      "rotation": {"origin": [5.17172, 0.485, 3.97178], "axis": "y", "angle": -22.5},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [5.5537, 0.19, 4.13],
+      "to": [9.1263, 0.78, 4.13],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [9.09483, 0.19, 3.97178],
+      "to": [9.92174, 0.78, 3.97178],
+      "rotation": {"origin": [9.50828, 0.485, 3.97178], "axis": "y", "angle": 22.5},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [10.03513, 0.19, 3.08527],
+      "to": [10.03513, 0.78, 3.84237],
+      "rotation": {"origin": [10.03513, 0.485, 3.46382], "axis": "y", "angle": -22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [10.18, 0.19, 2.13627],
+      "to": [10.18, 0.78, 3.11408],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [10.36418, 0.19, 1.21033],
+      "to": [10.36418, 0.78, 2.17291],
+      "rotation": {"origin": [10.36418, 0.485, 1.69162], "axis": "y", "angle": -22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [10.44491, 0.19, 0.72686],
+      "to": [10.44491, 0.78, 1.26755],
+      "rotation": {"origin": [10.44491, 0.485, 0.9972], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [9.76494, 0.19, 0.63276],
+      "to": [10.36426, 0.78, 0.63276],
+      "rotation": {"origin": [10.0646, 0.485, 0.63276], "axis": "y", "angle": -22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [9.23051, 0.19, 0.62893],
+      "to": [9.8098, 0.78, 0.62893],
+      "rotation": {"origin": [9.52015, 0.485, 0.62893], "axis": "y", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [9.02991, 0.19, 0.69549],
+      "to": [9.02991, 0.78, 1.85908],
+      "rotation": {"origin": [9.02991, 0.485, 1.27729], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [8.26632, 0.19, 1.9224],
+      "to": [8.82867, 0.78, 1.9224],
+      "rotation": {"origin": [8.54749, 0.485, 1.9224], "axis": "y", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [6.39228, 0.19, 2.03],
+      "to": [8.28772, 0.78, 2.03],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [5.85133, 0.19, 1.9224],
+      "to": [6.41368, 0.78, 1.9224],
+      "rotation": {"origin": [6.13251, 0.485, 1.9224], "axis": "y", "angle": -22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [5.65009, 0.19, 0.69549],
+      "to": [5.65009, 0.78, 1.85908],
+      "rotation": {"origin": [5.65009, 0.485, 1.27729], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.8702, 0.19, 0.62893],
+      "to": [5.44949, 0.78, 0.62893],
+      "rotation": {"origin": [5.15985, 0.485, 0.62893], "axis": "y", "angle": -22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.31574, 0.19, 0.63276],
+      "to": [4.91506, 0.78, 0.63276],
+      "rotation": {"origin": [4.6154, 0.485, 0.63276], "axis": "y", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.23509, 0.19, 0.72686],
+      "to": [4.23509, 0.78, 1.26755],
+      "rotation": {"origin": [4.23509, 0.485, 0.9972], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.31582, 0.19, 1.21033],
+      "to": [4.31582, 0.78, 2.17291],
+      "rotation": {"origin": [4.31582, 0.485, 1.69162], "axis": "y", "angle": 22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.5, 0.19, 2.13627],
+      "to": [4.5, 0.78, 3.11408],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock contoured lower molding edge",
+      "from": [4.64487, 0.19, 3.08527],
+      "to": [4.64487, 0.78, 3.84237],
+      "rotation": {"origin": [4.64487, 0.485, 3.46382], "axis": "y", "angle": 22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [13.8125, 2.75, 14.0, 2.9375]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel caps",
+      "from": [4.14893, 0.08, 0.57284],
+      "to": [5.93325, 0.89, 2.845],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [1.3125, 8.8125, 1.8125, 9.4375]},
+        "up": {"texture": "#detail", "uv": [12.28125, 9.59375, 12.78125, 10.21875]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [5.82467, 0.08, 2.29914],
+      "to": [5.82467, 0.89, 2.8666],
+      "rotation": {"origin": [5.82467, 0.485, 2.58287], "axis": "y", "angle": -22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [4.79779, 0.08, 2.845],
+      "to": [5.71609, 0.89, 2.845],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [4.47336, 0.08, 1.21397],
+      "to": [4.47336, 0.89, 2.90953],
+      "rotation": {"origin": [4.47336, 0.485, 2.06175], "axis": "y", "angle": 22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [4.25258, 0.08, 0.75743],
+      "to": [4.25258, 0.89, 1.29912],
+      "rotation": {"origin": [4.25258, 0.485, 1.02828], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [4.33582, 0.08, 0.67544],
+      "to": [4.87205, 0.89, 0.67544],
+      "rotation": {"origin": [4.60393, 0.485, 0.67544], "axis": "y", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [4.83386, 0.08, 0.66224],
+      "to": [5.30108, 0.89, 0.66224],
+      "rotation": {"origin": [5.06747, 0.485, 0.66224], "axis": "y", "angle": -22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [5.60827, 0.08, 0.687],
+      "to": [5.60827, 0.89, 2.38538],
+      "rotation": {"origin": [5.60827, 0.485, 1.53619], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel caps",
+      "from": [4.41, 0, 0.8],
+      "to": [5.07, 0.12, 1.36],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [5.0625, 6.84375, 5.4375, 7.21875]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [4.53, 0, 0.8],
+      "to": [4.95, 0.12, 0.8],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [5.01, 0, 0.77515],
+      "to": [5.01, 0.12, 0.94485],
+      "rotation": {"origin": [5.01, 0.06, 0.86], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [5.07, 0, 0.92],
+      "to": [5.07, 0.12, 1.24],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [5.01, 0, 1.21515],
+      "to": [5.01, 0.12, 1.38485],
+      "rotation": {"origin": [5.01, 0.06, 1.3], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [4.53, 0, 1.36],
+      "to": [4.95, 0.12, 1.36],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [4.38515, 0, 1.3],
+      "to": [4.55485, 0.12, 1.3],
+      "rotation": {"origin": [4.47, 0.06, 1.3], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [4.41, 0, 0.92],
+      "to": [4.41, 0.12, 1.24],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [4.38515, 0, 0.86],
+      "to": [4.55485, 0.12, 0.86],
+      "rotation": {"origin": [4.47, 0.06, 0.86], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder caps",
+      "from": [4.54, 0.76, 2.36],
+      "to": [6.18, 1.26, 3.94],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [15.375, 2.53125, 15.84375, 2.96875]},
+        "up": {"texture": "#detail", "uv": [15.375, 2.53125, 15.84375, 2.96875]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [4.99, 0.76, 2.36],
+      "to": [5.73, 1.26, 2.36],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [5.955, 0.76, 2.2668],
+      "to": [5.955, 1.26, 2.9032],
+      "rotation": {"origin": [5.955, 1.01, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [6.18, 0.76, 2.81],
+      "to": [6.18, 1.26, 3.49],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [5.955, 0.76, 3.3968],
+      "to": [5.955, 1.26, 4.0332],
+      "rotation": {"origin": [5.955, 1.01, 3.715], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [4.99, 0.76, 3.94],
+      "to": [5.73, 1.26, 3.94],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [4.4468, 0.76, 3.715],
+      "to": [5.0832, 1.26, 3.715],
+      "rotation": {"origin": [4.765, 1.01, 3.715], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [4.54, 0.76, 2.81],
+      "to": [4.54, 1.26, 3.49],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [4.4468, 0.76, 2.585],
+      "to": [5.0832, 1.26, 2.585],
+      "rotation": {"origin": [4.765, 1.01, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "L2 / R2 trigger",
+      "from": [5.07, 0.21, 3.97],
+      "to": [5.85, 0.89, 4.42],
+      "rotation": {"origin": [5.46, 0.62, 4.12], "axis": "x", "angle": 22.5},
+      "faces": {
         "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
-      }
-    },
-    {
-      "name": "Contoured thumb cap",
-      "from": [6.7172, 1.44, 2.7892],
-      "to": [7.1228, 1.6, 3.4608],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
-      }
-    },
-    {
-      "name": "Contoured thumb cap",
-      "from": [6.5704, 1.44, 2.9101],
-      "to": [6.7172, 1.6, 3.3399],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
-      }
-    },
-    {
-      "name": "Contoured thumb cap",
-      "from": [7.1228, 1.44, 2.9101],
-      "to": [7.2696, 1.6, 3.3399],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
-      }
-    },
-    {
-      "name": "Recessed thumb pad",
-      "from": [6.736, 1.6, 2.9318],
-      "to": [7.104, 1.63, 3.3182],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
-      }
-    },
-    {
-      "name": "Stick socket",
-      "from": [8.1304, 1.21, 2.7846],
-      "to": [8.8296, 1.29, 3.4654],
-      "faces": {
-        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
-      }
-    },
-    {
-      "name": "Stick post",
-      "from": [8.3236, 1.29, 2.9686],
-      "to": [8.6364, 1.44, 3.2814],
-      "faces": {
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
         "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+      }
+    },
+    {
+      "name": "Shoulder bumper",
+      "from": [4.93, 0.93, 3.82],
+      "to": [5.93, 1.21, 4.25],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel caps",
+      "from": [8.74675, 0.08, 0.57284],
+      "to": [10.53107, 0.89, 2.845],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [13.03125, 9.59375, 13.53125, 10.21875]},
+        "up": {"texture": "#detail", "uv": [2.5625, 9.65625, 3.0625, 10.28125]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [8.85533, 0.08, 2.29914],
+      "to": [8.85533, 0.89, 2.8666],
+      "rotation": {"origin": [8.85533, 0.485, 2.58287], "axis": "y", "angle": 22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [8.96391, 0.08, 2.845],
+      "to": [9.88221, 0.89, 2.845],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [10.20664, 0.08, 1.21397],
+      "to": [10.20664, 0.89, 2.90953],
+      "rotation": {"origin": [10.20664, 0.485, 2.06175], "axis": "y", "angle": -22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [10.42742, 0.08, 0.75743],
+      "to": [10.42742, 0.89, 1.29912],
+      "rotation": {"origin": [10.42742, 0.485, 1.02828], "axis": "y", "angle": 22.5},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [9.80795, 0.08, 0.67544],
+      "to": [10.34418, 0.89, 0.67544],
+      "rotation": {"origin": [10.07607, 0.485, 0.67544], "axis": "y", "angle": -22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [9.37892, 0.08, 0.66224],
+      "to": [9.84614, 0.89, 0.66224],
+      "rotation": {"origin": [9.61253, 0.485, 0.66224], "axis": "y", "angle": 22.5},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "DualShock grip and rounded heel edge",
+      "from": [9.07173, 0.08, 0.687],
+      "to": [9.07173, 0.89, 2.38538],
+      "rotation": {"origin": [9.07173, 0.485, 1.53619], "axis": "y", "angle": -22.5},
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel caps",
+      "from": [9.61, 0, 0.8],
+      "to": [10.27, 0.12, 1.36],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [5.0625, 6.84375, 5.4375, 7.21875]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [9.73, 0, 0.8],
+      "to": [10.15, 0.12, 0.8],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [10.21, 0, 0.77515],
+      "to": [10.21, 0.12, 0.94485],
+      "rotation": {"origin": [10.21, 0.06, 0.86], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [10.27, 0, 0.92],
+      "to": [10.27, 0.12, 1.24],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [10.21, 0, 1.21515],
+      "to": [10.21, 0.12, 1.38485],
+      "rotation": {"origin": [10.21, 0.06, 1.3], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [9.73, 0, 1.36],
+      "to": [10.15, 0.12, 1.36],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [9.58515, 0, 1.3],
+      "to": [9.75485, 0.12, 1.3],
+      "rotation": {"origin": [9.67, 0.06, 1.3], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [9.61, 0, 0.92],
+      "to": [9.61, 0.12, 1.24],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Ground contact at grip heel edge",
+      "from": [9.58515, 0, 0.86],
+      "to": [9.75485, 0.12, 0.86],
+      "rotation": {"origin": [9.67, 0.06, 0.86], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder caps",
+      "from": [8.5, 0.76, 2.36],
+      "to": [10.14, 1.26, 3.94],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [15.375, 2.53125, 15.84375, 2.96875]},
+        "up": {"texture": "#detail", "uv": [15.375, 2.53125, 15.84375, 2.96875]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [8.95, 0.76, 2.36],
+      "to": [9.69, 1.26, 2.36],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [9.915, 0.76, 2.2668],
+      "to": [9.915, 1.26, 2.9032],
+      "rotation": {"origin": [9.915, 1.01, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [10.14, 0.76, 2.81],
+      "to": [10.14, 1.26, 3.49],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [9.915, 0.76, 3.3968],
+      "to": [9.915, 1.26, 4.0332],
+      "rotation": {"origin": [9.915, 1.01, 3.715], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [8.95, 0.76, 3.94],
+      "to": [9.69, 1.26, 3.94],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [8.4068, 0.76, 3.715],
+      "to": [9.0432, 1.26, 3.715],
+      "rotation": {"origin": [8.725, 1.01, 3.715], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [8.5, 0.76, 2.81],
+      "to": [8.5, 1.26, 3.49],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "Circular control shoulder edge",
+      "from": [8.4068, 0.76, 2.585],
+      "to": [9.0432, 1.26, 2.585],
+      "rotation": {"origin": [8.725, 1.01, 2.585], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [7.0625, 2.875, 7.25, 3.0625]}
+      }
+    },
+    {
+      "name": "L2 / R2 trigger",
+      "from": [8.83, 0.21, 3.97],
+      "to": [9.61, 0.89, 4.42],
+      "rotation": {"origin": [9.22, 0.62, 4.12], "axis": "x", "angle": 22.5},
+      "faces": {
         "west": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
+        "east": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "down": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [9.90625, 12.40625, 10.34375, 12.84375]}
       }
     },
     {
-      "name": "Contoured thumb cap",
-      "from": [8.2772, 1.44, 2.7892],
-      "to": [8.6828, 1.6, 3.4608],
+      "name": "Shoulder bumper",
+      "from": [8.75, 0.93, 3.82],
+      "to": [9.75, 1.21, 4.25],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
         "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
         "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
-      }
-    },
-    {
-      "name": "Contoured thumb cap",
-      "from": [8.1304, 1.44, 2.9101],
-      "to": [8.2772, 1.6, 3.3399],
-      "faces": {
+        "down": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
         "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
       }
     },
     {
-      "name": "Contoured thumb cap",
-      "from": [8.6828, 1.44, 2.9101],
-      "to": [8.8296, 1.6, 3.3399],
+      "name": "Bridge and stick surrounds caps",
+      "from": [5.69, 0.74, 1.64],
+      "to": [8.99, 1.07, 3.99],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
-        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+        "down": {"texture": "#detail", "uv": [0.125, 8.8125, 1.0625, 9.46875]},
+        "up": {"texture": "#detail", "uv": [0.125, 8.8125, 1.0625, 9.46875]}
       }
     },
     {
-      "name": "Recessed thumb pad",
-      "from": [8.296, 1.6, 2.9318],
-      "to": [8.664, 1.63, 3.3182],
+      "name": "Bridge and stick surrounds edge",
+      "from": [6.03, 0.74, 1.64],
+      "to": [8.65, 1.07, 1.64],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "north": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Directional pad seat",
-      "from": [9.3008, 1.18, 3.408],
-      "to": [9.7592, 1.245, 4.152],
+      "name": "Bridge and stick surrounds edge",
+      "from": [8.82, 0.74, 1.56958],
+      "to": [8.82, 1.07, 2.05042],
+      "rotation": {"origin": [8.82, 0.905, 1.81], "axis": "y", "angle": 45},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Directional pad seat",
-      "from": [9.1348, 1.18, 3.5419],
-      "to": [9.3008, 1.245, 4.0181],
+      "name": "Bridge and stick surrounds edge",
+      "from": [8.99, 0.74, 1.98],
+      "to": [8.99, 1.07, 3.65],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Directional pad seat",
-      "from": [9.7592, 1.18, 3.5419],
-      "to": [9.9253, 1.245, 4.0181],
+      "name": "Bridge and stick surrounds edge",
+      "from": [8.82, 0.74, 3.57958],
+      "to": [8.82, 1.07, 4.06042],
+      "rotation": {"origin": [8.82, 0.905, 3.82], "axis": "y", "angle": -45},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+        "east": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Directional cross",
-      "from": [9.2045, 1.245, 3.6777],
-      "to": [9.8555, 1.345, 3.8823],
+      "name": "Bridge and stick surrounds edge",
+      "from": [6.03, 0.74, 3.99],
+      "to": [8.65, 1.07, 3.99],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+        "south": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Directional cross tip",
-      "from": [9.4277, 1.245, 3.4638],
-      "to": [9.6323, 1.345, 3.6777],
+      "name": "Bridge and stick surrounds edge",
+      "from": [5.61958, 0.74, 3.82],
+      "to": [6.10042, 1.07, 3.82],
+      "rotation": {"origin": [5.86, 0.905, 3.82], "axis": "y", "angle": -45},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+        "south": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Directional cross tip",
-      "from": [9.4277, 1.245, 3.8823],
-      "to": [9.6323, 1.345, 4.0962],
+      "name": "Bridge and stick surrounds edge",
+      "from": [5.69, 0.74, 1.98],
+      "to": [5.69, 1.07, 3.65],
       "faces": {
-        "south": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "west": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "east": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [0.40625, 12.90625, 0.84375, 13.34375]}
+        "west": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
       }
     },
     {
-      "name": "Raised face button",
-      "from": [5.7516, 1.18, 3.973],
-      "to": [5.9884, 1.296, 4.2098],
+      "name": "Bridge and stick surrounds edge",
+      "from": [5.61958, 0.74, 1.81],
+      "to": [6.10042, 1.07, 1.81],
+      "rotation": {"origin": [5.86, 0.905, 1.81], "axis": "y", "angle": 45},
       "faces": {
-        "north": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
-        "south": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
-        "west": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
+        "north": {"texture": "#detail", "uv": [6.1875, 2.875, 6.375, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad caps",
+      "from": [6.28, 1.07, 3.02],
+      "to": [8.4, 1.25, 4.07],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [14.90625, 5.28125, 15.5, 5.65625]},
+        "up": {"texture": "#detail", "uv": [14.90625, 5.28125, 15.5, 5.65625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [6.41, 1.07, 3.02],
+      "to": [8.27, 1.25, 3.02],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [8.335, 1.07, 2.99308],
+      "to": [8.335, 1.25, 3.17692],
+      "rotation": {"origin": [8.335, 1.16, 3.085], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [8.4, 1.07, 3.15],
+      "to": [8.4, 1.25, 3.94],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [8.335, 1.07, 3.91308],
+      "to": [8.335, 1.25, 4.09692],
+      "rotation": {"origin": [8.335, 1.16, 4.005], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [6.41, 1.07, 4.07],
+      "to": [8.27, 1.25, 4.07],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [6.25308, 1.07, 4.005],
+      "to": [6.43692, 1.25, 4.005],
+      "rotation": {"origin": [6.345, 1.16, 4.005], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [6.28, 1.07, 3.15],
+      "to": [6.28, 1.25, 3.94],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Grained central touchpad edge",
+      "from": [6.25308, 1.07, 3.085],
+      "to": [6.43692, 1.25, 3.085],
+      "rotation": {"origin": [6.345, 1.16, 3.085], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [7.5, 2.875, 7.6875, 3.0625]}
+      }
+    },
+    {
+      "name": "Share / options",
+      "from": [6.085, 1.07, 3.25],
+      "to": [6.235, 1.19, 3.57],
+      "faces": {
         "east": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
-        "up": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]}
+        "up": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
+        "north": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]}
       }
     },
     {
-      "name": "Raised face button",
-      "from": [6.043, 1.18, 3.6816],
-      "to": [6.2798, 1.296, 3.9184],
+      "name": "Share / options",
+      "from": [8.445, 1.07, 3.25],
+      "to": [8.595, 1.19, 3.57],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "south": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "west": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "east": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "up": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]}
+        "west": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
+        "up": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
+        "north": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]},
+        "south": {"texture": "#hardware", "uv": [1.90625, 12.90625, 2.34375, 13.34375]}
       }
     },
     {
-      "name": "Raised face button",
-      "from": [5.7516, 1.18, 3.3902],
-      "to": [5.9884, 1.296, 3.627],
+      "name": "Thumbstick gate inlay",
+      "from": [6.09, 1.079, 1.77],
+      "to": [6.93, 1.079, 2.61],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "south": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "west": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "east": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]},
-        "up": {"texture": "#hardware", "uv": [12.90625, 11.90625, 13.34375, 12.34375]}
+        "up": {"texture": "#detail", "uv": [5.6875, 6.84375, 6.0625, 7.21875]}
       }
     },
     {
-      "name": "Raised face button",
-      "from": [5.4602, 1.18, 3.6816],
-      "to": [5.697, 1.296, 3.9184],
+      "name": "Analog pivot",
+      "from": [6.3546, 1.079, 2.0346],
+      "to": [6.6654, 1.34, 2.3454],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [8.90625, 13.90625, 9.34375, 14.34375]},
-        "south": {"texture": "#hardware", "uv": [8.90625, 13.90625, 9.34375, 14.34375]},
-        "west": {"texture": "#hardware", "uv": [8.90625, 13.90625, 9.34375, 14.34375]},
-        "east": {"texture": "#hardware", "uv": [8.90625, 13.90625, 9.34375, 14.34375]},
-        "up": {"texture": "#hardware", "uv": [8.90625, 13.90625, 9.34375, 14.34375]}
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
       }
     },
     {
-      "name": "Indicator on center seam",
-      "from": [7.38, 0.66, 2.719],
-      "to": [8.02, 0.785, 2.74],
+      "name": "Rubber thumb cap caps",
+      "from": [6.1278, 1.34, 1.8078],
+      "to": [6.8922, 1.53, 2.5722],
       "faces": {
-        "north": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "west": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "east": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "up": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]},
-        "down": {"texture": "#hardware", "uv": [10.40625, 13.90625, 10.84375, 14.34375]}
+        "down": {"texture": "#detail", "uv": [8.40625, 6.84375, 8.78125, 7.21875]},
+        "up": {"texture": "#detail", "uv": [9.03125, 6.84375, 9.40625, 7.21875]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.3533, 1.34, 1.8078],
+      "to": [6.6667, 1.53, 1.8078],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.77945, 1.34, 1.7611],
+      "to": [6.77945, 1.53, 2.08],
+      "rotation": {"origin": [6.77945, 1.435, 1.92055], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.8922, 1.34, 2.0333],
+      "to": [6.8922, 1.53, 2.3467],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.77945, 1.34, 2.3],
+      "to": [6.77945, 1.53, 2.6189],
+      "rotation": {"origin": [6.77945, 1.435, 2.45945], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.3533, 1.34, 2.5722],
+      "to": [6.6667, 1.53, 2.5722],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.0811, 1.34, 2.45945],
+      "to": [6.4, 1.53, 2.45945],
+      "rotation": {"origin": [6.24055, 1.435, 2.45945], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.1278, 1.34, 2.0333],
+      "to": [6.1278, 1.53, 2.3467],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [6.0811, 1.34, 1.92055],
+      "to": [6.4, 1.53, 1.92055],
+      "rotation": {"origin": [6.24055, 1.435, 1.92055], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Thumbstick gate inlay",
+      "from": [7.75, 1.079, 1.77],
+      "to": [8.59, 1.079, 2.61],
+      "faces": {
+        "up": {"texture": "#detail", "uv": [5.6875, 6.84375, 6.0625, 7.21875]}
+      }
+    },
+    {
+      "name": "Analog pivot",
+      "from": [8.0146, 1.079, 2.0346],
+      "to": [8.3254, 1.34, 2.3454],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap caps",
+      "from": [7.7878, 1.34, 1.8078],
+      "to": [8.5522, 1.53, 2.5722],
+      "faces": {
+        "down": {"texture": "#detail", "uv": [8.40625, 6.84375, 8.78125, 7.21875]},
+        "up": {"texture": "#detail", "uv": [9.03125, 6.84375, 9.40625, 7.21875]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [8.0133, 1.34, 1.8078],
+      "to": [8.3267, 1.53, 1.8078],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [8.43945, 1.34, 1.7611],
+      "to": [8.43945, 1.53, 2.08],
+      "rotation": {"origin": [8.43945, 1.435, 1.92055], "axis": "y", "angle": 45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [8.5522, 1.34, 2.0333],
+      "to": [8.5522, 1.53, 2.3467],
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [8.43945, 1.34, 2.3],
+      "to": [8.43945, 1.53, 2.6189],
+      "rotation": {"origin": [8.43945, 1.435, 2.45945], "axis": "y", "angle": -45},
+      "faces": {
+        "east": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [8.0133, 1.34, 2.5722],
+      "to": [8.3267, 1.53, 2.5722],
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [7.7411, 1.34, 2.45945],
+      "to": [8.06, 1.53, 2.45945],
+      "rotation": {"origin": [7.90055, 1.435, 2.45945], "axis": "y", "angle": -45},
+      "faces": {
+        "south": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [7.7878, 1.34, 2.0333],
+      "to": [7.7878, 1.53, 2.3467],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Rubber thumb cap edge",
+      "from": [7.7411, 1.34, 1.92055],
+      "to": [8.06, 1.53, 1.92055],
+      "rotation": {"origin": [7.90055, 1.435, 1.92055], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"texture": "#detail", "uv": [6.625, 2.875, 6.8125, 3.0625]}
+      }
+    },
+    {
+      "name": "Directional key",
+      "from": [8.81, 1.26, 3.011],
+      "to": [9.17, 1.39, 3.289],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Directional key",
+      "from": [9.47, 1.26, 3.011],
+      "to": [9.83, 1.39, 3.289],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Directional key",
+      "from": [9.181, 1.26, 2.64],
+      "to": [9.459, 1.39, 3.0],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Directional key",
+      "from": [9.181, 1.26, 3.3],
+      "to": [9.459, 1.39, 3.66],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "east": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "up": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "north": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]},
+        "south": {"texture": "#hardware", "uv": [11.40625, 12.40625, 11.84375, 12.84375]}
+      }
+    },
+    {
+      "name": "Face button ds4_tri",
+      "from": [5.212, 1.26, 3.372],
+      "to": [5.508, 1.39, 3.668],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#detail", "uv": [8.375, 8.8125, 8.90625, 9.34375], "rotation": 180},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Face button ds4_square",
+      "from": [5.582, 1.26, 3.002],
+      "to": [5.878, 1.39, 3.298],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#detail", "uv": [6.8125, 8.8125, 7.34375, 9.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Face button ds4_cross",
+      "from": [5.212, 1.26, 2.632],
+      "to": [5.508, 1.39, 2.928],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#detail", "uv": [3.6875, 8.8125, 4.21875, 9.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Face button ds4_ring",
+      "from": [4.842, 1.26, 3.002],
+      "to": [5.138, 1.39, 3.298],
+      "faces": {
+        "west": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "east": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "up": {"texture": "#detail", "uv": [5.25, 8.8125, 5.78125, 9.34375]},
+        "north": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]},
+        "south": {"texture": "#hardware", "uv": [14.40625, 11.90625, 14.84375, 12.34375]}
+      }
+    },
+    {
+      "name": "Speaker perforations",
+      "from": [6.95, 1.09, 2.61],
+      "to": [7.73, 1.09, 2.87],
+      "faces": {
+        "up": {"texture": "#detail", "uv": [4.4375, 2.875, 5.0625, 3.125]}
+      }
+    },
+    {
+      "name": "Rear blue light window",
+      "from": [6.51, 0.62, 4.12],
+      "to": [8.17, 1.03, 4.182],
+      "faces": {
+        "west": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "east": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "down": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "up": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "north": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]},
+        "south": {"texture": "#detail", "uv": [2.4375, 13.0, 2.625, 13.1875]}
+      }
+    },
+    {
+      "name": "Headset jack",
+      "from": [7.16, 0.38, 2.024],
+      "to": [7.52, 0.55, 2.024],
+      "faces": {
+        "north": {"texture": "#detail", "uv": [15.6875, 6.0, 15.875, 6.1875]}
       }
     }
   ]
