@@ -178,6 +178,7 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Casino.RING_CHANDELIER,
             CraftDistrictBlocks.Casino.GRAND_CHANDELIER,
             CraftDistrictBlocks.Lighting.CEILING_FAN_WITH_LIGHT,
+            CraftDistrictBlocks.Game.DISCO_BALL,
             // Wall lights.
             CraftDistrictBlocks.Lighting.MODERN_WALL_LIGHT,
             CraftDistrictBlocks.Lighting.INDUSTRIAL_FLOODLIGHT,
@@ -675,7 +676,10 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Game.BOWLING_BALL_RETURN,
             CraftDistrictBlocks.Game.BOWLING_SHOE_RACK,
             CraftDistrictBlocks.Game.BOWLING_LANE,
-            CraftDistrictBlocks.Game.BOWLING_GUTTER);
+            CraftDistrictBlocks.Game.BOWLING_GUTTER,
+            CraftDistrictBlocks.Game.ARCADE_PRIZE_SHELF,
+            CraftDistrictBlocks.Game.WHACK_A_MOLE_MACHINE,
+            CraftDistrictBlocks.Game.DISCO_BALL);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

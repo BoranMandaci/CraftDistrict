@@ -101,6 +101,9 @@ import com.craftdistrict.block.BowlingBallBlock;
 import com.craftdistrict.block.BowlingBallReturnBlock;
 import com.craftdistrict.block.BowlingPinsBlock;
 import com.craftdistrict.block.BowlingSurfaceBlock;
+import com.craftdistrict.block.ArcadePrizeShelfBlock;
+import com.craftdistrict.block.DiscoBallBlock;
+import com.craftdistrict.block.WhackAMoleBlock;
 import com.craftdistrict.block.BoardGameShelfBlock;
 import com.craftdistrict.block.GymFloorPropBlock;
 import com.craftdistrict.block.GymLockersBlock;
@@ -605,6 +608,12 @@ public final class CraftDistrictBlocks {
                 () -> new BowlingSurfaceBlock(false, BlockBehaviour.Properties.of().strength(1.7F).sound(SoundType.WOOD)));
         public static final RegistrySupplier<BowlingSurfaceBlock> BOWLING_GUTTER = register("bowling_gutter",
                 () -> new BowlingSurfaceBlock(true, BlockBehaviour.Properties.of().strength(1.7F).sound(SoundType.METAL)));
+        public static final RegistrySupplier<ArcadePrizeShelfBlock> ARCADE_PRIZE_SHELF = register("arcade_prize_shelf",
+                () -> new ArcadePrizeShelfBlock(properties()));
+        public static final RegistrySupplier<WhackAMoleBlock> WHACK_A_MOLE_MACHINE = register("whack_a_mole_machine",
+                () -> new WhackAMoleBlock(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<DiscoBallBlock> DISCO_BALL = register("disco_ball",
+                () -> new DiscoBallBlock(properties().strength(.9F).sound(SoundType.GLASS).lightLevel(DiscoBallBlock::lightLevel)));
 
         private static BlockBehaviour.Properties hardwareProperties() {
             return properties().strength(1.05F).sound(SoundType.METAL);

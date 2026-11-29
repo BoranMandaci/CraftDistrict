@@ -6,6 +6,7 @@ import com.craftdistrict.access.AccessControl;
 import com.craftdistrict.block.BowlingBallBlock;
 import com.craftdistrict.block.ClassicArcadeBlock;
 import com.craftdistrict.block.ControlledLight;
+import com.craftdistrict.block.DiscoBallBlock;
 import com.craftdistrict.block.KitchenExhaustDuctBlock;
 import com.craftdistrict.block.ModularDiningTableBlock;
 import com.craftdistrict.block.ConferenceTableBlock;
@@ -16,6 +17,7 @@ import com.craftdistrict.block.SittableBlock;
 import com.craftdistrict.block.LyingBlock;
 import com.craftdistrict.lighting.LightControls;
 import com.craftdistrict.menu.ArcadeThemeMenu;
+import com.craftdistrict.menu.DiscoBallMenu;
 import com.craftdistrict.menu.LightColorMenu;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -80,6 +82,7 @@ public final class WrenchItem extends Item {
         InteractionResult access = AccessControl.useWrench(context, state);
         if (access != InteractionResult.PASS) return access;
         if (block instanceof ClassicArcadeBlock) return ArcadeThemeMenu.open(level, pos, player, context.getHand());
+        if (block instanceof DiscoBallBlock) return DiscoBallMenu.open(level, pos, player, context.getHand());
         if (block instanceof BowlingBallBlock) return LightColorMenu.open(state, level, pos, player, context.getHand());
         if (block instanceof RotaryEntranceBlock rotary) {
             var controller = rotary.controllerPos(state, pos);

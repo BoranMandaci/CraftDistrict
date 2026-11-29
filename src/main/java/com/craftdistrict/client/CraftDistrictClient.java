@@ -1,5 +1,6 @@
 package com.craftdistrict.client;
 
+import com.craftdistrict.block.DiscoBallBlockEntity;
 import com.craftdistrict.item.AccessCardItem;
 import com.craftdistrict.registry.CraftDistrictAccessControl;
 import com.craftdistrict.registry.CraftDistrictBlocks;
@@ -14,6 +15,7 @@ import dev.architectury.registry.menu.MenuRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import dev.architectury.event.events.client.ClientLifecycleEvent;
+import dev.architectury.event.events.client.ClientPlayerEvent;
 import dev.architectury.event.events.client.ClientTooltipEvent;
 import dev.architectury.registry.client.rendering.RenderTypeRegistry;
 import net.minecraft.ChatFormatting;
@@ -30,6 +32,9 @@ public final class CraftDistrictClient {
 
     public static void init() {
         EntityRendererRegistry.register(CraftDistrictEntities.SEAT, NoopRenderer::new);
+        DiscoBallBlockEntity.receiveProjectionChanges(DiscoBallProjections::refresh);
+        ClientLifecycleEvent.CLIENT_LEVEL_LOAD.register(DiscoBallProjections::levelChanged);
+        ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> DiscoBallProjections.levelChanged(null));
         //? if >=1.21 {
         ClientTooltipEvent.ITEM.register((stack, lines, context, flag) -> {
         //?} else {
@@ -56,6 +61,7 @@ public final class CraftDistrictClient {
             CraftDistrictAccessControl.CARD_READER.listen(type -> MenuRegistry.registerScreenFactory(type, CardReaderScreen::new));
             com.craftdistrict.registry.CraftDistrictDoors.SETTINGS.listen(type -> MenuRegistry.registerScreenFactory(type,SlidingDoorScreen::new));
             CraftDistrictGame.ARCADE_THEME.listen(type -> MenuRegistry.registerScreenFactory(type, ArcadeThemeScreen::new));
+            CraftDistrictGame.DISCO_SETTINGS.listen(type -> MenuRegistry.registerScreenFactory(type, DiscoBallScreen::new));
         }
         ClientLifecycleEvent.CLIENT_SETUP.register(client -> {
             LightingColors.init();
@@ -78,6 +84,7 @@ public final class CraftDistrictClient {
             BlockEntityRendererRegistry.register(com.craftdistrict.registry.CraftDistrictDoors.SLIDING.get(),SlidingDoorRenderer::new);
             BlockEntityRendererRegistry.register(com.craftdistrict.registry.CraftDistrictDoors.ROTARY.get(), RotaryEntranceRenderer::new);
             BlockEntityRendererRegistry.register(com.craftdistrict.registry.CraftDistrictDoors.OFFICE_TURNSTILE.get(), OfficeTurnstileRenderer::new);
+            BlockEntityRendererRegistry.register(CraftDistrictGame.DISCO_BALL.get(), DiscoBallRenderer::new);
             if (!earlyScreens) {
                 MenuRegistry.registerScreenFactory(CraftDistrictAssembly.MENU.get(), AssemblyStationScreen::new);
                 MenuRegistry.registerScreenFactory(CraftDistrictAssembly.LIGHT_COLOR_MENU.get(), LightColorScreen::new);
@@ -86,6 +93,7 @@ public final class CraftDistrictClient {
                 MenuRegistry.registerScreenFactory(CraftDistrictAccessControl.CARD_READER.get(), CardReaderScreen::new);
                 MenuRegistry.registerScreenFactory(com.craftdistrict.registry.CraftDistrictDoors.SETTINGS.get(),SlidingDoorScreen::new);
                 MenuRegistry.registerScreenFactory(CraftDistrictGame.ARCADE_THEME.get(), ArcadeThemeScreen::new);
+                MenuRegistry.registerScreenFactory(CraftDistrictGame.DISCO_SETTINGS.get(), DiscoBallScreen::new);
             }
             RenderTypeRegistry.register(
                 RenderType.cutout(), CraftDistrictBlocks.Bakery.DISPLAY_COUNTER.get(),
