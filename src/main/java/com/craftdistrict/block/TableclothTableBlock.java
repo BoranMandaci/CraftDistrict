@@ -100,12 +100,15 @@ public final class TableclothTableBlock extends ModularDiningTableBlock {
         LightDyeData data = LightDyeData.get(level); LongOpenHashSet visited = null;
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
             if (dx != 0 && dz != 0) continue;
-            var palette = data.snapshot(new ChunkPos(x + dx, z + dz));
-            for (long packed : palette.keySet()) {
+            int chunkX = x + dx, chunkZ = z + dz;
+            if (!level.hasChunk(chunkX, chunkZ)) continue;
+            var positions = data.snapshot(ChunkPos.asLong(chunkX, chunkZ)).keySet().iterator();
+            while (positions.hasNext()) {
+                long packed = positions.nextLong();
+                if (dx < 0 && (BlockPos.getX(packed) & 15) != 15 || dx > 0 && (BlockPos.getX(packed) & 15) != 0
+                        || dz < 0 && (BlockPos.getZ(packed) & 15) != 15 || dz > 0 && (BlockPos.getZ(packed) & 15) != 0
+                        || visited != null && visited.contains(packed)) continue;
                 BlockPos pos = BlockPos.of(packed);
-                if (dx < 0 && (pos.getX() & 15) != 15 || dx > 0 && (pos.getX() & 15) != 0
-                        || dz < 0 && (pos.getZ() & 15) != 15 || dz > 0 && (pos.getZ() & 15) != 0
-                        || !level.hasChunkAt(pos) || visited != null && visited.contains(packed)) continue;
                 if (!(level.getBlockState(pos).getBlock() instanceof TableclothTableBlock table)) continue;
                 Group group = table.connected(level, pos);
                 if (visited == null) visited = new LongOpenHashSet();

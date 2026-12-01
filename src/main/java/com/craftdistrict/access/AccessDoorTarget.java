@@ -45,12 +45,11 @@ public record AccessDoorTarget(BlockPos root, ResourceLocation blockId, Directio
     }
 
     public boolean matches(BlockState state) {
-        return state != null && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
-                && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing
-                && (state.is(BuiltInRegistries.BLOCK.get(blockId))
-                    || state.getBlock() instanceof ModularMovingDoorBlock actual
-                    && BuiltInRegistries.BLOCK.get(blockId) instanceof ModularMovingDoorBlock expected
-                    && actual.garage() && expected.garage());
+        if (state == null || !state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                || state.getValue(BlockStateProperties.HORIZONTAL_FACING) != facing) return false;
+        Block registered = BuiltInRegistries.BLOCK.get(blockId);
+        return state.is(registered) || state.getBlock() instanceof ModularMovingDoorBlock actual
+                && registered instanceof ModularMovingDoorBlock expected && actual.garage() && expected.garage();
     }
 
     public static boolean supports(Block block) {

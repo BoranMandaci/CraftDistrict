@@ -137,8 +137,8 @@ public final class LightDyeData extends SavedData {
         }
     }
 
-    public Long2ByteMap snapshot(ChunkPos pos) {
-        Long2ByteOpenHashMap values = chunks.get(pos.toLong());
+    public Long2ByteMap snapshot(long chunk) {
+        Long2ByteOpenHashMap values = chunks.get(chunk);
         return values == null ? Long2ByteMaps.EMPTY_MAP : values.clone();
     }
 

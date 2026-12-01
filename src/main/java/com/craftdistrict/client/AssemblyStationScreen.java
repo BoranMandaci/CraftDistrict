@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.Util;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.util.FormattedCharSequence;
 import org.lwjgl.glfw.GLFW;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -35,6 +37,10 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
     private final List<ItemStack> filterIcons = new ArrayList<>();
     private List<AssemblyCatalog.Entry> catalog = List.of();
     private List<Row> rows = List.of(), visible = List.of();
+    private final Map<Row, String> rowLabels = new IdentityHashMap<>();
+    private BakedModel labelResources;
+    private Row detailLabelRow;
+    private List<FormattedCharSequence> detailLabel = List.of();
     private List<ItemStack> inventorySnapshot = List.of();
     private EditBox search;
     private Button craft, decrease, increase;
@@ -153,6 +159,7 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
             ItemStack icon = entry.recipe().output(); Component name = icon.getHoverName();
             return new Row(entry, icon, name, AssemblyCatalog.normalizeSearch(name.getString()));
         }).toList();
+        clearLabels();
         applyFilter();
     }
 
@@ -166,14 +173,15 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
         } else if (filter == DecorationCollection.OFFICE) {
             visible = groupOfficeVendingMachines(visible);
         }
-        if (visible.stream().noneMatch(row -> row.entry().id().equals(selected))) selected = visible.isEmpty() ? null : visible.get(0).entry().id();
+        int selectedIndex = 0;
+        while (selectedIndex < visible.size() && !visible.get(selectedIndex).entry().id().equals(selected)) selectedIndex++;
+        if (selectedIndex == visible.size()) selectedIndex = 0;
+        selection = visible.isEmpty() ? null : visible.get(selectedIndex);
+        selected = selection == null ? null : selection.entry().id();
         if (!Objects.equals(previous, selected)) quantity = 1;
-        selection = visible.stream().filter(row -> row.entry().id().equals(selected)).findFirst().orElse(null);
         errorTicks = 0;
-        scroll = 0; costScroll = 0;
-        if (selected != null) for (int i = 0; i < visible.size(); i++) if (visible.get(i).entry().id().equals(selected)) {
-            scroll = Math.min(Math.max(0, i - VISIBLE_ROWS + 1), Math.max(0, visible.size() - VISIBLE_ROWS)); break;
-        }
+        scroll = Math.max(0, selectedIndex - VISIBLE_ROWS + 1);
+        costScroll = 0;
         for (int i = 0; i < filters.size(); i++) filters.get(i).active = i == 0 ? filter != null : filter != AssemblyCatalog.collections().get(i - 1);
         refreshPreview();
     }
@@ -288,11 +296,25 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
     }
 
     private String shorten(Component component, int width) {
-        String value = component.getString();
+        return shorten(component.getString(), width);
+    }
+
+    private String shorten(String value, int width) {
         return font.width(value) <= width ? value : font.plainSubstrByWidth(value, Math.max(0, width - font.width("…"))) + "…";
     }
 
+    private void clearLabels() {
+        rowLabels.clear();
+        detailLabelRow = null;
+        detailLabel = List.of();
+    }
+
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        BakedModel resources = minecraft.getModelManager().getMissingModel();
+        if (labelResources != resources) {
+            labelResources = resources;
+            clearLabels();
+        }
         graphics.drawString(font, shorten(title, 130), 8, 12, 0xfff2e4c8, false);
         graphics.drawString(font, shorten(text("quantity"), DECREASE_X - QUANTITY_X - 6), QUANTITY_X + 2, ACTION_Y + 4, 0xff303833, false);
         graphics.drawCenteredString(font, Integer.toString(quantity), VALUE_X + VALUE_WIDTH / 2, ACTION_Y + 4, 0xfff1efe3);
@@ -307,7 +329,12 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
                 graphics.fill(LIST_X + 2, y, LIST_X + 4, y + ROW_HEIGHT, 0xffdab76d);
             }
             graphics.renderItem(row.icon(), LIST_X + 5, y);
-            graphics.drawString(font, shorten(row.name(), LIST_WIDTH - 33), LIST_X + 25, y + 4, 0xfff1efe3, false);
+            String label = rowLabels.get(row);
+            if (label == null) {
+                label = shorten(row.name(), LIST_WIDTH - 33);
+                rowLabels.put(row, label);
+            }
+            graphics.drawString(font, label, LIST_X + 25, y + 4, 0xfff1efe3, false);
         }
         if (visible.size() > VISIBLE_ROWS) {
             int viewport = LIST_HEIGHT - 4;
@@ -321,8 +348,12 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
         graphics.renderItem(row.icon(), DETAIL_X + 2, LIST_Y + 3);
         int totalOutput = Math.multiplyExact(row.icon().getCount(), quantity);
         graphics.renderItemDecorations(font, row.icon(), DETAIL_X + 2, LIST_Y + 3, totalOutput > 1 ? Integer.toString(totalOutput) : null);
-        var lines = font.split(row.name(), 122);
-        for (int i = 0; i < Math.min(2, lines.size()); i++) graphics.drawString(font, lines.get(i), DETAIL_X + 24, LIST_Y + 2 + i * 9, 0xff252c2c, false);
+        if (detailLabelRow != row) {
+            detailLabelRow = row;
+            detailLabel = font.split(row.name(), 122);
+        }
+        for (int i = 0; i < Math.min(2, detailLabel.size()); i++)
+            graphics.drawString(font, detailLabel.get(i), DETAIL_X + 24, LIST_Y + 2 + i * 9, 0xff252c2c, false);
         graphics.drawString(font, shorten(text("counts"), COST_WIDTH), DETAIL_X, COST_Y - 10, 0xff39443c, false);
         List<AssemblyIngredient> requirements = row.entry().recipe().requirements();
         for (int i = costScroll * 2; i < Math.min(requirements.size(), (costScroll + VISIBLE_COST_ROWS) * 2); i++) {
@@ -332,7 +363,7 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
             int available = preview == null ? 0 : preview.available()[i];
             int required = AssemblyCrafting.requiredCount(requirements.get(i), quantity);
             boolean missing = preview == null || preview.allocated()[i] < required;
-            graphics.drawString(font, shorten(Component.literal(available + "/" + required), CELL_WIDTH - 19), x + 18, y + 4, missing ? 0xff953a32 : 0xff245438, false);
+            graphics.drawString(font, shorten(available + "/" + required, CELL_WIDTH - 19), x + 18, y + 4, missing ? 0xff953a32 : 0xff245438, false);
         }
         if (requirements.size() > VISIBLE_COST_ROWS * 2) graphics.fill(DETAIL_X + 147, COST_Y + costScroll * 5, DETAIL_X + 149, COST_Y + costScroll * 5 + 10, 0xff7c5b3e);
     }

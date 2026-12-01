@@ -56,7 +56,12 @@ public final class AssemblyCatalog {
         //?} else {
         /*manager.getAllRecipesFor(CraftDistrictAssembly.RECIPE_TYPE.get()).forEach(recipe -> entries.add(new Entry(recipe.getId(), recipe)));
         *///?}
-        entries.sort(Comparator.comparing(entry -> entry.id().toString()));
+        entries.sort((first, second) -> {
+            ResourceLocation left = first.id(), right = second.id();
+            // All built-in recipes share a namespace. Keep the full ID ordering for datapack recipes.
+            return left.getNamespace().equals(right.getNamespace())
+                    ? left.getPath().compareTo(right.getPath()) : left.toString().compareTo(right.toString());
+        });
         Set<Item> outputs = Collections.newSetFromMap(new IdentityHashMap<>());
         entries.removeIf(entry -> !outputs.add(entry.recipe().outputItem()));
         return List.copyOf(entries);

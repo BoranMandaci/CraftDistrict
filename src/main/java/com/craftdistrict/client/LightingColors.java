@@ -111,15 +111,18 @@ public final class LightingColors {
     }
 
     public static void receive(LightDyeNetworking.Palette packet) {
-        var dimension = COLORS.computeIfAbsent(packet.dimension(), key -> new ConcurrentHashMap<>());
+        var dimension = COLORS.get(packet.dimension());
         long key = ChunkPos.asLong(packet.x(), packet.z());
-        var previous = dimension.get(key);
+        var previous = dimension == null ? null : dimension.get(key);
         var chunk = packet.reset() || previous == null ? new Long2ByteOpenHashMap() : previous.clone();
         chunk.defaultReturnValue((byte)-1);
         for (var entry : packet.colors()) {
             if (entry.dye() < 0) chunk.remove(entry.pos());
             else chunk.put(entry.pos(), (byte)entry.dye());
         }
+        // Re-sent snapshots and no-op deltas do not invalidate worker palettes or section meshes.
+        if (previous == null ? chunk.isEmpty() : previous.equals(chunk)) return;
+        if (dimension == null) dimension = COLORS.computeIfAbsent(packet.dimension(), ignored -> new ConcurrentHashMap<>());
         if (chunk.isEmpty()) dimension.remove(key);else dimension.put(key, chunk);
         if (dimension.isEmpty()) COLORS.remove(packet.dimension());
         paletteRevision++;
@@ -146,8 +149,7 @@ public final class LightingColors {
         var level = Minecraft.getInstance().level;
         if (level == null) return;
         var dimension = COLORS.get(level.dimension().location());
-        if (dimension != null) {
-            dimension.remove(pos.toLong());
+        if (dimension != null && dimension.remove(pos.toLong()) != null) {
             if (dimension.isEmpty()) COLORS.remove(level.dimension().location());
             paletteRevision++;
         }
