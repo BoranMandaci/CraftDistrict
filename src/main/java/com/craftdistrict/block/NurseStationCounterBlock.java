@@ -32,12 +32,21 @@ public final class NurseStationCounterBlock extends MultiBlockDecorationBlock {
     public static final MapCodec<NurseStationCounterBlock> CODEC = simpleCodec(NurseStationCounterBlock::new);
     //?}
     private static final VoxelShape[][] SHAPES = {
-            RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 0, 16, 13.25, 16),
-                    box(3.5, 13.25, 4, 13.75, 19.25, 14)).optimize()),
-            RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 0, 16, 15.25, 16),
-                    box(7, 15.25, 6, 16, 22, 9)).optimize()),
-            RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 0, 16, 15.25, 16),
-                    box(0, 15.25, 6, 14.5, 22, 9)).optimize())};
+            RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 2, 16, 1, 15),
+                    box(0, 1, .875, 16, 13.75, 3), box(5, 1, 10.5, 11, 13.75, 15),
+                    box(0, 13.75, 0, 16, 14.75, 16), box(6, 14.75, 5.5, 10, 17, 8.5),
+                    box(4.5, 17, 6, 13.5, 20.75, 7.75), box(6, 14.75, 9.5, 12.5, 15.4375, 12.875))),
+            RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 2, 16, 1, 15.5),
+                    box(0, 1, .75, 16, 13.75, 2), box(0, 1, 2, 10, 13.75, 16),
+                    box(0, 13.75, 0, 16, 14.75, 16), box(0, 14.75, 0, 16, 16.25, 2),
+                    box(1.875, 14.75, 6, 5.875, 16.25, 10.25), box(10.5, 14.75, 6, 14.5, 18.5, 9),
+                    box(7, 17, 7.5, 16, 23, 8.75), box(9, 14.75, 10.5, 16, 15.5, 13.8125))),
+            RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 2, 16, 1, 15.5),
+                    box(0, 1, .75, 16, 13.75, 2), box(8, 1, 2, 16, 13.75, 16),
+                    box(0, 13.75, 0, 16, 14.75, 16), box(0, 14.75, 0, 16, 16.25, 2),
+                    box(0, 17, 7.875, 2, 23, 8.75), box(7, 14.75, 6, 11, 18.5, 9),
+                    box(3.5, 17, 7.5, 14.5, 23, 8.75), box(0, 14.75, 10.5, 3.5, 15.375, 13.8125),
+                    box(4.5, 14.75, 10.75, 6.75, 15.5625, 14)))};
 
     public NurseStationCounterBlock(Properties properties) {
         super(properties);
@@ -48,6 +57,10 @@ public final class NurseStationCounterBlock extends MultiBlockDecorationBlock {
     }
     @Override protected int partCount(BlockState state) { return state.getValue(EXPANDED) ? 2 : 1; }
     @Override protected Direction getExtensionDirection(BlockState state) { return state.getValue(FACING).getClockWise(); }
+    @Override protected Direction getPlacementFacing(BlockPlaceContext context) {
+        // The model's work side faces opposite the stored cabinet front.
+        return context.getHorizontalDirection();
+    }
     private boolean matches(BlockState state, BlockState other) {
         return other.is(this) && other.getValue(FACING) == state.getValue(FACING);
     }

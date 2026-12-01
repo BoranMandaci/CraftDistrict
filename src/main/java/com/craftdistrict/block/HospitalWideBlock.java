@@ -34,17 +34,23 @@ public final class HospitalWideBlock extends MultiBlockDecorationBlock {
     private static final VoxelShape[][][] SHAPES = {
             {RestaurantKitchenBlock.rotations(box(1, 4, 12.75, 16, 12.5, 16)),
                     RestaurantKitchenBlock.rotations(box(0, 4, 12.75, 15, 12.5, 16))},
-            {RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 0, 16, 13.75, 16),
-                    box(0, 13.75, 0, 16, 15.25, 2), box(2.5, 13.75, 7.5, 13.5, 21.75, 14.5)).optimize()),
-                    RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 0, 16, 13.75, 16),
-                            box(0, 13.75, 0, 16, 15.25, 2), box(1.75, 13.75, 6.5, 14.5, 18, 14.5)).optimize())}};
+            {RestaurantKitchenBlock.rotations(Shapes.or(box(1, 0, 1.5, 16, 1, 15.5),
+                    box(.5, 1, .75, 16, 13.75, 2.5), box(.5, 1, 2.5, 2.5, 13.75, 15.5),
+                    box(0, 13.75, 0, 16, 14.75, 16), box(0, 14.75, 0, 16, 16.25, 2),
+                    box(4.5, 14.75, 7.5, 11.5, 17.75, 10.25), box(2.5, 16.75, 7.625, 13.5, 22.75, 8.75),
+                    box(3, 14.75, 10.75, 13, 15.375, 14.5), box(14, 14.75, 12.25, 15.25, 15.4375, 14))),
+                    RestaurantKitchenBlock.rotations(Shapes.or(box(0, 0, 1.5, 15, 1, 15.5),
+                            box(0, 1, .75, 15.5, 13.75, 2.5), box(5, 1, 2.5, 15.5, 13.75, 15.875),
+                            box(0, 13.75, 0, 16, 14.75, 16), box(0, 14.75, 0, 16, 16.25, 2),
+                            box(1.75, 14.75, 10, 6.5, 16.375, 14.5), box(8, 14.75, 6.5, 14.5, 19, 8.75)))}};
 
     public HospitalWideBlock(Design design, Properties properties) { super(properties); this.design = design; }
     @Override protected Direction getExtensionDirection(BlockState state) { return state.getValue(FACING).getClockWise(); }
     @Override protected Direction getPlacementFacing(BlockPlaceContext context) {
+        // The receptionist uses the side opposite the patient-facing cabinet front.
         return design == Design.HEAD_PANEL
                 ? (context.getClickedFace().getAxis().isHorizontal() ? context.getClickedFace() : null)
-                : super.getPlacementFacing(context);
+                : context.getHorizontalDirection();
     }
     @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (DecorationSupport.isPlaced(state, level, pos)) return true;

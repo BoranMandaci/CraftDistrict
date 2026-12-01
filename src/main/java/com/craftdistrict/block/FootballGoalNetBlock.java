@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -22,7 +23,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.UnaryOperator;
 
 /** A mesh panel with extensions to frame tubes and adjoining perpendicular panels. */
@@ -38,7 +41,9 @@ public final class FootballGoalNetBlock extends Block {
     private static final List<Direction> Z_EDGES = List.of(Direction.WEST, Direction.EAST, Direction.DOWN, Direction.UP);
     private static final List<Direction> X_EDGES = List.of(Direction.NORTH, Direction.SOUTH, Direction.DOWN, Direction.UP);
     private static final List<Direction> Y_EDGES = List.of(Direction.WEST, Direction.EAST, Direction.SOUTH, Direction.NORTH);
+    private static final int CORNER_LAYOUTS = 81; // Three states per corner, encoded in base three.
     private static final VoxelShape[][] OUTLINES = buildOutlines();
+    private static final VoxelShape[][] COLLISIONS = buildCollisions();
 
     private enum Corner implements StringRepresentable {
         PLAIN("false"), PATCH("true"), TRIMMED("trimmed");
@@ -122,6 +127,32 @@ public final class FootballGoalNetBlock extends Block {
     @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                             LevelAccessor level, BlockPos pos, BlockPos otherPos) {
         return withConnections(state, level, pos);
+    }
+
+    @Override public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
+        super.onPlace(state, level, pos, previous, moving);
+        if (!level.isClientSide && !previous.is(this)) refreshDiagonalConnections(level, pos);
+    }
+
+    @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        super.onRemove(state, level, pos, replacement, moving);
+        if (!level.isClientSide && !replacement.is(this)) refreshDiagonalConnections(level, pos);
+    }
+
+    // A corner can change without a state change in either face-adjacent panel.
+    private void refreshDiagonalConnections(Level level, BlockPos pos) {
+        Direction[] sides = Direction.values();
+        for (Direction first : sides) {
+            for (Direction second : sides) {
+                if (first.getAxis().ordinal() >= second.getAxis().ordinal()) continue;
+                BlockPos diagonal = pos.relative(first).relative(second);
+                if (!level.hasChunkAt(diagonal)) continue;
+                BlockState current = level.getBlockState(diagonal);
+                if (!current.is(this)) continue;
+                BlockState updated = withConnections(current, level, diagonal);
+                if (updated != current) level.setBlock(diagonal, updated, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
     }
 
     private BlockState withConnections(BlockState state, BlockGetter level, BlockPos pos) {
@@ -249,6 +280,22 @@ public final class FootballGoalNetBlock extends Block {
         return OUTLINES[state.getValue(AXIS).ordinal()][visible];
     }
 
+    @Override public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        int edges = 0, corners = 0;
+        for (int i = 0; i < EDGES.length; i++) {
+            if (state.getValue(EDGES[i])) edges |= 1 << i;
+            corners = corners * 3 + state.getValue(CORNERS.get(i)).ordinal();
+        }
+        return COLLISIONS[state.getValue(AXIS).ordinal()][edges * CORNER_LAYOUTS + corners];
+    }
+
+    public static boolean hasDiagonalOverhang(BlockState state) {
+        for (var corner : CORNERS) {
+            if (state.getValue(corner) == Corner.PATCH) return true;
+        }
+        return false;
+    }
+
     private static VoxelShape[][] buildOutlines() {
         VoxelShape[][] result = new VoxelShape[3][16];
         for (Direction.Axis axis : Direction.Axis.values()) {
@@ -257,14 +304,58 @@ public final class FootballGoalNetBlock extends Block {
                 for (int i = 0; i < CORNERS.size(); i++) {
                     if ((visible & (1 << i)) == 0) continue;
                     int u = (i % 2) * 8, v = (i / 2) * 8;
-                    VoxelShape quadrant = switch (axis) {
-                        case X -> box(7.625, v, u, 8.375, v + 8, u + 8);
-                        case Y -> box(u, 7.625, 8 - v, u + 8, 8.375, 16 - v);
-                        case Z -> box(u, v, 7.625, u + 8, v + 8, 8.375);
-                    };
-                    shape = Shapes.or(shape, quadrant);
+                    shape = Shapes.or(shape, panelTile(axis, u, v, .375));
                 }
                 result[axis.ordinal()][visible] = shape;
+            }
+        }
+        return result;
+    }
+
+    private static VoxelShape panelTile(Direction.Axis axis, int u, int v, double halfThickness) {
+        double near = 8 - halfThickness, far = 8 + halfThickness;
+        return switch (axis) {
+            case X -> box(near, v, u, far, v + 8, u + 8);
+            case Y -> box(u, near, 8 - v, u + 8, far, 16 - v);
+            case Z -> box(u, v, near, u + 8, v + 8, far);
+        };
+    }
+
+    private static VoxelShape[][] buildCollisions() {
+        VoxelShape[][] result = new VoxelShape[3][16 * CORNER_LAYOUTS];
+        Corner[] values = Corner.values();
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            Map<Integer, VoxelShape> shapes = new HashMap<>();
+            VoxelShape[] tiles = new VoxelShape[16];
+            for (int tile = 0; tile < tiles.length; tile++) {
+                tiles[tile] = panelTile(axis, (tile % 4 - 1) * 8, (tile / 4 - 1) * 8, .03);
+            }
+            for (int corners = 0; corners < CORNER_LAYOUTS; corners++) {
+                int code = corners, visible = 0, patches = 0;
+                for (int i = 3; i >= 0; i--, code /= 3) {
+                    Corner corner = values[code % 3];
+                    if (corner != Corner.TRIMMED) visible |= 1 << i;
+                    if (corner == Corner.PATCH) patches |= 1 << i;
+                }
+                for (int edges = 0; edges < 16; edges++) {
+                    int mask = 0;
+                    for (int i = 0; i < CORNERS.size(); i++) {
+                        int u = i % 2 + 1, v = i / 2 + 1;
+                        int outerU = i % 2 * 3, outerV = i / 2 * 3;
+                        if ((patches & (1 << i)) != 0) mask |= 1 << (outerV * 4 + outerU);
+                        if ((visible & (1 << i)) == 0) continue;
+                        mask |= 1 << (v * 4 + u);
+                        if ((edges & (1 << (i % 2))) != 0) mask |= 1 << (v * 4 + outerU);
+                        if ((edges & (1 << (2 + i / 2))) != 0) mask |= 1 << (outerV * 4 + u);
+                    }
+                    result[axis.ordinal()][edges * CORNER_LAYOUTS + corners] = shapes.computeIfAbsent(mask, key -> {
+                        VoxelShape shape = Shapes.empty();
+                        for (int tile = 0; tile < tiles.length; tile++) {
+                            if ((key & (1 << tile)) != 0) shape = Shapes.or(shape, tiles[tile]);
+                        }
+                        return shape.optimize();
+                    });
+                }
             }
         }
         return result;

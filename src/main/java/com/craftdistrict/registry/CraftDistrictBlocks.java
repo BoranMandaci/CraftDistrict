@@ -462,7 +462,7 @@ public final class CraftDistrictBlocks {
         public static final RegistrySupplier<FootballGoalPostBlock> FOOTBALL_GOAL_POST =
                 register("football_goal_post", () -> new FootballGoalPostBlock(properties().strength(1.5F)));
         public static final RegistrySupplier<FootballGoalNetBlock> FOOTBALL_GOAL_NET =
-                register("football_goal_net", () -> new FootballGoalNetBlock(properties().strength(.3F).sound(SoundType.WOOL).noCollission()));
+                register("football_goal_net", () -> new FootballGoalNetBlock(properties().strength(.3F).sound(SoundType.WOOL)));
         public static final RegistrySupplier<GymFloorPropBlock> FOOTBALL =
                 register("football", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.FOOTBALL, properties().strength(.4F).sound(SoundType.WOOL)));
         public static final RegistrySupplier<GymFloorPropBlock> BASKETBALL =
