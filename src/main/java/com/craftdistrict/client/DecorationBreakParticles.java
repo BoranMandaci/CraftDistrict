@@ -32,6 +32,7 @@ import com.craftdistrict.block.RestaurantServingCartBlock;
 import com.craftdistrict.block.SlidingEntranceBlock;
 import com.craftdistrict.block.SupermarketSelfCheckoutBlock;
 import com.craftdistrict.registry.CraftDistrictBlocks;
+import com.craftdistrict.registry.DecorationCollection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
@@ -55,6 +56,7 @@ public final class DecorationBreakParticles {
     private long lastOrigin;
     private long lastPosition;
     private long lastTick;
+    private long nextHitTick = Long.MIN_VALUE;
 
     public static boolean handles(BlockState state) {
         return CraftDistrict.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())
@@ -106,6 +108,27 @@ public final class DecorationBreakParticles {
                 || state.is(CraftDistrictBlocks.Restaurant.FOOD_PICKUP_COUNTER.get());
     }
 
+    public static boolean focusedReduction(BlockState state) {
+        if (!CraftDistrict.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())) return false;
+        var collections = AssemblyCatalog.collectionsFor(state.getBlock().asItem());
+        return collections.contains(DecorationCollection.SPORTS) || collections.contains(DecorationCollection.GAME)
+                || state.is(CraftDistrictBlocks.Bank.ATM_MACHINE.get())
+                || state.is(CraftDistrictBlocks.Bank.LOGO_SIGN.get())
+                || state.is(CraftDistrictBlocks.Bank.TELLER_COUNTER.get())
+                || state.is(CraftDistrictBlocks.Bank.TELLER_SECURITY_GLASS.get())
+                || state.is(CraftDistrictBlocks.Bank.COMPUTER_WORKSTATION.get())
+                || state.is(CraftDistrictBlocks.Bank.CASH_TRANSPORT_TROLLEY.get())
+                || state.is(CraftDistrictBlocks.Bank.KEY_RACK.get())
+                || state.is(CraftDistrictBlocks.Bank.CONSULTATION_DESK.get())
+                || state.is(CraftDistrictBlocks.Bank.DOCUMENT_CABINET.get());
+    }
+
+    public boolean allowHit(long tick) {
+        if (tick < nextHitTick) return false;
+        nextHitTick = tick + 3;
+        return true;
+    }
+
     private static boolean hotelReduction(BlockState state) {
         return state.is(CraftDistrictBlocks.Hotel.WRITING_DESK.get())
                 || state.is(CraftDistrictBlocks.Hotel.MINI_FRIDGE.get())
@@ -129,8 +152,9 @@ public final class DecorationBreakParticles {
         long age = tick - lastTick;
         if (lastLevel == level && lastBlock == state.getBlock() && lastOrigin == origin
                 && lastPosition != pos.asLong() && age >= 0 && age <= 2
-                // Both halves of a sliding door can emit their effects before the client sees their removal.
+                // Partner effects can arrive before the client sees the structure removal.
                 && (lastBlock instanceof SlidingEntranceBlock
+                    || lastBlock instanceof MultiBlockDecorationBlock && focusedReduction(state)
                     || !level.getBlockState(BlockPos.of(lastPosition)).is(lastBlock))) return true;
         lastLevel = level;
         lastBlock = state.getBlock();
@@ -168,7 +192,8 @@ public final class DecorationBreakParticles {
     public static void sample(BlockState state, VoxelShape shape, FragmentConsumer output) {
         Block block = state.getBlock();
         boolean compact = block instanceof SlidingEntranceBlock || block instanceof ModularMovingDoorBlock || hotelReduction(state);
-        if (!compact && !strongReduction(state)) {
+        boolean focused = focusedReduction(state);
+        if (!focused && !compact && !strongReduction(state)) {
             sample(shape, output);
             return;
         }
@@ -181,7 +206,16 @@ public final class DecorationBreakParticles {
         int previous = block instanceof AssemblyStationBlock ? grid.vanillaCandidates : grid.candidates;
         int maximum = compact ? MAX_COMPACT_FRAGMENTS
                 : block instanceof OfficeChairBlock ? MAX_OFFICE_CHAIR_FRAGMENTS : MAX_TARGETED_FRAGMENTS;
-        grid.limit = Math.min(grid.candidates, Math.min(maximum, Math.max(3, (previous + 4) / 5)));
+        int minimum = 3;
+        if (focused) {
+            var bounds = shape.bounds();
+            double width = Math.min(1, bounds.getXsize());
+            double height = Math.min(1, bounds.getYsize());
+            double depth = Math.min(1, bounds.getZsize());
+            maximum = 1 + Mth.ceil(2 * (width * height + width * depth + height * depth));
+            minimum = 1;
+        }
+        grid.limit = Math.min(grid.candidates, Math.min(maximum, Math.max(minimum, (previous + 4) / 5)));
         grid.accumulator = grid.candidates / 2;
         grid.countOnly = false;
         grid.rowPhase = 0;

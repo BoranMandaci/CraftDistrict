@@ -40,12 +40,12 @@ final class OutdoorSportsShapes {
             box(4.67, 2.39, 6.24, 11.33, 11.92, 6.56), box(4.67, 2.39, 9.2, 11.33, 12.43, 9.52),
             box(4.13, 11.92, 5.81, 11.87, 15.06, 6.99), box(4.13, 12.43, 8.77, 11.87, 15.61, 9.95)));
 
-    static final VoxelShape[] GOLF_HOLE_FLAG = rotations(Shapes.or(
+    static final VoxelShape[] GOLF_HOLE_AND_FLAG = rotations(Shapes.or(
             box(6.24, 0, 6.24, 9.76, .12, 9.76), box(7.69, .04, 7.69, 8.31, .52, 8.31),
             box(7.76, .52, 7.76, 8.24, 15.76, 8.24),
             box(8.18, 11.5, 7.82, 14.35, 15.47, 8.18)));
 
-    static final VoxelShape[] GOLF_BAG_CLUBS = rotations(Shapes.or(
+    static final VoxelShape[] GOLF_BAG_AND_CLUBS = rotations(Shapes.or(
             box(4.7, 0, 4.9, 11.3, 10.4, 11.1), box(5.35, 1.35, 3.9, 10.65, 7.65, 4.9),
             box(10.95, 3.0, 6.15, 12.15, 8.75, 9.9), box(3.99, 10.4, 4.7, 12.85, 15.85, 11.35)));
 

@@ -87,7 +87,7 @@ public abstract class CreativeModeInventoryScreenMixin
             return;
         }
         menu.items.clear();
-        for (Item item : CollectionNavigation.selected().items()) {
+        for (Item item : CraftDistrictCreativeTabs.collectionItems(CollectionNavigation.selected())) {
             menu.items.add(new ItemStack(item));
         }
         scrollOffs = 0.0F;

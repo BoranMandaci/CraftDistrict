@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -27,7 +28,7 @@ public class OfficeFurnitureBlock extends MultiBlockDecorationBlock {
         WORKSTATION(2, false), EXECUTIVE(3, false), RECEPTION(3, false),
         SCREEN(2, false), WHITEBOARD(2, true), SERVER_RACK(2, true), WATER_COOLER(2, true),
         TURNSTILE(2, false), MAIL_SORTER(2, true), VENDING(2, true), COAT_RACK(2, true),
-        RECYCLING(2, false), SUPPLY_CABINET(2, true);
+        RECYCLING(2, false), SUPPLY_CABINET(2, true), CLASSIC_COLA_VENDING_MACHINE(2, true), SODA_VENDING_MACHINE(2, true);
         final int parts;
         final boolean vertical;
         Design(int parts, boolean vertical) { this.parts = parts; this.vertical = vertical; }
@@ -92,7 +93,8 @@ public class OfficeFurnitureBlock extends MultiBlockDecorationBlock {
     }
     @Override public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         VoxelShape support = super.getBlockSupportShape(state, level, pos);
-        return design == Design.VENDING && partIndex(state) == partCount() - 1 ? DecorationSupport.withTop(support) : support;
+        return (design == Design.VENDING || design == Design.CLASSIC_COLA_VENDING_MACHINE || design == Design.SODA_VENDING_MACHINE)
+                && partIndex(state) == partCount() - 1 ? DecorationSupport.withTop(support) : support;
     }
 
     private static VoxelShape[][][] buildShapes() {
@@ -118,6 +120,7 @@ public class OfficeFurnitureBlock extends MultiBlockDecorationBlock {
                             : Shapes.or(box(12, 0, 2.5, 16, 16, 13.5), box(0, 9, 7.5, 10, 10.5, 8.5));
                     case MAIL_SORTER -> box(0, 0, 0, 16, 16, 16);
                     case VENDING -> box(.125, 0, 0, 15.875, 16, 15.875);
+                    case CLASSIC_COLA_VENDING_MACHINE, SODA_VENDING_MACHINE -> drinkVendingShape(d == Design.SODA_VENDING_MACHINE, p);
                     case COAT_RACK -> p == 0 ? Shapes.or(box(3, 0, 3, 13, 1, 13), box(2.5, 1, 4.5, 10.875, 16, 9.25))
                             : box(.25, 0, 3, 15.5, 16, 13);
                     case RECYCLING -> box(.5, 0, 3.875, 15.5, 15, 16);
@@ -127,6 +130,28 @@ public class OfficeFurnitureBlock extends MultiBlockDecorationBlock {
             }
         }
         return shapes;
+    }
+
+    private static VoxelShape drinkVendingShape(boolean blue, int part) {
+        double base = blue ? .70 : .78;
+        double shoulder = blue ? 1.10 : .95;
+        double controlsLeft = blue ? 12.46 : 12.02, controlsRight = blue ? 14.8 : 14.65;
+        VoxelShape cabinet = Shapes.or(
+                vendingBox(.42, 0, .78, 15.58, base, 15.62),
+                vendingBox(.125, base, shoulder, 15.875, 31.18, 15.875),
+                vendingBox(blue ? 1.70 : 1.77, base, blue ? .59 : .64, controlsRight, 31.18, shoulder),
+                vendingBox(blue ? 2.60 : 2.35, base, blue ? .27 : .31, controlsRight, 31.18, blue ? .59 : .64),
+                vendingBox(.125, 31.18, blue ? .57 : .52, 15.875, 32, 15.875));
+        VoxelShape recesses = Shapes.or(
+                vendingBox(blue ? 4 : 3.3, blue ? 4.65 : 4.75, 0, blue ? 9.35 : 8.9, blue ? 7.95 : 8.2, 4.6),
+                vendingBox(controlsLeft, blue ? 9.65 : 10.55, 0, controlsRight, blue ? 28.15 : 27.7, blue ? 1.36 : 2.05));
+        VoxelShape outline = Shapes.joinUnoptimized(cabinet, recesses, BooleanOp.ONLY_FIRST);
+        return Shapes.join(outline.move(0, -part, 0), Shapes.block(), BooleanOp.AND);
+    }
+
+    // The dimensions read left to right when looking at the north-facing machine.
+    private static VoxelShape vendingBox(double left, double bottom, double front, double right, double top, double back) {
+        return box(16 - right, bottom, front, 16 - left, top, back);
     }
 
     private static VoxelShape receptionShape(int part) {

@@ -30,8 +30,8 @@ public final class GymFloorPropBlock extends RotatableDecorationBlock {
         TENNIS_BALL(GymEquipmentShapes.TENNIS_BALL),
         BOW_STAND(OutdoorSportsShapes.BOW_STAND),
         ARROW_RACK(OutdoorSportsShapes.ARROW_RACK),
-        GOLF_HOLE_FLAG(OutdoorSportsShapes.GOLF_HOLE_FLAG),
-        GOLF_BAG_CLUBS(OutdoorSportsShapes.GOLF_BAG_CLUBS),
+        GOLF_HOLE_AND_FLAG(OutdoorSportsShapes.GOLF_HOLE_AND_FLAG),
+        GOLF_BAG_AND_CLUBS(OutdoorSportsShapes.GOLF_BAG_AND_CLUBS),
         SKATEBOARD(OutdoorSportsShapes.SKATEBOARD),
         AMERICAN_FOOTBALL(OutdoorSportsShapes.AMERICAN_FOOTBALL),
         BASEBALL_EQUIPMENT(OutdoorSportsShapes.BASEBALL_EQUIPMENT);

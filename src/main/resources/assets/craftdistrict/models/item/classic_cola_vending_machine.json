@@ -1,0 +1,623 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "cabinet": "craftdistrict:block/office/classic_cola_vending_machine",
+    "particle": "craftdistrict:block/particles/particle_metal"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        23,
+        145,
+        0
+      ],
+      "translation": [
+        0,
+        -0.05,
+        0
+      ],
+      "scale": [
+        0.385,
+        0.385,
+        0.385
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.40625,
+        0.40625,
+        0.40625
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "Recessed floor plinth",
+      "from": [0.42, -8, 0.78],
+      "to": [15.58, -7.22, 15.62],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Insulated cabinet and recess backing",
+      "from": [0.125, -7.22, 4.6],
+      "to": [15.875, 23.18, 15.875],
+      "faces": {
+        "west": {"uv": [5.5025, 0.0025, 13.9975, 15.9975], "texture": "#cabinet"},
+        "east": {"uv": [5.5025, 0.0025, 11.907122, 15.9975], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 1.0125, 15.9875, 1.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Control-side roof end",
+      "from": [0.125, 23.18, 0.6],
+      "to": [4.55, 24, 15.875],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Raised door crown",
+      "from": [4.55, 23.18, 0.23],
+      "to": [13.65, 24, 15.875],
+      "faces": {
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door-side roof end",
+      "from": [13.65, 23.18, 0.79],
+      "to": [15.875, 24, 15.875],
+      "faces": {
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Left outer jamb",
+      "from": [14.95, -7.22, 0.92],
+      "to": [15.875, 23.18, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [11.907122, 0.0025, 13.9975, 15.9975], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Rounded front outer facet",
+      "from": [14.23, -7.22, 1.04],
+      "to": [14.95, 23.18, 4.6],
+      "faces": {
+        "north": {"uv": [0.0025, 0.0025, 0.382923, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Rounded front inner facet",
+      "from": [13.65, -7.22, 0.64],
+      "to": [14.23, 23.18, 4.6],
+      "faces": {
+        "east": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [0.382923, 0.0025, 0.689375, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door left of retrieval opening",
+      "from": [12.7, -7.22, 0.31],
+      "to": [13.65, 23.18, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [0.689375, 0.0025, 1.191322, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door right of retrieval opening",
+      "from": [4.55, -7.22, 0.31],
+      "to": [7.1, 23.18, 4.6],
+      "faces": {
+        "west": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [4.150168, 0.0025, 5.4975, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door below retrieval opening",
+      "from": [7.1, -7.22, 0.31],
+      "to": [12.7, -3.25, 4.6],
+      "faces": {
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [1.191322, 13.908679, 4.150168, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door above retrieval opening",
+      "from": [7.1, 0.2, 0.31],
+      "to": [12.7, 23.18, 4.6],
+      "faces": {
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [1.191322, 0.0025, 4.150168, 12.093457], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Painted lower edge of door",
+      "from": [3.98, -7.22, 0.52],
+      "to": [4.55, -1.55, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.80565, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [5.375, 13.018289, 5.4975, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Black edge of recessed control fascia",
+      "from": [3.98, -1.55, 0.52],
+      "to": [4.55, 19.7, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.124112, 14.9875, 0.80565], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.124112, 15.9875, 0.80565], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Painted upper edge of door",
+      "from": [3.98, 19.7, 0.52],
+      "to": [4.55, 23.18, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.124112], "texture": "#cabinet"},
+        "north": {"uv": [5.375, 0.0025, 5.4975, 1.834079], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Recessed control-panel wall",
+      "from": [1.35, 2.55, 2.05],
+      "to": [3.98, 19.7, 4.6],
+      "faces": {
+        "north": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Red apron below control fascia",
+      "from": [1.35, -7.22, 0.52],
+      "to": [3.98, -1.55, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.421661, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [5.375, 13.018289, 5.4975, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Black access apron below controls",
+      "from": [1.35, -1.55, 0.52],
+      "to": [3.98, 2.55, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.421661], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Control bay crown",
+      "from": [1.35, 19.7, 0.52],
+      "to": [3.98, 23.18, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [5.375, 0.0025, 5.4975, 1.834079], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Right outer jamb",
+      "from": [0.125, -7.22, 0.95],
+      "to": [1.35, 23.18, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Compressor vent cover",
+      "from": [3.2, -5.75, 15.875],
+      "to": [12.8, -2.9, 15.97],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [15.0125, 7.0125, 15.9875, 7.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Rear service plate",
+      "from": [2.9, 16.9, 15.875],
+      "to": [6.8, 17.6, 15.95],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "south": {"uv": [15.0125, 7.0125, 15.9875, 7.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Left bezel",
+      "from": [12.56, -3.42, 0.13],
+      "to": [12.96, 0.37, 0.43],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Right bezel",
+      "from": [6.84, -3.42, 0.13],
+      "to": [7.24, 0.37, 0.43],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Upper bezel",
+      "from": [7.24, 0.07, 0.13],
+      "to": [12.56, 0.37, 0.43],
+      "faces": {
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Lower bezel",
+      "from": [7.24, -3.42, 0.13],
+      "to": [12.56, -3.1, 0.43],
+      "faces": {
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Recessed metal tray floor",
+      "from": [7.24, -3.25, 0.43],
+      "to": [12.56, -3.12, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Return flap hinge",
+      "from": [7.29, -0.29, 3.67],
+      "to": [12.51, -0.13, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Deep return flap",
+      "from": [7.29, -2.73, 3.86],
+      "to": [12.51, -0.29, 4.26],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Reader display housing",
+      "from": [1.55, 17.4, 1.8199999999999998],
+      "to": [3.8, 19.1, 2.05],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 10.0125, 15.9875, 11.4875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Banknote intake lower lip",
+      "from": [1.65, 15.75, 1.65],
+      "to": [3.68, 15.99, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 4.0125, 14.9875, 4.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Banknote intake upper lip",
+      "from": [1.65, 16.56, 1.65],
+      "to": [3.68, 16.8, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 4.0125, 14.9875, 4.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Banknote intake left edge",
+      "from": [3.44, 15.99, 1.65],
+      "to": [3.68, 16.56, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Banknote intake right edge",
+      "from": [1.65, 15.99, 1.65],
+      "to": [1.89, 16.56, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Coin intake lower lip",
+      "from": [1.69, 14.45, 1.7399999999999998],
+      "to": [3.23, 14.61, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 4.0125, 14.9875, 4.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Coin intake upper lip",
+      "from": [1.69, 14.94, 1.7399999999999998],
+      "to": [3.23, 15.1, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 4.0125, 14.9875, 4.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Coin intake left edge",
+      "from": [3.07, 14.61, 1.7399999999999998],
+      "to": [3.23, 14.94, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Coin intake right edge",
+      "from": [1.69, 14.61, 1.7399999999999998],
+      "to": [1.85, 14.94, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Return key",
+      "from": [3.06, 13.66, 1.8499999999999999],
+      "to": [3.67, 14.2, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Drink selection 1",
+      "from": [1.66, 12.35, 1.7899999999999998],
+      "to": [3.68, 13.05, 2.05],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 12.0125, 14.9875, 12.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Drink selection 2",
+      "from": [1.66, 11.12, 1.7899999999999998],
+      "to": [3.68, 11.82, 2.05],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 12.0125, 15.9875, 12.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Drink selection 3",
+      "from": [1.66, 9.89, 1.7899999999999998],
+      "to": [3.68, 10.59, 2.05],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 13.0125, 14.9875, 13.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Drink selection 4",
+      "from": [1.66, 8.66, 1.7899999999999998],
+      "to": [3.68, 9.36, 2.05],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 13.0125, 15.9875, 13.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Drink selection 5",
+      "from": [1.66, 7.43, 1.7899999999999998],
+      "to": [3.68, 8.13, 2.05],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 14.0125, 14.9875, 14.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Inactive service insert",
+      "from": [1.75, 3.19, 1.9699999999999998],
+      "to": [3.37, 4.38, 2.05],
+      "faces": {
+        "west": {"uv": [15.0125, 1.0125, 15.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 1.0125, 15.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 1.0125, 15.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 1.0125, 15.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 6.0125, 15.9875, 6.9875], "texture": "#cabinet"}
+      }
+    }
+  ]
+}

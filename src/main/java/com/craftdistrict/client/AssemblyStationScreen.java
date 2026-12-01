@@ -163,6 +163,8 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
         if (filter == DecorationCollection.HOSPITAL || filter == DecorationCollection.PHARMACY || filter == DecorationCollection.HOTEL) {
             var order = filter.items();
             visible = visible.stream().sorted(Comparator.comparingInt(row -> order.indexOf(row.icon().getItem()))).toList();
+        } else if (filter == DecorationCollection.OFFICE) {
+            visible = groupOfficeVendingMachines(visible);
         }
         if (visible.stream().noneMatch(row -> row.entry().id().equals(selected))) selected = visible.isEmpty() ? null : visible.get(0).entry().id();
         if (!Objects.equals(previous, selected)) quantity = 1;
@@ -174,6 +176,32 @@ public final class AssemblyStationScreen extends AbstractContainerScreen<Assembl
         }
         for (int i = 0; i < filters.size(); i++) filters.get(i).active = i == 0 ? filter != null : filter != AssemblyCatalog.collections().get(i - 1);
         refreshPreview();
+    }
+
+    private static List<Row> groupOfficeVendingMachines(List<Row> rows) {
+        var office = DecorationCollection.OFFICE.items();
+        int start = office.indexOf(CraftDistrictBlocks.Office.SNACK_VENDING_MACHINE.get().asItem());
+        int firstNewMachine = office.indexOf(CraftDistrictBlocks.Office.CLASSIC_COLA_VENDING_MACHINE.get().asItem()) - start;
+        var order = office.subList(start, office.indexOf(CraftDistrictBlocks.Office.SODA_VENDING_MACHINE.get().asItem()) + 1);
+        var machines = new Row[order.size()];
+        List<Row> result = new ArrayList<>(rows.size());
+        int first = -1, firstOriginal = -1;
+        for (Row row : rows) {
+            int index = order.indexOf(row.icon().getItem());
+            if (index < 0) {
+                result.add(row);
+                continue;
+            }
+            machines[index] = row;
+            if (first < 0) first = result.size();
+            if (firstOriginal < 0 && index < firstNewMachine) firstOriginal = result.size();
+        }
+        if (first < 0) return rows;
+        int insertion = firstOriginal >= 0 ? firstOriginal : first;
+        for (Row machine : machines) {
+            if (machine != null) result.add(insertion++, machine);
+        }
+        return List.copyOf(result);
     }
 
     private Row selectedRow() {

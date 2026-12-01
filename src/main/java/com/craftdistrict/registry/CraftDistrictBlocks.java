@@ -494,11 +494,11 @@ public final class CraftDistrictBlocks {
         public static final RegistrySupplier<GymFloorPropBlock> ARROW_RACK =
                 register("arrow_rack", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.ARROW_RACK,
                         properties().strength(1F).sound(SoundType.WOOD)));
-        public static final RegistrySupplier<GymFloorPropBlock> GOLF_HOLE_FLAG =
-                register("golf_hole_flag", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.GOLF_HOLE_FLAG,
+        public static final RegistrySupplier<GymFloorPropBlock> GOLF_HOLE_AND_FLAG =
+                register("golf_hole_and_flag", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.GOLF_HOLE_AND_FLAG,
                         properties().strength(.35F).sound(SoundType.WOOL).noCollission()));
-        public static final RegistrySupplier<GymFloorPropBlock> GOLF_BAG_CLUBS =
-                register("golf_bag_clubs", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.GOLF_BAG_CLUBS,
+        public static final RegistrySupplier<GymFloorPropBlock> GOLF_BAG_AND_CLUBS =
+                register("golf_bag_and_clubs", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.GOLF_BAG_AND_CLUBS,
                         properties().strength(.6F).sound(SoundType.WOOL)));
         public static final RegistrySupplier<GymFloorPropBlock> SKATEBOARD =
                 register("skateboard", () -> new GymFloorPropBlock(GymFloorPropBlock.Design.SKATEBOARD,
@@ -554,8 +554,8 @@ public final class CraftDistrictBlocks {
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.CHECKERS_BOARD, properties().strength(.65F)));
         public static final RegistrySupplier<CollectionAccentBlock> BACKGAMMON_BOARD = register("backgammon_board",
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.BACKGAMMON_BOARD, properties().strength(.65F)));
-        public static final RegistrySupplier<CollectionAccentBlock> JENGA_TOWER = register("jenga_tower",
-                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.JENGA_TOWER, properties().strength(.55F)));
+        public static final RegistrySupplier<CollectionAccentBlock> STACKING_TOWER = register("stacking_tower",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.STACKING_TOWER, properties().strength(.55F)));
         public static final RegistrySupplier<BoardGameShelfBlock> BOARD_GAME_SHELF = register("board_game_shelf",
                 () -> new BoardGameShelfBlock(properties()));
         public static final RegistrySupplier<CollectionAccentBlock> FOUR_IN_A_ROW = register("four_in_a_row",
@@ -574,16 +574,16 @@ public final class CraftDistrictBlocks {
                 () -> new GameFixtureBlock.Table(GameFixtureBlock.Table.Design.SHUFFLEBOARD, properties()));
         public static final RegistrySupplier<GameFixtureBlock.Table> TABLETOP_RPG_TABLE = register("tabletop_rpg_table",
                 () -> new GameFixtureBlock.Table(GameFixtureBlock.Table.Design.TABLETOP_RPG, properties()));
-        public static final RegistrySupplier<CollectionAccentBlock> PLAYSTATION_4 = register("playstation_4",
-                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.PLAYSTATION_4, hardwareProperties()));
-        public static final RegistrySupplier<CollectionAccentBlock> PLAYSTATION_5 = register("playstation_5",
-                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.PLAYSTATION_5, hardwareProperties()));
-        public static final RegistrySupplier<CollectionAccentBlock> XBOX_SERIES_X = register("xbox_series_x",
-                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.XBOX_SERIES_X, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> HORIZONTAL_GAME_CONSOLE = register("horizontal_game_console",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.HORIZONTAL_GAME_CONSOLE, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> UPRIGHT_GAME_CONSOLE = register("upright_game_console",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.UPRIGHT_GAME_CONSOLE, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> TOWER_GAME_CONSOLE = register("tower_game_console",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.TOWER_GAME_CONSOLE, hardwareProperties()));
         public static final RegistrySupplier<CollectionAccentBlock> VR_HEADSET = register("vr_headset",
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.VR_HEADSET, hardwareProperties()));
-        public static final RegistrySupplier<CollectionAccentBlock> NINTENDO_SWITCH = register("nintendo_switch",
-                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.NINTENDO_SWITCH, hardwareProperties()));
+        public static final RegistrySupplier<CollectionAccentBlock> HANDHELD_CONSOLE = register("handheld_console",
+                () -> new CollectionAccentBlock(CollectionAccentBlock.Design.HANDHELD_CONSOLE, hardwareProperties()));
         public static final RegistrySupplier<CollectionAccentBlock> GAMING_PC_TOWER = register("gaming_pc_tower",
                 () -> new CollectionAccentBlock(CollectionAccentBlock.Design.GAMING_PC_TOWER, hardwareProperties()));
         public static final RegistrySupplier<GameTableBlock.PcSetup> GAMING_PC_SETUP = register("gaming_pc_setup",
@@ -1107,6 +1107,10 @@ public final class CraftDistrictBlocks {
                 () -> new OfficeFurnitureBlock(OfficeFurnitureBlock.Design.VENDING, metalProperties()));
         public static final RegistrySupplier<OfficeFurnitureBlock> MIXED_VENDING_MACHINE = register("mixed_vending_machine",
                 () -> new OfficeFurnitureBlock(OfficeFurnitureBlock.Design.VENDING, metalProperties()));
+        public static final RegistrySupplier<OfficeFurnitureBlock> CLASSIC_COLA_VENDING_MACHINE = register("classic_cola_vending_machine",
+                () -> new OfficeFurnitureBlock(OfficeFurnitureBlock.Design.CLASSIC_COLA_VENDING_MACHINE, metalProperties()));
+        public static final RegistrySupplier<OfficeFurnitureBlock> SODA_VENDING_MACHINE = register("soda_vending_machine",
+                () -> new OfficeFurnitureBlock(OfficeFurnitureBlock.Design.SODA_VENDING_MACHINE, metalProperties()));
         public static final RegistrySupplier<OfficeBookshelfBlock> BOOKSHELF = register("office_bookshelf",
                 () -> new OfficeBookshelfBlock(woodProperties()));
         public static final RegistrySupplier<OfficeFurnitureBlock> COAT_RACK = register("coat_rack",

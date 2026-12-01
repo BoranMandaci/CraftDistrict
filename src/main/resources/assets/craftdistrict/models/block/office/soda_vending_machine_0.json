@@ -1,0 +1,308 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "cabinet": "craftdistrict:block/office/soda_vending_machine",
+    "particle": "craftdistrict:block/particles/particle_metal"
+  },
+  "elements": [
+    {
+      "name": "Recessed floor plinth",
+      "from": [0.42, 0, 0.78],
+      "to": [15.58, 0.7, 15.62],
+      "faces": {
+        "west": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 1.0125, 14.9875, 1.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Insulated cabinet and recess backing",
+      "from": [0.125, 0.7, 4.6],
+      "to": [15.875, 16, 15.875],
+      "faces": {
+        "west": {"uv": [5.5025, 7.968514, 13.9975, 15.9975], "texture": "#cabinet"},
+        "east": {"uv": [5.5025, 7.968514, 12.02044, 15.9975], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 1.498081, 15.9875, 1.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 0.498081, 14.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Left outer jamb",
+      "from": [15, 0.7, 1.18],
+      "to": [15.875, 16, 4.6],
+      "faces": {
+        "east": {"uv": [12.02044, 7.968514, 13.9975, 15.9975], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.498081, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Rounded front outer facet",
+      "from": [14.3, 0.7, 1.1],
+      "to": [15, 16, 4.6],
+      "faces": {
+        "east": {"uv": [15.0125, 3.498081, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [0.0025, 7.968514, 0.357016, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Rounded front inner facet",
+      "from": [13.4, 0.7, 0.59],
+      "to": [14.3, 16, 4.6],
+      "faces": {
+        "east": {"uv": [15.0125, 3.498081, 15.9875, 3.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [0.357016, 7.968514, 0.812823, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door left of retrieval opening",
+      "from": [12.0, 0.7, 0.27],
+      "to": [13.4, 16, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 11.749065, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [15.0125, 3.498081, 15.9875, 3.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [0.812823, 7.968514, 1.521855, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door right of retrieval opening",
+      "from": [4.73, 0.7, 0.27],
+      "to": [6.65, 16, 4.6],
+      "faces": {
+        "west": {"uv": [15.0125, 3.498081, 15.9875, 3.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.749065, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [4.231371, 7.968514, 5.203758, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door below retrieval opening",
+      "from": [6.65, 0.7, 0.27],
+      "to": [12.0, 4.65, 4.6],
+      "faces": {
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [1.521855, 13.924657, 4.231371, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Door above retrieval opening",
+      "from": [6.65, 7.95, 0.27],
+      "to": [12.0, 16, 4.6],
+      "faces": {
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [1.521855, 7.968514, 4.231371, 12.192915], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Rounded right front facet",
+      "from": [4.15, 0.7, 0.51],
+      "to": [4.73, 16, 4.6],
+      "faces": {
+        "west": {"uv": [15.0125, 3.498081, 15.9875, 3.9875], "texture": "#cabinet"},
+        "down": {"uv": [15.0125, 3.0125, 15.9875, 3.9875], "texture": "#cabinet"},
+        "north": {"uv": [5.203758, 7.968514, 5.4975, 15.9975], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Divider between artwork and controls",
+      "from": [3.54, 0.7, 0.57],
+      "to": [4.15, 16, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.498081, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.498081, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Recessed control-panel wall",
+      "from": [1.2, 9.65, 1.36],
+      "to": [3.54, 16, 4.6],
+      "faces": {
+        "north": {"uv": [14.0125, 11.824459, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Control bay sill",
+      "from": [1.2, 0.7, 0.57],
+      "to": [3.54, 9.65, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [15.0125, 2.0125, 15.9875, 2.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Right outer jamb",
+      "from": [0.125, 0.7, 1.08],
+      "to": [1.2, 16, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 0.498081, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.498081, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.498081, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Compressor vent cover",
+      "from": [3.2, 2.25, 15.875],
+      "to": [12.8, 5.1, 15.97],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [15.0125, 7.0125, 15.9875, 7.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Left bezel",
+      "from": [11.86, 4.48, 0.09],
+      "to": [12.26, 8.12, 0.39],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Right bezel",
+      "from": [6.39, 4.48, 0.09],
+      "to": [6.79, 8.12, 0.39],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Upper bezel",
+      "from": [6.79, 7.82, 0.09],
+      "to": [11.86, 8.12, 0.39],
+      "faces": {
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Retrieval Lower bezel",
+      "from": [6.79, 4.48, 0.09],
+      "to": [11.86, 4.8, 0.39],
+      "faces": {
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Recessed metal tray floor",
+      "from": [6.79, 4.65, 0.39],
+      "to": [11.86, 4.78, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Return flap hinge",
+      "from": [6.84, 7.46, 3.67],
+      "to": [11.81, 7.62, 4.6],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Deep return flap",
+      "from": [6.84, 5.17, 3.86],
+      "to": [11.81, 7.46, 4.26],
+      "faces": {
+        "west": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"},
+        "south": {"uv": [14.0125, 11.5125, 14.9875, 11.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Chilled drink selection 5",
+      "from": [1.55, 15.87, 1.1600000000000001],
+      "to": [3.2, 16, 1.36],
+      "faces": {
+        "west": {"uv": [14.0125, 0.768966, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.768966, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 14.768966, 14.9875, 14.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Chilled drink selection 6",
+      "from": [1.55, 14.7, 1.1600000000000001],
+      "to": [3.2, 15.28, 1.36],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 14.0125, 15.9875, 14.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Chilled drink selection 7",
+      "from": [1.55, 13.53, 1.1600000000000001],
+      "to": [3.2, 14.11, 1.36],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [14.0125, 15.0125, 14.9875, 15.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Lower service plate",
+      "from": [1.61, 10.17, 1.2400000000000002],
+      "to": [3.14, 11.38, 1.36],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 0.0125, 15.9875, 0.9875], "texture": "#cabinet"}
+      }
+    },
+    {
+      "name": "Chilled drink selection 8",
+      "from": [1.55, 12.36, 1.1600000000000001],
+      "to": [3.2, 12.94, 1.36],
+      "faces": {
+        "west": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "east": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "down": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "up": {"uv": [14.0125, 0.0125, 14.9875, 0.9875], "texture": "#cabinet"},
+        "north": {"uv": [15.0125, 15.0125, 15.9875, 15.9875], "texture": "#cabinet"}
+      }
+    }
+  ]
+}
