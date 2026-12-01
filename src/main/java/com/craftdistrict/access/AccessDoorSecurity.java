@@ -35,6 +35,12 @@ public final class AccessDoorSecurity {
         return entries != null && entries.contains(pos.asLong());
     }
 
+    public static boolean protectedBlock(Level level, BlockPos pos, BlockState state) {
+        return state != null && level instanceof ServerLevel server
+                && (AccessDoorTarget.supports(state.getBlock()) || state.getBlock() instanceof com.craftdistrict.block.OfficeBadgeReaderBlock)
+                && AccessControlData.get(server).protectedAt(pos, state);
+    }
+
     public static InteractionResult denied(Level level, Player player) {
         if (player instanceof ServerPlayer server) server.displayClientMessage(Component.translatable("message.craftdistrict.access_control.locked"), true);
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -42,14 +48,16 @@ public final class AccessDoorSecurity {
 
     static boolean authorize(ServerPlayer player, AccessControlData.Reader reader) {
         ServerLevel level = player.serverLevel();
-        AccessControlData.Door door = reader.link();
-        if (door == null || !door.secured || reader.linkStatus(level) != AccessControlData.LinkStatus.LINKED) return false;
-        for (BlockPos part : door.target.parts()) {
-            if (!level.getWorldBorder().isWithinBounds(part) || !level.mayInteract(player, part)) return false;
+        boolean opened = false;
+        for (AccessControlData.Door door : reader.linkedDoors()) {
+            if (!door.secured || reader.linkStatus(level, door.target) != AccessControlData.LinkStatus.LINKED) continue;
+            if (door.target.parts().stream().anyMatch(part -> !level.getWorldBorder().isWithinBounds(part)
+                    || !level.mayInteract(player, part))) continue;
+            if (!AccessDoorMotion.open(level, door.target, player)) continue;
+            AccessControlData.get(level).hold(door, level.getGameTime() + reader.seconds() * 20L);
+            opened = true;
         }
-        if (!AccessDoorMotion.open(level, door.target, player)) return false;
-        AccessControlData.get(level).hold(door, level.getGameTime() + reader.seconds() * 20L);
-        return true;
+        return opened;
     }
 
     /** Only the existing swept sliding-door check may interrupt a moving close. */

@@ -77,6 +77,13 @@ public final class MovingDoorGroups extends SavedData {
         Group group = get(level).members.get(pos);
         return group == null || group.broken ? List.of() : group.cells.stream().map(Cell::anchor).toList();
     }
+    public static BlockPos linkedAnchor(ServerLevel level, BlockPos pos) {
+        Group group = get(level).members.get(pos);
+        return group == null || group.broken ? pos : group.cells.get(0).anchor;
+    }
+
+    public static boolean isMoving() { return MOVING.get(); }
+
     static BlockPos unloadedPanel(ServerLevel level, BlockPos root) {
         Group group = get(level).members.get(root);
         if (group != null) for (BlockPos pos : group.open.keySet()) if (!loaded(level, pos)) return pos;
@@ -149,7 +156,7 @@ public final class MovingDoorGroups extends SavedData {
 
     static boolean accessMove(ServerLevel level, AccessDoorTarget target, Player player, boolean open) {
         BlockState state = AccessDoorTarget.loadedState(level, target.root());
-        if (state == null || !(state.getBlock() instanceof ModularMovingDoorBlock door) || door.garage()) return false;
+        if (state == null || !(state.getBlock() instanceof ModularMovingDoorBlock door)) return false;
         return state.getValue(ModularMovingDoorBlock.OPEN) == open || move(level, target.root(), player, target).consumesAction();
     }
 
@@ -158,8 +165,10 @@ public final class MovingDoorGroups extends SavedData {
         MovingDoorGroups data=get(level);Group group=data.members.get(pos);
         boolean opening=group==null;
         if(group!=null) {
+            if (access != null && (group.cells.size() != access.parts().size()
+                    || group.cells.stream().anyMatch(cell -> !access.parts().contains(cell.anchor)))) return InteractionResult.FAIL;
             Cell first = group.cells.get(0);
-            if (access == null && first.closed.getBlock() instanceof ModularMovingDoorBlock door && !door.garage()
+            if (access == null
                     && AccessDoorSecurity.secured(level, first.anchor, AccessDoorTarget.loadedState(level, first.anchor)))
                 return AccessDoorSecurity.denied(level, player);
             data.detectMissing(level,group);
@@ -193,7 +202,7 @@ public final class MovingDoorGroups extends SavedData {
                     if (access != null) return InteractionResult.FAIL;
                     continue;
                 }
-                if (access == null && !door.garage() && AccessDoorSecurity.secured(level, p, s)) return AccessDoorSecurity.denied(level, player);
+                if (access == null && AccessDoorSecurity.secured(level, p, s)) return AccessDoorSecurity.denied(level, player);
                 int side=p.getX()*right.getStepX()+p.getZ()*right.getStepZ();
                 minY=Math.min(minY,p.getY());maxY=Math.max(maxY,p.getY());minSide=Math.min(minSide,side);maxSide=Math.max(maxSide,side);
                 if(found.size()>=LIMIT||maxY-minY>=SPAN||maxSide-minSide>=SPAN)return fail(player,"door_size");
@@ -264,7 +273,7 @@ public final class MovingDoorGroups extends SavedData {
     }
     private static void invalidateAccess(ServerLevel level, Group group) {
         Cell first = group.cells.get(0);
-        if (first.closed.getBlock() instanceof ModularMovingDoorBlock door && !door.garage())
+        if (first.closed.getBlock() instanceof ModularMovingDoorBlock)
             AccessControlData.get(level).doorRemoved(first.anchor);
     }
     /** Restore surviving segments and remove their parking proxies, without spawning extra loot. */

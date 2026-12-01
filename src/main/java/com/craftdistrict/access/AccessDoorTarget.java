@@ -47,12 +47,15 @@ public record AccessDoorTarget(BlockPos root, ResourceLocation blockId, Directio
     public boolean matches(BlockState state) {
         return state != null && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
                 && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing
-                && blockId.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+                && (state.is(BuiltInRegistries.BLOCK.get(blockId))
+                    || state.getBlock() instanceof ModularMovingDoorBlock actual
+                    && BuiltInRegistries.BLOCK.get(blockId) instanceof ModularMovingDoorBlock expected
+                    && actual.garage() && expected.garage());
     }
 
     public static boolean supports(Block block) {
         return block instanceof PairedDoorBlock || block instanceof VaultDoorBlock || block instanceof SecretBookshelfDoorBlock
-                || block instanceof HotelElevatorDoorsBlock || block instanceof ModularMovingDoorBlock moving && !moving.garage()
+                || block instanceof HotelElevatorDoorsBlock || block instanceof ModularMovingDoorBlock
                 || block instanceof DoorBlock && "minecraft".equals(BuiltInRegistries.BLOCK.getKey(block).getNamespace());
     }
 
@@ -155,11 +158,11 @@ public record AccessDoorTarget(BlockPos root, ResourceLocation blockId, Directio
         if (parts.isEmpty()) return null;
         BlockPos root = parts.stream().min(Comparator.comparingInt((BlockPos pos) -> pos.getY())
                 .thenComparingInt(pos -> lateral(pos, right))).orElseThrow();
-        return target(root, start, parts);
+        return target(root, lookup.at(root), parts);
     }
 
     private static boolean industrialMatch(BlockState start, BlockState state, boolean open) {
-        return state != null && state.is(start.getBlock()) && state.getValue(ModularMovingDoorBlock.FACING) == start.getValue(ModularMovingDoorBlock.FACING)
+        return state != null && ((ModularMovingDoorBlock) start.getBlock()).compatible(start, state)
                 && state.getValue(ModularMovingDoorBlock.OPEN) == open;
     }
 

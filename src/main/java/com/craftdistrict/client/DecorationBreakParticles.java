@@ -120,7 +120,13 @@ public final class DecorationBreakParticles {
                 || state.is(CraftDistrictBlocks.Bank.CASH_TRANSPORT_TROLLEY.get())
                 || state.is(CraftDistrictBlocks.Bank.KEY_RACK.get())
                 || state.is(CraftDistrictBlocks.Bank.CONSULTATION_DESK.get())
-                || state.is(CraftDistrictBlocks.Bank.DOCUMENT_CABINET.get());
+                || state.is(CraftDistrictBlocks.Bank.DOCUMENT_CABINET.get())
+                || state.is(CraftDistrictBlocks.Casino.CHIP_PLAQUES.get())
+                || state.is(CraftDistrictBlocks.Casino.SCATTERED_CHIPS.get())
+                || state.is(CraftDistrictBlocks.Casino.CHIP_PILE.get())
+                || state.is(CraftDistrictBlocks.Casino.SMALL_CHANDELIER.get())
+                || state.is(CraftDistrictBlocks.Casino.RING_CHANDELIER.get())
+                || state.is(CraftDistrictBlocks.Casino.GRAND_CHANDELIER.get());
     }
 
     public boolean allowHit(long tick) {

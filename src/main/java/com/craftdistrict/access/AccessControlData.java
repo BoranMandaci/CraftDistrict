@@ -3,12 +3,15 @@ package com.craftdistrict.access;
 import com.craftdistrict.item.AccessCardItem;
 import com.craftdistrict.block.AccessDoorMotion;
 import com.craftdistrict.block.OfficeBadgeReaderBlock;
+import com.craftdistrict.block.ModularMovingDoorBlock;
+import com.craftdistrict.block.MovingDoorGroups;
 import com.craftdistrict.block.SlidingEntranceBlock;
 import com.craftdistrict.door.SlidingDoorSensors;
 import com.craftdistrict.network.AccessControlNetworking;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 //? if >=1.21 {
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.datafix.DataFixTypes;
@@ -18,6 +21,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -36,6 +40,7 @@ import java.util.UUID;
 public final class AccessControlData extends SavedData {
     private static final String NAME = "craftdistrict_access_control";
     private static final Direction[] SIDES = Direction.values();
+    public static final int MAX_LINKS = 32;
     public static final int DEFAULT_SECONDS = 5, MAX_SECONDS = 30, ENROLLMENT_TICKS = 60 * 20;
     //? if >=1.21 {
     private static final Factory<AccessControlData> FACTORY = new Factory<>(AccessControlData::new,
@@ -56,7 +61,7 @@ public final class AccessControlData extends SavedData {
     public enum Permission { ADMINISTRATOR, DOOR_ACCESS }
     public enum LinkStatus { UNLINKED, LINKED, UNLOADED, STALE }
     public record Card(UUID id, String name, Permission permission) { }
-    private enum Work { CLOSE, RESTORE, REPAIR }
+    private enum Work { CLOSE, RESTORE, REPAIR, REMOVE }
     private static final long[] NO_LOCKS = {};
 
     static final class Door {
@@ -68,6 +73,7 @@ public final class AccessControlData extends SavedData {
         long due;
         Work work;
         Long waitingFor;
+        Set<BlockPos> pendingRemoval;
 
         Door(AccessDoorTarget target, long order) {
             this.target = target;
@@ -99,8 +105,8 @@ public final class AccessControlData extends SavedData {
         Reader removed = readers.remove(pos);
         if (removed == null) return;
         removeFrom(readersByChunk, chunk(pos), pos);
-        unindex(removed);
-        if (removed.configured || removed.door != null) setDirty();
+        removed.clearLinks();
+        setDirty();
     }
 
     public void doorRemoved(BlockPos pos) {
@@ -108,18 +114,28 @@ public final class AccessControlData extends SavedData {
         if (linked != null) for (Door door : List.copyOf(linked)) invalidate(door);
     }
 
-    private void index(Reader reader) {
-        if (reader.door == null || reader.invalidated) return;
-        Door door = door(reader.door);
-        reader.link = door;
+    boolean hasOtherLink(Reader reader, AccessDoorTarget target) {
+        for (BlockPos part : target.parts()) {
+            Set<Door> indexed = linksByPart.get(part.asLong());
+            if (indexed == null) continue;
+            for (Door door : indexed) {
+                if (door.work == Work.REMOVE || !door.readers.isEmpty() && (!door.target.equals(target)
+                        || door.readers.stream().anyMatch(existing -> existing != reader))) return true;
+            }
+        }
+        return false;
+    }
+
+    private void index(Reader reader, AccessDoorTarget target) {
+        Door door = door(target);
+        reader.links.put(target, door);
         door.readers.add(reader);
         updateSecurity(door);
     }
 
-    private void unindex(Reader reader) {
-        Door door = reader.link;
+    private void unindex(Reader reader, AccessDoorTarget target) {
+        Door door = reader.links.remove(target);
         if (door == null) return;
-        reader.link = null;
         door.readers.remove(reader);
         updateSecurity(door);
         if (door.readers.isEmpty() && door.work == null) discard(door);
@@ -152,12 +168,11 @@ public final class AccessControlData extends SavedData {
     }
 
     private void invalidate(Door door) {
-        if (door.work == Work.REPAIR && door.readers.isEmpty()) return;
+        if ((door.work == Work.REPAIR || door.work == Work.REMOVE) && door.readers.isEmpty()) return;
         boolean repair = (door.secured || door.work == Work.RESTORE) && AccessDoorMotion.nativePower(door.target);
         if (door.secured) changedChunks.addAll(door.chunks);
         for (Reader reader : door.readers) {
-            reader.link = null;
-            reader.invalidated = true;
+            reader.links.remove(door.target);
             reader.changed();
         }
         door.readers.clear();
@@ -199,6 +214,50 @@ public final class AccessControlData extends SavedData {
         return null;
     }
 
+    public boolean protectedAt(BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof OfficeBadgeReaderBlock) {
+            Reader reader = existing(pos);
+            return reader != null && reader.linkCount() > 0;
+        }
+        if (!AccessDoorTarget.supports(state.getBlock())) return false;
+        return linkedTarget(pos, state) != null;
+    }
+
+    public AccessDoorTarget linkedTarget(BlockPos pos, BlockState state) {
+        BlockPos anchor = state.getBlock() instanceof ModularMovingDoorBlock && state.getValue(ModularMovingDoorBlock.OPEN)
+                ? MovingDoorGroups.linkedAnchor(level, pos) : pos;
+        Set<Door> indexed = linksByPart.get(anchor.asLong());
+        if (indexed != null) for (Door door : indexed) {
+            if (!door.readers.isEmpty() && door.target.matches(state)) return door.target;
+        }
+        return null;
+    }
+
+    public void finishCreativeRemoval(AccessDoorTarget target) {
+        Door linked = doors.get(target);
+        if (linked != null && !linked.readers.isEmpty()) invalidate(linked);
+        Door door = door(target);
+        door.pendingRemoval = new HashSet<>(target.parts());
+        plan(door, Work.REMOVE, level.getGameTime());
+        finishRemoval(door);
+    }
+
+    private void finishRemoval(Door door) {
+        BlockPos missing = null;
+        for (BlockPos pos : List.copyOf(door.pendingRemoval)) {
+            BlockState state = AccessDoorTarget.loadedState(level, pos);
+            if (state == null) {
+                if (missing == null) missing = pos;
+            } else {
+                if (door.target.matches(state)) level.removeBlock(pos, false);
+                door.pendingRemoval.remove(pos);
+            }
+        }
+        setDirty();
+        if (missing != null) waitFor(door, missing);
+        else discard(door);
+    }
+
     long[] locksInChunk(long chunk) {
         Set<Door> indexed = linksByChunk.get(chunk);
         if (indexed == null) return NO_LOCKS;
@@ -219,7 +278,7 @@ public final class AccessControlData extends SavedData {
 
     private void markFrame(long pos) {
         Set<Door> linked = linksByPart.get(pos);
-        if (linked != null) for (Door door : linked) if (door.work != Work.REPAIR) {
+        if (linked != null) for (Door door : linked) if (door.work != Work.REPAIR && door.work != Work.REMOVE) {
             door.verified = false;
             changedFrames.add(door);
         }
@@ -231,6 +290,16 @@ public final class AccessControlData extends SavedData {
 
     private BlockPos verify(Door door) {
         if (door.verified) return null;
+        var kind = BuiltInRegistries.BLOCK.get(door.target.blockId());
+        if (kind instanceof ModularMovingDoorBlock || kind instanceof DoorBlock) {
+            for (BlockPos pos : door.target.parts()) {
+                BlockState state = AccessDoorTarget.loadedState(level, pos);
+                if (state == null) return pos;
+                if (!door.target.matches(state)) { invalidate(door); return null; }
+            }
+            door.verified = true;
+            return null;
+        }
         AccessDoorTarget.Resolution resolved = AccessDoorTarget.resolve(level, door.target.root());
         if (resolved.unloaded()) return resolved.missing();
         if (door.target.equals(resolved.target())) door.verified = true;
@@ -288,6 +357,10 @@ public final class AccessControlData extends SavedData {
             Set<Door> loaded = linksByChunk.get(chunk);
             if (loaded != null) for (Door door : loaded) {
                 if (!door.initialized && door.secured && door.work == null) plan(door, Work.CLOSE, now);
+                if (door.work != Work.REMOVE && door.work != Work.REPAIR && !door.readers.isEmpty()) {
+                    door.verified = false;
+                    changedFrames.add(door);
+                }
                 door.initialized = true;
             }
         }
@@ -302,6 +375,7 @@ public final class AccessControlData extends SavedData {
         }
         for (int checked = 0; checked < 32 && !scheduled.isEmpty() && scheduled.first().due <= now; checked++) {
             Door door = scheduled.pollFirst();
+            if (door.work == Work.REMOVE) { finishRemoval(door); continue; }
             boolean finished;
             if (door.work == Work.REPAIR) {
                 AccessDoorMotion.Repair repair = AccessDoorMotion.restoreSurvivors(level, door.target);
@@ -337,9 +411,8 @@ public final class AccessControlData extends SavedData {
         private int admins, seconds = DEFAULT_SECONDS;
         private boolean enabled = true, configured;
         private long enrollmentUntil, revision;
-        private AccessDoorTarget door;
-        private Door link;
-        private boolean invalidated;
+        private final Map<AccessDoorTarget, Door> links = new LinkedHashMap<>();
+        private UUID owner;
         private long nextFeedback;
 
         private Reader(AccessControlData data, BlockPos pos) { this.data = data; this.pos = pos; }
@@ -351,8 +424,11 @@ public final class AccessControlData extends SavedData {
         public int cardCount() { return cards.size(); }
         public int administratorCount() { return admins; }
         public long revision() { return revision; }
-        public AccessDoorTarget door() { return door; }
-        Door link() { return link; }
+        public int linkCount() { return links.size(); }
+        public AccessDoorTarget door(int index) { return index < 0 || index >= links.size()
+                ? null : links.keySet().stream().skip(index).findFirst().orElse(null); }
+        public boolean isOwner(UUID player) { return player.equals(owner); }
+        List<Door> linkedDoors() { return List.copyOf(links.values()); }
         public Permission permission(UUID id) { Card card = cards.get(id); return card == null ? null : card.permission(); }
         public boolean administrator(UUID id) { return permission(id) == Permission.ADMINISTRATOR; }
         public boolean authorized(UUID id) { return cards.containsKey(id); }
@@ -368,12 +444,18 @@ public final class AccessControlData extends SavedData {
         }
 
         public Permission enroll(UUID id, String name, long now) {
+            return enroll(id, name, now, null);
+        }
+
+        public Permission enroll(UUID id, String name, long now, UUID player) {
             if (id == null || !AccessCardItem.validName(name) || authorized(id)) return null;
+            if (!configured && !links.isEmpty()) return null;
             if (configured && enrollmentRemaining(now) == 0) return null;
             Permission permission = configured ? Permission.DOOR_ACCESS : Permission.ADMINISTRATOR;
+            if (!configured && owner == null) owner = player;
             configured = true;
             putCard(new Card(id, name, permission));
-            data.updateSecurity(link);
+            links.values().forEach(data::updateSecurity);
             changed();
             return permission;
         }
@@ -420,7 +502,7 @@ public final class AccessControlData extends SavedData {
         public void setEnabled(boolean value) {
             if (enabled == value) return;
             enabled = value;
-            data.updateSecurity(link);
+            links.values().forEach(data::updateSecurity);
             changed();
         }
 
@@ -430,23 +512,43 @@ public final class AccessControlData extends SavedData {
             changed();
         }
 
-        public boolean setDoor(AccessDoorTarget target) {
-            if (!invalidated && java.util.Objects.equals(door, target)) return false;
-            data.unindex(this);
-            door = target;
-            invalidated = false;
-            data.index(this);
+        public boolean addDoor(AccessDoorTarget target) {
+            if (links.containsKey(target) || links.size() >= MAX_LINKS) return false;
+            data.index(this, target);
             changed();
             return true;
         }
 
-        public LinkStatus linkStatus(ServerLevel level) {
-            if (door == null) return LinkStatus.UNLINKED;
-            if (invalidated) return LinkStatus.STALE;
-            if (link == null) return LinkStatus.STALE;
-            BlockPos missing = data.verify(link);
-            if (invalidated) return LinkStatus.STALE;
-            if (missing != null || AccessDoorMotion.missing(level, door, link.chunks) != null) return LinkStatus.UNLOADED;
+        public void removeDoor(int index) {
+            AccessDoorTarget target = door(index);
+            if (target == null) return;
+            data.unindex(this, target);
+            changed();
+        }
+
+        private void clearLinks() {
+            for (AccessDoorTarget target : List.copyOf(links.keySet())) data.unindex(this, target);
+        }
+
+        public void reset() {
+            clearLinks();
+            cards.clear();
+            admins = 0;
+            owner = null;
+            configured = false;
+            enabled = true;
+            seconds = DEFAULT_SECONDS;
+            enrollmentUntil = 0;
+            changed();
+        }
+
+        public LinkStatus linkStatus(ServerLevel level, AccessDoorTarget target) {
+            if (target == null) return LinkStatus.UNLINKED;
+            Door door = links.get(target);
+            if (door == null) return LinkStatus.STALE;
+            BlockPos missing = data.verify(door);
+            if (!links.containsKey(target)) return LinkStatus.STALE;
+            if (missing != null || AccessDoorMotion.missing(level, target, door.chunks) != null) return LinkStatus.UNLOADED;
             return LinkStatus.LINKED;
         }
 
@@ -467,8 +569,7 @@ public final class AccessControlData extends SavedData {
             int seconds = entry.getInt("seconds");
             if (validDuration(seconds)) reader.seconds = seconds;
             reader.enrollmentUntil = Math.max(0, entry.getLong("enrollment_until"));
-            reader.door = AccessDoorTarget.load(entry.getCompound("door"));
-            reader.invalidated = reader.door != null && entry.getBoolean("link_invalidated");
+            if (entry.hasUUID("owner")) reader.owner = entry.getUUID("owner");
             ListTag cards = entry.getList("cards", Tag.TAG_COMPOUND);
             for (int row = 0; row < cards.size(); row++) {
                 CompoundTag card = cards.getCompound(row);
@@ -478,17 +579,34 @@ public final class AccessControlData extends SavedData {
                         card.getBoolean("administrator") ? Permission.ADMINISTRATOR : Permission.DOOR_ACCESS));
             }
             reader.configured |= !reader.cards.isEmpty();
-            data.index(reader);
+            if (entry.contains("doors", Tag.TAG_LIST)) {
+                ListTag targets = entry.getList("doors", Tag.TAG_COMPOUND);
+                for (int row = 0; row < Math.min(MAX_LINKS, targets.size()); row++) {
+                    AccessDoorTarget target = AccessDoorTarget.load(targets.getCompound(row));
+                    if (target != null && !reader.links.containsKey(target)) data.index(reader, target);
+                }
+            } else if (!entry.getBoolean("link_invalidated")) {
+                AccessDoorTarget target = AccessDoorTarget.load(entry.getCompound("door"));
+                if (target != null) data.index(reader, target);
+            }
         }
         ListTag jobs = tag.getList("door_work", Tag.TAG_COMPOUND);
         for (int i = 0; i < jobs.size(); i++) {
             CompoundTag entry = jobs.getCompound(i);
             AccessDoorTarget target = AccessDoorTarget.load(entry.getCompound("door"));
             if (target == null) continue;
-            Work work = entry.getBoolean("repair") ? Work.REPAIR : entry.getBoolean("restore") ? Work.RESTORE : Work.CLOSE;
+            Work work = entry.contains("pending_removal") ? Work.REMOVE
+                    : entry.getBoolean("repair") ? Work.REPAIR : entry.getBoolean("restore") ? Work.RESTORE : Work.CLOSE;
             Door door = data.doors.get(target);
             if ((work == Work.CLOSE) != (door != null && door.secured)) continue;
             if (door == null) door = data.door(target);
+            if (work == Work.REMOVE) {
+                door.pendingRemoval = new HashSet<>();
+                for (long packed : entry.getLongArray("pending_removal")) {
+                    BlockPos part = BlockPos.of(packed);
+                    if (target.parts().contains(part)) door.pendingRemoval.add(part);
+                }
+            }
             data.plan(door, work, Math.max(0L, entry.getLong("due")));
         }
         data.setDirty(false);
@@ -502,17 +620,17 @@ public final class AccessControlData extends SavedData {
     ) {
         ListTag saved = new ListTag();
         for (Reader reader : readers.values()) {
-            if (!reader.configured && reader.door == null) continue;
+            if (!reader.configured && reader.links.isEmpty()) continue;
             CompoundTag entry = new CompoundTag();
             entry.putLong("pos", reader.pos.asLong());
             entry.putBoolean("configured", reader.configured);
             entry.putBoolean("enabled", reader.enabled);
             entry.putInt("seconds", reader.seconds);
             entry.putLong("enrollment_until", reader.enrollmentUntil);
-            if (reader.door != null) {
-                entry.put("door", reader.door.save());
-                entry.putBoolean("link_invalidated", reader.invalidated);
-            }
+            if (reader.owner != null) entry.putUUID("owner", reader.owner);
+            ListTag targets = new ListTag();
+            for (AccessDoorTarget target : reader.links.keySet()) targets.add(target.save());
+            entry.put("doors", targets);
             ListTag cards = new ListTag();
             for (Card card : reader.cards.values()) {
                 CompoundTag row = new CompoundTag();
@@ -531,6 +649,8 @@ public final class AccessControlData extends SavedData {
             entry.put("door", door.target.save());
             entry.putBoolean("restore", door.work == Work.RESTORE);
             entry.putBoolean("repair", door.work == Work.REPAIR);
+            if (door.work == Work.REMOVE)
+                entry.putLongArray("pending_removal", door.pendingRemoval.stream().mapToLong(BlockPos::asLong).toArray());
             entry.putLong("due", door.due);
             jobs.add(entry);
         }

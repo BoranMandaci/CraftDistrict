@@ -85,7 +85,7 @@ public final class ModularMovingDoorBlock extends HorizontalDirectionalBlock {
                 .setValue(LEFT,false).setValue(RIGHT,false).setValue(UP,false).setValue(DOWN,false));
     }
     public boolean garage(){return design!=Design.INDUSTRIAL;}
-    boolean compatible(BlockState a,BlockState b) {
+    public boolean compatible(BlockState a,BlockState b) {
         return b.getBlock() instanceof ModularMovingDoorBlock door && door.garage()==garage()
                 && a.getValue(FACING)==b.getValue(FACING);
     }

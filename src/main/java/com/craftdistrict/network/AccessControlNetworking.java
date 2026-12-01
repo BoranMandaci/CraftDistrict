@@ -31,7 +31,7 @@ public final class AccessControlNetworking {
     private static final ResourceLocation UPDATE = ResourceLocation.tryParse("craftdistrict:access_control_update");
     private static final int LOCKS_PER_PACKET = 512;
 
-    public enum Action { SAVE_CARD, PAGE, ENROLLMENT, ENABLED, DURATION, UNLINK, ADMINISTRATOR, DOOR_ACCESS, REMOVE }
+    public enum Action { SAVE_CARD, PAGE, ENROLLMENT, ENABLED, DURATION, UNLINK, ADMINISTRATOR, DOOR_ACCESS, REMOVE, LINK_PAGE, RESET }
 
     private AccessControlNetworking() { }
 

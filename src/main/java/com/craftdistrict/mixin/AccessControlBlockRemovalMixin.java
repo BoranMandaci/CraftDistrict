@@ -3,6 +3,8 @@ package com.craftdistrict.mixin;
 import com.craftdistrict.access.AccessControlData;
 import com.craftdistrict.access.AccessDoorTarget;
 import com.craftdistrict.block.OfficeBadgeReaderBlock;
+import com.craftdistrict.block.ModularMovingDoorBlock;
+import com.craftdistrict.block.MovingDoorGroups;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -20,6 +22,8 @@ public abstract class AccessControlBlockRemovalMixin {
                                                      BlockState replacement, boolean moving, CallbackInfo ci) {
         if (state.getBlock() == replacement.getBlock() || !(level instanceof ServerLevel server)) return;
         if (state.getBlock() instanceof OfficeBadgeReaderBlock) AccessControlData.get(server).removeReader(pos);
-        else if (AccessDoorTarget.supports(state.getBlock())) AccessControlData.get(server).doorRemoved(pos);
+        else if (AccessDoorTarget.supports(state.getBlock())
+                && (!(state.getBlock() instanceof ModularMovingDoorBlock) || !MovingDoorGroups.isMoving()))
+            AccessControlData.get(server).doorRemoved(pos);
     }
 }

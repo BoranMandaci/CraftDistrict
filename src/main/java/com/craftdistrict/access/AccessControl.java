@@ -11,6 +11,9 @@ import com.craftdistrict.item.WrenchItem;
 import com.craftdistrict.menu.CardReaderMenu;
 import com.craftdistrict.network.AccessControlNetworking;
 import dev.architectury.event.events.common.PlayerEvent;
+import dev.architectury.event.events.common.BlockEvent;
+import dev.architectury.event.events.common.ExplosionEvent;
+import dev.architectury.event.EventResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -49,7 +52,20 @@ public final class AccessControl {
 
     private AccessControl() { }
 
-    public static void register() { PlayerEvent.PLAYER_QUIT.register(SESSIONS::remove); }
+    public static void register() {
+        PlayerEvent.PLAYER_QUIT.register(SESSIONS::remove);
+        BlockEvent.BREAK.register((level, pos, state, player, xp) -> {
+            if (!player.isCreative() && AccessDoorSecurity.protectedBlock(level, pos, state)) {
+                message(player, "protected_block");
+                return EventResult.interruptFalse();
+            }
+            return EventResult.pass();
+        });
+        ExplosionEvent.DETONATE.register((level, explosion, entities) -> {
+            if (level instanceof ServerLevel server) explosion.getToBlow().removeIf(pos ->
+                    AccessDoorSecurity.protectedBlock(server, pos, AccessDoorTarget.loadedState(server, pos)));
+        });
+    }
 
     private static PlayerAccess sessions(ServerPlayer player) { return SESSIONS.computeIfAbsent(player, ignored -> new PlayerAccess()); }
 
@@ -69,7 +85,7 @@ public final class AccessControl {
             } else message(player, "already_registered");
             return;
         }
-        Permission added = reader.enroll(id, name, level.getGameTime());
+        Permission added = reader.enroll(id, name, level.getGameTime(), player.getUUID());
         if (added == Permission.ADMINISTRATOR) {
             renewManagement(player, level, reader, id);
             message(player, "first_admin");
@@ -99,11 +115,16 @@ public final class AccessControl {
 
     public static boolean canManage(ServerPlayer player, ServerLevel level, Reader reader, InteractionHand hand, UUID card) {
         return readerAvailable(player, level, reader.pos(), true) && AccessControlData.get(level).existing(reader.pos()) == reader
-                && card.equals(AccessCardItem.identity(player.getItemInHand(hand))) && reader.administrator(card);
+                && (canReset(player, reader) || card != null && hand != null
+                    && card.equals(AccessCardItem.identity(player.getItemInHand(hand))) && reader.administrator(card));
+    }
+
+    public static boolean canReset(ServerPlayer player, Reader reader) {
+        return reader.isOwner(player.getUUID()) || player.hasPermissions(2);
     }
 
     public static void renewManagement(ServerPlayer player, ServerLevel level, Reader reader, UUID card) {
-        sessions(player).grant = new Grant(level, reader, card, level.getGameTime() + MANAGEMENT_TICKS);
+        if (card != null) sessions(player).grant = new Grant(level, reader, card, level.getGameTime() + MANAGEMENT_TICKS);
     }
 
     private static boolean readerAvailable(ServerPlayer player, ServerLevel level, BlockPos pos, boolean nearby) {
@@ -116,7 +137,8 @@ public final class AccessControl {
 
     private static boolean mayLink(ServerPlayer player, ServerLevel level, Reader reader, PlayerAccess access) {
         if (!readerAvailable(player, level, reader.pos(), false) || AccessControlData.get(level).existing(reader.pos()) != reader) return false;
-        if (!reader.configured()) return true;
+        if (!reader.configured()) return false;
+        if (canReset(player, reader)) return true;
         Grant grant = access.grant;
         if (grant == null || grant.level() != level || grant.reader() != reader || grant.expires() <= level.getGameTime()
                 || !reader.administrator(grant.card())) return false;
@@ -125,8 +147,18 @@ public final class AccessControl {
 
     public static InteractionResult useWrench(UseOnContext context, BlockState state) {
         Player player = context.getPlayer();
-        if (player == null || !player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player == null) return InteractionResult.PASS;
         var block = state.getBlock();
+        if (!player.isShiftKeyDown()) {
+            if (!(block instanceof OfficeBadgeReaderBlock)) return InteractionResult.PASS;
+            if (player instanceof ServerPlayer server) {
+                ServerLevel level = server.serverLevel();
+                Reader reader = AccessControlData.get(level).existing(context.getClickedPos());
+                if (reader == null || !canManage(server, level, reader, null, null)) return message(server, "admin_required");
+                CardReaderMenu.open(server, level, reader, null, null);
+            }
+            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+        }
         if (block instanceof OfficeBadgeReaderBlock) {
             if (player instanceof ServerPlayer server) select(server, context.getClickedPos());
             else if (player.level().isClientSide) receiveSelection(player, LINK_TICKS);
@@ -152,10 +184,13 @@ public final class AccessControl {
         AccessDoorTarget target = resolution.target();
         if (target == null) return message(server, resolution.unloaded() ? "door_unloaded" : "door_incomplete");
         if (target.parts().stream().noneMatch(pos -> pos.distSqr(reader.pos()) <= DISTANCE_SQUARED)) return message(server, "door_too_far");
+        if (!server.mayBuild()) return message(server, "door_unavailable");
         for (BlockPos part : target.parts()) {
             if (!level.getWorldBorder().isWithinBounds(part) || !level.mayInteract(server, part)) return message(server, "door_unavailable");
         }
-        if (reader.setDoor(target)) WrenchItem.used(server, context.getHand(), context.getItemInHand());
+        if (AccessControlData.get(level).hasOtherLink(reader, target)) return message(server, "door_other_reader");
+        if (reader.linkCount() >= AccessControlData.MAX_LINKS) return message(server, "link_limit");
+        if (reader.addDoor(target)) WrenchItem.used(server, context.getHand(), context.getItemInHand());
         setSelection(server, access, null);
         return message(server, "door_linked");
     }

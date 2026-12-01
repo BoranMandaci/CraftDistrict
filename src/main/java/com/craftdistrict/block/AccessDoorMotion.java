@@ -71,7 +71,7 @@ public final class AccessDoorMotion {
         if (state == null || !state.hasProperty(BlockStateProperties.OPEN)) return false;
         if (state.getBlock() instanceof PairedDoorBlock door) return door.accessMove(level, target.root(), open);
         if (state.getBlock() instanceof DoorBlock door) return vanilla(level, target, door, open, false);
-        if (state.getBlock() instanceof ModularMovingDoorBlock door && !door.garage()) return MovingDoorGroups.accessMove(level, target, source, open);
+        if (state.getBlock() instanceof ModularMovingDoorBlock) return MovingDoorGroups.accessMove(level, target, source, open);
         if (state.getBlock() instanceof VaultDoorBlock vault) return vault.accessMove(level, target.root(), source, open);
         if (state.getBlock() instanceof SecretBookshelfDoorBlock bookshelf) return bookshelf.move(state, level, target.root(), source, open);
         if (state.getBlock() instanceof HotelElevatorDoorsBlock elevator)

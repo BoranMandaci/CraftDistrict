@@ -26,9 +26,9 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
     private static final int ROW_Y = 118, ROW_HEIGHT = 20;
     private final Button[] roles = new Button[CardReaderMenu.PAGE_SIZE], removals = new Button[CardReaderMenu.PAGE_SIZE];
     private final List<List<FormattedCharSequence>> helpSteps = new ArrayList<>();
-    private Button enabled, enrollment, unlink, previous, next, help;
+    private Button enabled, enrollment, unlink, previous, next, help, nextLink, reset, cancelReset;
     private DurationSlider duration;
-    private boolean pending, showingHelp;
+    private boolean pending, showingHelp, confirmingReset;
     private int shownVersion;
 
     public CardReaderScreen(CardReaderMenu menu, Inventory inventory, Component title) {
@@ -46,7 +46,9 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
         shownVersion = menu.view().version();
         enabled = button(12, 26, 119, 18, Component.empty(), b -> submit(Action.ENABLED, menu.view().enabled() ? 0 : 1));
         enrollment = button(138, 26, 160, 18, Component.empty(), b -> submit(Action.ENROLLMENT, menu.enrollmentTicks() > 0 ? 0 : 1));
-        unlink = button(235, 55, 63, 18, text("unlink"), b -> submit(Action.UNLINK, 0));
+        unlink = button(235, 55, 63, 18, text("unlink"), b -> submit(Action.UNLINK, menu.view().linkIndex()));
+        nextLink = button(209, 55, 22, 18, Component.literal(">"),
+                b -> submit(Action.LINK_PAGE, (menu.view().linkIndex() + 1) % menu.view().linkCount()));
         duration = addRenderableWidget(new DurationSlider(leftPos + 12, topPos + 81, menu.view().seconds()));
         for (int i = 0; i < roles.length; i++) {
             final int row = i;
@@ -62,6 +64,17 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
         previous.setTooltip(Tooltip.create(text("previous")));
         next.setTooltip(Tooltip.create(text("next")));
         help = button(210, 204, 18, 18, Component.empty(), b -> showHelp(!showingHelp));
+        reset = button(95, 204, 111, 18, Component.empty(), b -> {
+            if (confirmingReset) submit(Action.RESET, 1);
+            else {
+                confirmingReset = true;
+                showHelp(false);
+            }
+        });
+        cancelReset = button(12, 204, 78, 18, CommonComponents.GUI_CANCEL, b -> {
+            confirmingReset = false;
+            refreshView();
+        });
         button(234, 204, 64, 18, CommonComponents.GUI_DONE, b -> onClose());
         helpSteps.clear();
         for (int step = 1; step <= 6; step++) {
@@ -76,7 +89,16 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
 
     private void refreshView() {
         var view = menu.view();
-        enabled.visible = enrollment.visible = unlink.visible = duration.visible = previous.visible = next.visible = !showingHelp;
+        boolean normal = !showingHelp && !confirmingReset;
+        enabled.visible = enrollment.visible = unlink.visible = duration.visible = previous.visible = next.visible = normal;
+        nextLink.visible = normal && view.linkCount() > 1;
+        nextLink.active = !pending;
+        reset.visible = view.canReset() && !showingHelp;
+        reset.setMessage(Component.literal(fit(text(confirmingReset ? "confirm_reset" : "emergency_reset"), 103)));
+        reset.active = !pending && (view.configured() || view.linkCount() > 0);
+        cancelReset.visible = confirmingReset;
+        cancelReset.active = !pending;
+        help.visible = !confirmingReset;
         enabled.setMessage(text(view.enabled() ? "enabled" : "disabled"));
         int seconds = (menu.enrollmentTicks() + 19) / 20;
         enrollment.setMessage(seconds > 0 ? text("enrollment_on", seconds) : text("enrollment_off"));
@@ -86,7 +108,7 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
         enabled.active = enrollment.active = duration.active = !pending;
         if (!pending && !duration.dragging) duration.show(view.seconds());
         for (int i = 0; i < roles.length; i++) {
-            roles[i].visible = removals[i].visible = !showingHelp && i < view.rows().size();
+            roles[i].visible = removals[i].visible = normal && i < view.rows().size();
             if (!roles[i].visible) continue;
             var row = view.rows().get(i);
             roles[i].setMessage(text(row.administrator() ? "administrator" : "door_access"));
@@ -119,6 +141,7 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
         if (shownVersion != menu.view().version()) {
             shownVersion = menu.view().version();
             pending = false;
+            confirmingReset = false;
             refreshView();
         } else {
             int seconds = (menu.enrollmentTicks() + 19) / 20;
@@ -141,6 +164,11 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
     }
 
     @Override public boolean keyPressed(int key, int scan, int modifiers) {
+        if (confirmingReset && key == GLFW.GLFW_KEY_ESCAPE) {
+            confirmingReset = false;
+            refreshView();
+            return true;
+        }
         if (showingHelp && key == GLFW.GLFW_KEY_ESCAPE) {
             showHelp(false);
             return true;
@@ -152,7 +180,7 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff425871);
         graphics.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + imageHeight - 1, 0xff121f31);
         graphics.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + 4, 0xff69c3c4);
-        if (showingHelp) {
+        if (showingHelp || confirmingReset) {
             graphics.fill(leftPos + 12, topPos + 27, leftPos + 298, topPos + 197, 0xff1a2b40);
             return;
         }
@@ -164,6 +192,15 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (confirmingReset) {
+            graphics.drawString(font, text("emergency_reset"), 18, 12, 0xffedf6ff, false);
+            int y = 38;
+            for (var line : font.split(text("reset_warning"), imageWidth - 44)) {
+                graphics.drawString(font, line, 22, y, 0xffedf6ff, false);
+                y += font.lineHeight + 2;
+            }
+            return;
+        }
         if (showingHelp) {
             graphics.drawString(font, text("help_title"), 12, 12, 0xffedf6ff, false);
             int y = 34;
@@ -181,11 +218,13 @@ public final class CardReaderScreen extends AbstractContainerScreen<CardReaderMe
         graphics.drawString(font, title, 12, 12, 0xffedf6ff, false);
         Component status = text(view.configured() ? "configured" : "unconfigured");
         graphics.drawString(font, status, 298 - font.width(status), 12, 0xff91d6d5, false);
-        graphics.drawString(font, text("link_" + view.linkStatus().name().toLowerCase(Locale.ROOT)), 18, 53, 0xffa8bdd2, false);
+        Component linkStatus = text("link_" + view.linkStatus().name().toLowerCase(Locale.ROOT));
+        if (view.linkCount() > 0) linkStatus = Component.literal((view.linkIndex() + 1) + "/" + view.linkCount() + "  ").append(linkStatus);
+        graphics.drawString(font, fit(linkStatus, 188), 18, 53, 0xffa8bdd2, false);
         if (view.door() != null) {
             var block = BuiltInRegistries.BLOCK.get(view.door());
             Component name = block == Blocks.AIR ? Component.literal(view.door().getPath()) : block.getName();
-            graphics.drawString(font, fit(name, 203), 18, 65, 0xffedf6ff, false);
+            graphics.drawString(font, fit(name, 188), 18, 65, 0xffedf6ff, false);
         }
         graphics.drawString(font, text("cards", view.count()), 12, 106, 0xffa8bdd2, false);
         for (int i = 0; i < view.rows().size(); i++) {
