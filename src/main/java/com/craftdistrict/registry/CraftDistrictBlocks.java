@@ -20,6 +20,11 @@ import com.craftdistrict.block.DocumentCabinetBlock;
 import com.craftdistrict.block.PrivacyGlassPartitionBlock;
 import com.craftdistrict.block.ReinforcedVaultWallBlock;
 import com.craftdistrict.block.WideDecorationBlock;
+import com.craftdistrict.block.SchoolBoardBlock;
+import com.craftdistrict.block.SchoolChairBlock;
+import com.craftdistrict.block.SchoolFurnitureBlock;
+import com.craftdistrict.block.SchoolWideBlock;
+import com.craftdistrict.block.StudentDeskBlock;
 import com.craftdistrict.block.NestingShoppingCartBlock;
 import com.craftdistrict.block.FastFoodMenuScreenBlock;
 import com.craftdistrict.block.MicroscopeBlock;
@@ -312,6 +317,7 @@ public final class CraftDistrictBlocks {
         Bank.initialize();
         Sports.initialize();
         Game.initialize();
+        School.initialize();
         BLOCKS.register();
     }
 
@@ -625,6 +631,40 @@ public final class CraftDistrictBlocks {
 
         private Game() { }
         private static void initialize() { }
+    }
+
+    public static final class School {
+        public static final RegistrySupplier<StudentDeskBlock> STUDENT_DESK =
+                register("student_desk", () -> new StudentDeskBlock(properties(SoundType.WOOD)));
+        public static final RegistrySupplier<SchoolChairBlock> STUDENT_CHAIR =
+                register("student_chair", () -> new SchoolChairBlock(SchoolChairBlock.Style.STUDENT, properties(SoundType.WOOD)));
+        public static final RegistrySupplier<SchoolChairBlock> TEACHER_CHAIR =
+                register("teacher_chair", () -> new SchoolChairBlock(SchoolChairBlock.Style.TEACHER, properties(SoundType.WOOD)));
+        public static final RegistrySupplier<SchoolWideBlock> TEACHER_DESK =
+                register("teacher_desk", () -> new SchoolWideBlock(properties(SoundType.WOOD).pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<SchoolBoardBlock> CHALKBOARD =
+                board("chalkboard", SchoolBoardBlock.Style.CHALKBOARD, SoundType.WOOD);
+        public static final RegistrySupplier<SchoolBoardBlock> WHITEBOARD =
+                board("whiteboard", SchoolBoardBlock.Style.WHITEBOARD, SoundType.METAL);
+        public static final RegistrySupplier<SchoolBoardBlock> SMART_BOARD =
+                board("smart_board", SchoolBoardBlock.Style.SMART_BOARD, SoundType.METAL);
+        public static final RegistrySupplier<SchoolFurnitureBlock> TEACHER_LECTERN =
+                furniture("teacher_lectern", SchoolFurnitureBlock.Design.TEACHER_LECTERN);
+
+        private static RegistrySupplier<SchoolFurnitureBlock> furniture(String id, SchoolFurnitureBlock.Design design) {
+            return register(id, () -> new SchoolFurnitureBlock(design, properties(SoundType.WOOD)));
+        }
+
+        private static RegistrySupplier<SchoolBoardBlock> board(String id, SchoolBoardBlock.Style style, SoundType sound) {
+            return register(id, () -> new SchoolBoardBlock(style, properties(sound).pushReaction(PushReaction.BLOCK)));
+        }
+
+        private static BlockBehaviour.Properties properties(SoundType sound) {
+            return BlockBehaviour.Properties.of().strength(1.5F).sound(sound).noOcclusion();
+        }
+
+        private static void initialize() {
+        }
     }
 
     public static final class Casino {

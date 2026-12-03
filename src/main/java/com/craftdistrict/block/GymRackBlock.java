@@ -36,7 +36,7 @@ abstract class GymRackBlock extends RotatableDecorationBlock {
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
+        BlockState state = placementState(context);
         Direction facing = state.getValue(FACING);
         var level = context.getLevel();
         BlockPos pos = context.getClickedPos();
@@ -45,6 +45,10 @@ abstract class GymRackBlock extends RotatableDecorationBlock {
         BlockPos right = pos.relative(facing.getClockWise());
         return state.setValue(LEFT, level.hasChunkAt(left) && connects(level.getBlockState(left), facing))
                 .setValue(RIGHT, level.hasChunkAt(right) && connects(level.getBlockState(right), facing));
+    }
+
+    protected BlockState placementState(BlockPlaceContext context) {
+        return super.getStateForPlacement(context);
     }
 
     @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {

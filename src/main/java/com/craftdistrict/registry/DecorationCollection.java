@@ -681,7 +681,16 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Game.BOWLING_GUTTER,
             CraftDistrictBlocks.Game.ARCADE_PRIZE_SHELF,
             CraftDistrictBlocks.Game.WHACK_A_MOLE_MACHINE,
-            CraftDistrictBlocks.Game.DISCO_BALL);
+            CraftDistrictBlocks.Game.DISCO_BALL),
+    SCHOOL("school", CraftDistrictBlocks.School.STUDENT_DESK,
+            CraftDistrictBlocks.School.STUDENT_DESK,
+            CraftDistrictBlocks.School.STUDENT_CHAIR,
+            CraftDistrictBlocks.School.TEACHER_CHAIR,
+            CraftDistrictBlocks.School.TEACHER_DESK,
+            CraftDistrictBlocks.School.CHALKBOARD,
+            CraftDistrictBlocks.School.WHITEBOARD,
+            CraftDistrictBlocks.School.SMART_BOARD,
+            CraftDistrictBlocks.School.TEACHER_LECTERN);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;
