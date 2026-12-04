@@ -112,6 +112,7 @@ public final class DecorationBreakParticles {
         if (!CraftDistrict.MOD_ID.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())) return false;
         var collections = AssemblyCatalog.collectionsFor(state.getBlock().asItem());
         return collections.contains(DecorationCollection.SPORTS) || collections.contains(DecorationCollection.GAME)
+                || collections.contains(DecorationCollection.SCHOOL)
                 || state.is(CraftDistrictBlocks.Bank.ATM_MACHINE.get())
                 || state.is(CraftDistrictBlocks.Bank.LOGO_SIGN.get())
                 || state.is(CraftDistrictBlocks.Bank.TELLER_COUNTER.get())
@@ -160,7 +161,8 @@ public final class DecorationBreakParticles {
                 && lastPosition != pos.asLong() && age >= 0 && age <= 2
                 // Partner effects can arrive before the client sees the structure removal.
                 && (lastBlock instanceof SlidingEntranceBlock
-                    || lastBlock instanceof MultiBlockDecorationBlock && focusedReduction(state)
+                    || (lastBlock instanceof MultiBlockDecorationBlock || state.is(CraftDistrictBlocks.School.CLASSROOM_DOOR.get()))
+                        && focusedReduction(state)
                     || !level.getBlockState(BlockPos.of(lastPosition)).is(lastBlock))) return true;
         lastLevel = level;
         lastBlock = state.getBlock();
@@ -181,7 +183,7 @@ public final class DecorationBreakParticles {
         if (state.getBlock() instanceof HospitalBedBlock) return state.getValue(BedBlock.PART) == BedPart.HEAD
                 ? pos.relative(state.getValue(BedBlock.FACING).getOpposite()) : pos;
         if ((state.getBlock() instanceof PoliceHoldingCellDoorBlock || state.getBlock() instanceof OfficeGlassDoorBlock
-                || state.getBlock() instanceof SlidingEntranceBlock)
+                || state.getBlock() instanceof SlidingEntranceBlock || state.is(CraftDistrictBlocks.School.CLASSROOM_DOOR.get()))
                 && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) return pos.below();
         return pos;
     }

@@ -158,6 +158,9 @@ tasks.processResources {
     filesMatching("craftdistrict.mixins.json") {
         expand("mixin_java_version" to "JAVA_$javaVersion")
     }
+    filesMatching("assets/craftdistrict/models/item/test_tube_rack.json") {
+        expand("composite_loader" to if (minecraftVersion == "1.21.1") "neoforge:composite" else "forge:composite")
+    }
     filesMatching(listOf("assets/**/*.json", "data/**/*.json")) {
         if (path.startsWith("assets/craftdistrict/models/")) {
             filter(CompactModelJsonReader::class.java)

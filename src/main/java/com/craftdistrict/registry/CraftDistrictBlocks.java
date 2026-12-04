@@ -22,6 +22,7 @@ import com.craftdistrict.block.ReinforcedVaultWallBlock;
 import com.craftdistrict.block.WideDecorationBlock;
 import com.craftdistrict.block.SchoolBoardBlock;
 import com.craftdistrict.block.SchoolChairBlock;
+import com.craftdistrict.block.ChemicalStorageCabinetBlock;
 import com.craftdistrict.block.SchoolFurnitureBlock;
 import com.craftdistrict.block.LaboratoryCounterBlock;
 import com.craftdistrict.block.LaboratorySinkBlock;
@@ -692,6 +693,17 @@ public final class CraftDistrictBlocks {
         public static final RegistrySupplier<LaboratorySinkBlock> LABORATORY_SINK =
                 register("laboratory_sink", () -> new LaboratorySinkBlock(
                         properties(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<SchoolPropBlock> TEST_TUBE_RACK =
+                prop("test_tube_rack", SchoolPropBlock.Design.TEST_TUBE_RACK, SoundType.METAL);
+        public static final RegistrySupplier<SchoolPropBlock> LABORATORY_GLASSWARE =
+                prop("laboratory_glassware", SchoolPropBlock.Design.LABORATORY_GLASSWARE, SoundType.GLASS);
+        public static final RegistrySupplier<ChemicalStorageCabinetBlock> CHEMICAL_STORAGE_CABINET =
+                register("chemical_storage_cabinet", () -> new ChemicalStorageCabinetBlock(
+                        properties(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<SchoolPropBlock> BUNSEN_BURNER =
+                prop("bunsen_burner", SchoolPropBlock.Design.BUNSEN_BURNER, SoundType.METAL);
+        public static final RegistrySupplier<SchoolDisplayBlock> BLANK_CANVAS =
+                display("blank_canvas", SchoolDisplayBlock.Design.BLANK_CANVAS, SoundType.WOOD, 1.2F);
 
         private static RegistrySupplier<SchoolPropBlock> prop(String id, SchoolPropBlock.Design design, SoundType sound) {
             return register(id, () -> new SchoolPropBlock(design, properties(sound)));

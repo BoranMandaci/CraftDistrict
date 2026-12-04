@@ -77,7 +77,9 @@ public final class CraftDistrictClient {
                     CraftDistrictBlocks.Casino.RING_CHANDELIER.get(), CraftDistrictBlocks.Casino.GRAND_CHANDELIER.get());
             RenderTypeRegistry.register(RenderType.translucent(), CraftDistrictBlocks.Casino.CASHIER_COUNTER.get(),
                     CraftDistrictBlocks.Casino.VIP_DIVIDER.get(), CraftDistrictBlocks.Bank.TELLER_SECURITY_GLASS.get(),
-                    CraftDistrictBlocks.Bank.PRIVACY_GLASS_PARTITION.get(), CraftDistrictBlocks.School.CLASSROOM_DOOR.get());
+                    CraftDistrictBlocks.Bank.PRIVACY_GLASS_PARTITION.get(), CraftDistrictBlocks.School.CLASSROOM_DOOR.get(),
+                    CraftDistrictBlocks.School.LABORATORY_GLASSWARE.get(),
+                    CraftDistrictBlocks.School.CHEMICAL_STORAGE_CABINET.get());
             BlockEntityRendererRegistry.register(CraftDistrictRoomNumbers.PLAQUE.get(), RoomNumberRenderer::new);
             BlockEntityRendererRegistry.register(CraftDistrictAccessControl.BADGE_INDICATOR.get(), BadgeReaderIndicatorRenderer::new);
             BlockEntityRendererRegistry.register(com.craftdistrict.registry.CraftDistrictDoors.BAR.get(),BarDoorRenderer::new);

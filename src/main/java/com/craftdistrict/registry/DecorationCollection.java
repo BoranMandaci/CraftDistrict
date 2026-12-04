@@ -708,7 +708,12 @@ public enum DecorationCollection {
             CraftDistrictBlocks.School.LABORATORY_WORKBENCH,
             CraftDistrictBlocks.School.LABORATORY_STOOL,
             CraftDistrictBlocks.School.LABORATORY_SINK,
-            CraftDistrictBlocks.Hospital.MICROSCOPE);
+            CraftDistrictBlocks.Hospital.MICROSCOPE,
+            CraftDistrictBlocks.School.TEST_TUBE_RACK,
+            CraftDistrictBlocks.School.LABORATORY_GLASSWARE,
+            CraftDistrictBlocks.School.CHEMICAL_STORAGE_CABINET,
+            CraftDistrictBlocks.School.BUNSEN_BURNER,
+            CraftDistrictBlocks.School.BLANK_CANVAS);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

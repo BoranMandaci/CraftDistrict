@@ -73,7 +73,29 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
                 box(2.8, 0, 3.2, 13.2, 1.25, 12.8),
                 box(4.5, 1.25, 5.2, 11.5, 6.2, 11.4),
                 box(3.15, 6.2, 5.1, 12.85, 10.9, 11.6),
-                box(5.9, 10.9, 6, 10.1, 15.35, 10.6)));
+                box(5.9, 10.9, 6, 10.1, 15.35, 10.6))),
+        TEST_TUBE_RACK(tubeRack()),
+        LABORATORY_GLASSWARE(Shapes.or(
+                box(2.83, 0, 4.38, 6.97, 2.47, 8.52),
+                box(3.44, 2.47, 4.99, 6.36, 3.59, 7.91),
+                box(3.89, 3.59, 5.44, 5.91, 4.75, 7.46),
+                box(4.08, 4.75, 5.63, 5.72, 7.79, 7.27),
+                box(8.19, 0, 3.44, 11.51, 4.92, 6.76),
+                box(9.42, 4.61, 3.14, 10.28, 4.76, 3.45),
+                box(8.32, 0, 8.25, 12.57, 3.35, 12.5),
+                box(8.63, 3.35, 8.56, 12.26, 4.48, 12.19),
+                box(9.24, 4.48, 9.17, 11.65, 5.33, 11.58),
+                box(9.65, 5.33, 9.58, 11.24, 9.46, 11.17),
+                box(4.62, 0, 10.13, 7.25, .49, 12.75),
+                box(5.08, .49, 10.59, 6.79, 10.45, 12.3))),
+        BUNSEN_BURNER(Shapes.or(
+                box(4.8875, 0, 6.245, 9.7925, .87, 9.77),
+                box(5.5775, 0, 5.555, 9.1025, .87, 10.46),
+                box(6.35, .87, 7.0175, 8.33, 3.015, 8.9975),
+                box(6.6575, 3.015, 7.325, 8.0225, 6.7725, 8.69),
+                box(8.2625, 1.05, 7.6775, 10.8275, 1.7925, 8.3375),
+                box(8.6375, .87, 7.1825, 9.6575, 2.16, 8.5025),
+                box(8.6525, 1.1325, 6.4175, 9.5975, 2.0175, 7.1825)));
 
         private final boolean wallMounted;
         private final VoxelShape[] shapes;
@@ -82,6 +104,25 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
             this.wallMounted = wallMounted;
             shapes = RestaurantKitchenBlock.rotations(shape);
         }
+
+        private static VoxelShape tubeRack() {
+            VoxelShape rack = Shapes.or(
+                    box(3.12, 0, 5.72, 4.56, .28, 10.28), box(11.44, 0, 5.72, 12.88, .28, 10.28),
+                    box(1.57, .28, 5.74, 14.43, .57, 10.26), box(1.37, .57, 5.61, 14.63, .82, 10.39),
+                    tubeRackEnd(1.54, 2.08), tubeRackEnd(13.92, 14.46),
+                    box(1.34, 5.72, 6.25, 14.66, 6.28, 9.75));
+            for (double x : new double[]{2.86, 4.916, 6.972, 9.028, 11.084, 13.14}) {
+                rack = Shapes.or(rack, box(x - .77, .82, 7.23, x + .77, 9.77, 8.77));
+            }
+            return rack;
+        }
+
+        private static VoxelShape tubeRackEnd(double minX, double maxX) {
+            return Shapes.or(box(minX, .82, 6.26, maxX, 1.18, 9.74),
+                    box(minX, 1.18, 6.33, maxX, 5.72, 6.99),
+                    box(minX, 1.18, 9.01, maxX, 5.72, 9.67));
+        }
+
         @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
 
