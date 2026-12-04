@@ -16,8 +16,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Neighbor joins for floor-mounted gym racks. */
 abstract class GymRackBlock extends RotatableDecorationBlock {
-    private static final BooleanProperty LEFT = BooleanProperty.create("left");
-    private static final BooleanProperty RIGHT = BooleanProperty.create("right");
+    static final BooleanProperty LEFT = BooleanProperty.create("left");
+    static final BooleanProperty RIGHT = BooleanProperty.create("right");
     private final VoxelShape[][] shapes;
 
     GymRackBlock(Properties properties, VoxelShape[][] shapes) {
@@ -31,7 +31,7 @@ abstract class GymRackBlock extends RotatableDecorationBlock {
         builder.add(LEFT, RIGHT);
     }
 
-    private boolean connects(BlockState neighbor, Direction facing) {
+    protected boolean connects(BlockState neighbor, Direction facing) {
         return neighbor.is(this) && neighbor.getValue(FACING) == facing;
     }
 

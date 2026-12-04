@@ -57,7 +57,7 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
                 box(12.66, 10.41, 7.30, 14.26, 13.02, 8.35),
                 box(11.04, 12.49, 7.32, 13.32, 14.77, 8.38),
                 box(9.42, 13.50, 7.35, 11.57, 15.32, 8.40))),
-        BELL(Shapes.or(
+        BELL(true, Shapes.or(
                 box(4, 3.25, 15.25, 12, 13.5, 16),
                 box(5.25, 13.5, 15.45, 10.75, 13.85, 16),
                 box(4.85, 4.1, 14.1, 11.15, 11.95, 15.25),
@@ -67,10 +67,21 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
                 box(2.8, 6.219, 13, 13.2, 9.981, 14.1),
                 box(4.2, 4.54, 11.45, 11.8, 11.66, 13),
                 box(3.43, 6.4356, 12.15, 12.57, 9.7644, 13),
-                box(6.87, 6.97, 10.7, 9.13, 9.23, 11.45)));
+                box(6.87, 6.97, 10.7, 9.13, 9.23, 11.45))),
+        MATHEMATICS_POSTER(true, box(1, 1, 15.125, 15, 15, 16)),
+        HUMAN_ANATOMY(Shapes.or(
+                box(2.8, 0, 3.2, 13.2, 1.25, 12.8),
+                box(4.5, 1.25, 5.2, 11.5, 6.2, 11.4),
+                box(3.15, 6.2, 5.1, 12.85, 10.9, 11.6),
+                box(5.9, 10.9, 6, 10.1, 15.35, 10.6)));
 
+        private final boolean wallMounted;
         private final VoxelShape[] shapes;
-        Design(VoxelShape shape) { shapes = RestaurantKitchenBlock.rotations(shape); }
+        Design(VoxelShape shape) { this(false, shape); }
+        Design(boolean wallMounted, VoxelShape shape) {
+            this.wallMounted = wallMounted;
+            shapes = RestaurantKitchenBlock.rotations(shape);
+        }
         @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
 
@@ -83,7 +94,7 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        if (design == Design.BELL) {
+        if (design.wallMounted) {
             Direction face = context.getClickedFace();
             if (!face.getAxis().isHorizontal()) return null;
             state = state.setValue(FACING, face);
@@ -93,7 +104,7 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
 
     @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (DecorationSupport.isPlaced(state, level, pos)) return true;
-        if (design == Design.BELL) {
+        if (design.wallMounted) {
             Direction face = state.getValue(FACING);
             return GymEquipmentBlock.supported(level, pos.relative(face.getOpposite()), face);
         }

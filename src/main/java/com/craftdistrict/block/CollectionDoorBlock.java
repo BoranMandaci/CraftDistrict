@@ -20,12 +20,12 @@ public final class CollectionDoorBlock extends PairedDoorBlock {
     public enum Design implements StringRepresentable {
         FIRE_EXIT, VENTILATED_UTILITY, MESH_SECURITY, ORNATE_WOODEN,
         COLD_STORAGE, KITCHEN_SERVICE, INDUSTRIAL_RIVETED, RUSTIC_WOODEN,
-        CLASSIC_WHITE_PANEL, MODERN_INTERIOR, CRAFTSMAN_FRONT, COTTAGE, FRENCH_GLASS;
+        CLASSIC_WHITE_PANEL, MODERN_INTERIOR, CRAFTSMAN_FRONT, COTTAGE, FRENCH_GLASS, CLASSROOM;
 
         public boolean wooden() {
             return switch (this) {
                 case ORNATE_WOODEN, RUSTIC_WOODEN, CLASSIC_WHITE_PANEL, MODERN_INTERIOR, CRAFTSMAN_FRONT,
-                        COTTAGE, FRENCH_GLASS -> true;
+                        COTTAGE, FRENCH_GLASS, CLASSROOM -> true;
                 default -> false;
             };
         }

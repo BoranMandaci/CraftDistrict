@@ -23,6 +23,10 @@ import com.craftdistrict.block.WideDecorationBlock;
 import com.craftdistrict.block.SchoolBoardBlock;
 import com.craftdistrict.block.SchoolChairBlock;
 import com.craftdistrict.block.SchoolFurnitureBlock;
+import com.craftdistrict.block.LaboratoryCounterBlock;
+import com.craftdistrict.block.LaboratorySinkBlock;
+import com.craftdistrict.block.SchoolDisplayBlock;
+import com.craftdistrict.block.SolarSystemModelBlock;
 import com.craftdistrict.block.SchoolPropBlock;
 import com.craftdistrict.block.SchoolStorageBlock;
 import com.craftdistrict.block.SchoolWideBlock;
@@ -664,6 +668,30 @@ public final class CraftDistrictBlocks {
                 storage("school_locker", SchoolStorageBlock.Design.LOCKER, SoundType.METAL);
         public static final RegistrySupplier<SchoolPropBlock> SCHOOL_BELL =
                 prop("school_bell", SchoolPropBlock.Design.BELL, SoundType.METAL);
+        public static final RegistrySupplier<CollectionDoorBlock> CLASSROOM_DOOR =
+                Doors.door("classroom_door", CollectionDoorBlock.Design.CLASSROOM);
+        public static final RegistrySupplier<SchoolDisplayBlock> WORLD_MAP_POSTER =
+                display("world_map_poster", SchoolDisplayBlock.Design.WALL_POSTER, SoundType.WOOL, .3F);
+        public static final RegistrySupplier<SchoolDisplayBlock> PERIODIC_TABLE_POSTER =
+                display("periodic_table_poster", SchoolDisplayBlock.Design.WALL_POSTER, SoundType.WOOL, .3F);
+        public static final RegistrySupplier<SchoolPropBlock> MATHEMATICS_POSTER =
+                register("mathematics_poster", () -> new SchoolPropBlock(SchoolPropBlock.Design.MATHEMATICS_POSTER,
+                        properties(SoundType.WOOL).strength(.3F)));
+        public static final RegistrySupplier<SolarSystemModelBlock> SOLAR_SYSTEM_MODEL =
+                register("solar_system_model", () -> new SolarSystemModelBlock(
+                        properties(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<SchoolDisplayBlock> HUMAN_SKELETON_MODEL =
+                display("human_skeleton_model", SchoolDisplayBlock.Design.SKELETON, SoundType.BONE_BLOCK, 1.5F);
+        public static final RegistrySupplier<SchoolPropBlock> HUMAN_ANATOMY_MODEL =
+                prop("human_anatomy_model", SchoolPropBlock.Design.HUMAN_ANATOMY, SoundType.STONE);
+        public static final RegistrySupplier<LaboratoryCounterBlock> LABORATORY_WORKBENCH =
+                register("laboratory_workbench", () -> new LaboratoryCounterBlock(properties(SoundType.METAL)));
+        public static final RegistrySupplier<SchoolChairBlock> LABORATORY_STOOL =
+                register("laboratory_stool", () -> new SchoolChairBlock(SchoolChairBlock.Style.LABORATORY,
+                        properties(SoundType.METAL)));
+        public static final RegistrySupplier<LaboratorySinkBlock> LABORATORY_SINK =
+                register("laboratory_sink", () -> new LaboratorySinkBlock(
+                        properties(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
 
         private static RegistrySupplier<SchoolPropBlock> prop(String id, SchoolPropBlock.Design design, SoundType sound) {
             return register(id, () -> new SchoolPropBlock(design, properties(sound)));
@@ -671,6 +699,12 @@ public final class CraftDistrictBlocks {
 
         private static RegistrySupplier<SchoolStorageBlock> storage(String id, SchoolStorageBlock.Design design, SoundType sound) {
             return register(id, () -> new SchoolStorageBlock(design, properties(sound).pushReaction(PushReaction.BLOCK)));
+        }
+
+        private static RegistrySupplier<SchoolDisplayBlock> display(String id, SchoolDisplayBlock.Design design,
+                                                                   SoundType sound, float strength) {
+            return register(id, () -> new SchoolDisplayBlock(design,
+                    properties(sound).strength(strength).pushReaction(PushReaction.BLOCK)));
         }
 
         private static RegistrySupplier<SchoolFurnitureBlock> furniture(String id, SchoolFurnitureBlock.Design design) {

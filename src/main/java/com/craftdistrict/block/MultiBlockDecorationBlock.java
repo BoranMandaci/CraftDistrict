@@ -74,6 +74,11 @@ public class MultiBlockDecorationBlock extends RotatableDecorationBlock {
         return state.setValue(PRIMARY, index == 0);
     }
 
+    /** By default, a linked part must retain all of its placement state. */
+    protected boolean matchesStructurePart(BlockState actual, BlockState expected) {
+        return actual == expected;
+    }
+
     /** Offset from the structure's origin, transformed by its horizontal facing. */
     protected BlockPos partOffset(BlockState state, int index) {
         return BlockPos.ZERO.relative(getExtensionDirection(state), index);
@@ -102,7 +107,7 @@ public class MultiBlockDecorationBlock extends RotatableDecorationBlock {
         int count = partCount(state);
         for (int index = 0; index < count; index++) {
             BlockPos part = origin.offset(partOffset(state, index));
-            if (!level.hasChunkAt(part) || level.getBlockState(part) != stateForPart(state, index)) return false;
+            if (!level.hasChunkAt(part) || !matchesStructurePart(level.getBlockState(part), stateForPart(state, index))) return false;
         }
         return true;
     }
@@ -259,7 +264,7 @@ public class MultiBlockDecorationBlock extends RotatableDecorationBlock {
                         BlockPos partPos = origin.offset(partOffset(state, index));
                         // A world border can shrink after placement; cleanup is still valid.
                         if (!level.isOutsideBuildHeight(partPos)
-                                && level.getBlockState(partPos) == stateForPart(state, index)) {
+                                && matchesStructurePart(level.getBlockState(partPos), stateForPart(state, index))) {
                             // setBlock removes the part without invoking loot a second time.
                             level.setBlock(partPos, Blocks.AIR.defaultBlockState(), LINKED_PART_REMOVAL_FLAGS);
                         }

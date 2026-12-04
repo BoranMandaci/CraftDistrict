@@ -562,6 +562,7 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Doors.CRAFTSMAN_FRONT,
             CraftDistrictBlocks.Doors.COTTAGE,
             CraftDistrictBlocks.Doors.FRENCH_GLASS,
+            CraftDistrictBlocks.School.CLASSROOM_DOOR,
             CraftDistrictBlocks.Doors.GLASS_REVOLVING,
             CraftDistrictBlocks.Doors.SECRET_BOOKSHELF,
             CraftDistrictBlocks.Hotel.ROOM_DOOR,
@@ -696,7 +697,18 @@ public enum DecorationCollection {
             CraftDistrictBlocks.School.GLOBE,
             CraftDistrictBlocks.School.CLASSROOM_STORAGE_CABINET,
             CraftDistrictBlocks.School.SCHOOL_LOCKER,
-            CraftDistrictBlocks.School.SCHOOL_BELL);
+            CraftDistrictBlocks.School.SCHOOL_BELL,
+            CraftDistrictBlocks.School.CLASSROOM_DOOR,
+            CraftDistrictBlocks.School.WORLD_MAP_POSTER,
+            CraftDistrictBlocks.School.PERIODIC_TABLE_POSTER,
+            CraftDistrictBlocks.School.MATHEMATICS_POSTER,
+            CraftDistrictBlocks.School.SOLAR_SYSTEM_MODEL,
+            CraftDistrictBlocks.School.HUMAN_SKELETON_MODEL,
+            CraftDistrictBlocks.School.HUMAN_ANATOMY_MODEL,
+            CraftDistrictBlocks.School.LABORATORY_WORKBENCH,
+            CraftDistrictBlocks.School.LABORATORY_STOOL,
+            CraftDistrictBlocks.School.LABORATORY_SINK,
+            CraftDistrictBlocks.Hospital.MICROSCOPE);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;
