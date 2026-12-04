@@ -23,6 +23,8 @@ import com.craftdistrict.block.WideDecorationBlock;
 import com.craftdistrict.block.SchoolBoardBlock;
 import com.craftdistrict.block.SchoolChairBlock;
 import com.craftdistrict.block.SchoolFurnitureBlock;
+import com.craftdistrict.block.SchoolPropBlock;
+import com.craftdistrict.block.SchoolStorageBlock;
 import com.craftdistrict.block.SchoolWideBlock;
 import com.craftdistrict.block.StudentDeskBlock;
 import com.craftdistrict.block.NestingShoppingCartBlock;
@@ -650,6 +652,26 @@ public final class CraftDistrictBlocks {
                 board("smart_board", SchoolBoardBlock.Style.SMART_BOARD, SoundType.METAL);
         public static final RegistrySupplier<SchoolFurnitureBlock> TEACHER_LECTERN =
                 furniture("teacher_lectern", SchoolFurnitureBlock.Design.TEACHER_LECTERN);
+        public static final RegistrySupplier<SchoolPropBlock> SCHOOL_BACKPACK =
+                prop("school_backpack", SchoolPropBlock.Design.BACKPACK, SoundType.WOOL);
+        public static final RegistrySupplier<SchoolPropBlock> BOOK_STACK =
+                prop("book_stack", SchoolPropBlock.Design.BOOK_STACK, SoundType.WOOL);
+        public static final RegistrySupplier<SchoolPropBlock> GLOBE =
+                prop("globe", SchoolPropBlock.Design.GLOBE, SoundType.METAL);
+        public static final RegistrySupplier<SchoolStorageBlock> CLASSROOM_STORAGE_CABINET =
+                storage("classroom_storage_cabinet", SchoolStorageBlock.Design.CABINET, SoundType.WOOD);
+        public static final RegistrySupplier<SchoolStorageBlock> SCHOOL_LOCKER =
+                storage("school_locker", SchoolStorageBlock.Design.LOCKER, SoundType.METAL);
+        public static final RegistrySupplier<SchoolPropBlock> SCHOOL_BELL =
+                prop("school_bell", SchoolPropBlock.Design.BELL, SoundType.METAL);
+
+        private static RegistrySupplier<SchoolPropBlock> prop(String id, SchoolPropBlock.Design design, SoundType sound) {
+            return register(id, () -> new SchoolPropBlock(design, properties(sound)));
+        }
+
+        private static RegistrySupplier<SchoolStorageBlock> storage(String id, SchoolStorageBlock.Design design, SoundType sound) {
+            return register(id, () -> new SchoolStorageBlock(design, properties(sound).pushReaction(PushReaction.BLOCK)));
+        }
 
         private static RegistrySupplier<SchoolFurnitureBlock> furniture(String id, SchoolFurnitureBlock.Design design) {
             return register(id, () -> new SchoolFurnitureBlock(design, properties(SoundType.WOOD)));

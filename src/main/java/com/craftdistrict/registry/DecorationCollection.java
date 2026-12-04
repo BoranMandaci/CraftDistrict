@@ -690,7 +690,13 @@ public enum DecorationCollection {
             CraftDistrictBlocks.School.CHALKBOARD,
             CraftDistrictBlocks.School.WHITEBOARD,
             CraftDistrictBlocks.School.SMART_BOARD,
-            CraftDistrictBlocks.School.TEACHER_LECTERN);
+            CraftDistrictBlocks.School.TEACHER_LECTERN,
+            CraftDistrictBlocks.School.SCHOOL_BACKPACK,
+            CraftDistrictBlocks.School.BOOK_STACK,
+            CraftDistrictBlocks.School.GLOBE,
+            CraftDistrictBlocks.School.CLASSROOM_STORAGE_CABINET,
+            CraftDistrictBlocks.School.SCHOOL_LOCKER,
+            CraftDistrictBlocks.School.SCHOOL_BELL);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;
