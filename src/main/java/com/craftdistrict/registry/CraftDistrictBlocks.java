@@ -21,6 +21,9 @@ import com.craftdistrict.block.PrivacyGlassPartitionBlock;
 import com.craftdistrict.block.ReinforcedVaultWallBlock;
 import com.craftdistrict.block.WideDecorationBlock;
 import com.craftdistrict.block.SchoolBoardBlock;
+import com.craftdistrict.block.SchoolBenchBlock;
+import com.craftdistrict.block.DrinkingFountainBlock;
+import com.craftdistrict.block.ProjectionScreenBlock;
 import com.craftdistrict.block.SchoolChairBlock;
 import com.craftdistrict.block.ChemicalStorageCabinetBlock;
 import com.craftdistrict.block.SchoolFurnitureBlock;
@@ -704,6 +707,19 @@ public final class CraftDistrictBlocks {
                 prop("bunsen_burner", SchoolPropBlock.Design.BUNSEN_BURNER, SoundType.METAL);
         public static final RegistrySupplier<SchoolDisplayBlock> BLANK_CANVAS =
                 display("blank_canvas", SchoolDisplayBlock.Design.BLANK_CANVAS, SoundType.WOOD, 1.2F);
+        public static final RegistrySupplier<SchoolPropBlock> PROJECTOR =
+                prop("projector", SchoolPropBlock.Design.PROJECTOR, SoundType.METAL);
+        public static final RegistrySupplier<ProjectionScreenBlock> PROJECTION_SCREEN =
+                register("projection_screen", () -> new ProjectionScreenBlock(
+                        properties(SoundType.WOOL).strength(.8F).pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<SchoolBenchBlock> SCHOOL_BENCH =
+                register("school_bench", () -> new SchoolBenchBlock(
+                        properties(SoundType.WOOD).pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<SchoolPropBlock> PAINT_SET =
+                prop("paint_set", SchoolPropBlock.Design.PAINT_SET, SoundType.WOOD);
+        public static final RegistrySupplier<DrinkingFountainBlock> DRINKING_FOUNTAIN =
+                register("drinking_fountain", () -> new DrinkingFountainBlock(
+                        properties(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
 
         private static RegistrySupplier<SchoolPropBlock> prop(String id, SchoolPropBlock.Design design, SoundType sound) {
             return register(id, () -> new SchoolPropBlock(design, properties(sound)));

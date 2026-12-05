@@ -290,6 +290,8 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Office.PRINTER,
             CraftDistrictBlocks.Office.SERVER_RACK,
             CraftDistrictBlocks.Office.PRESENTATION_SCREEN,
+            CraftDistrictBlocks.School.PROJECTOR,
+            CraftDistrictBlocks.School.PROJECTION_SCREEN,
             CraftDistrictBlocks.Office.MOBILE_WHITEBOARD,
             CraftDistrictBlocks.Office.CONFERENCE_SPEAKER,
             // Storage and reading materials.
@@ -713,7 +715,12 @@ public enum DecorationCollection {
             CraftDistrictBlocks.School.LABORATORY_GLASSWARE,
             CraftDistrictBlocks.School.CHEMICAL_STORAGE_CABINET,
             CraftDistrictBlocks.School.BUNSEN_BURNER,
-            CraftDistrictBlocks.School.BLANK_CANVAS);
+            CraftDistrictBlocks.School.BLANK_CANVAS,
+            CraftDistrictBlocks.School.PAINT_SET,
+            CraftDistrictBlocks.School.PROJECTOR,
+            CraftDistrictBlocks.School.PROJECTION_SCREEN,
+            CraftDistrictBlocks.School.SCHOOL_BENCH,
+            CraftDistrictBlocks.School.DRINKING_FOUNTAIN);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

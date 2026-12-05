@@ -21,6 +21,8 @@ import java.util.Locale;
 
 /** School props use the shared horizontal rotations and placement-only support checks. */
 public final class SchoolPropBlock extends RotatableDecorationBlock {
+    private enum Mount { TABLETOP, WALL, CEILING }
+
     public enum Design implements StringRepresentable {
         BACKPACK(Shapes.or(
                 box(4, 0, 4.5, 12, .6, 11.5),
@@ -57,7 +59,7 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
                 box(12.66, 10.41, 7.30, 14.26, 13.02, 8.35),
                 box(11.04, 12.49, 7.32, 13.32, 14.77, 8.38),
                 box(9.42, 13.50, 7.35, 11.57, 15.32, 8.40))),
-        BELL(true, Shapes.or(
+        BELL(Mount.WALL, Shapes.or(
                 box(4, 3.25, 15.25, 12, 13.5, 16),
                 box(5.25, 13.5, 15.45, 10.75, 13.85, 16),
                 box(4.85, 4.1, 14.1, 11.15, 11.95, 15.25),
@@ -68,7 +70,7 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
                 box(4.2, 4.54, 11.45, 11.8, 11.66, 13),
                 box(3.43, 6.4356, 12.15, 12.57, 9.7644, 13),
                 box(6.87, 6.97, 10.7, 9.13, 9.23, 11.45))),
-        MATHEMATICS_POSTER(true, box(1, 1, 15.125, 15, 15, 16)),
+        MATHEMATICS_POSTER(Mount.WALL, box(1, 1, 15.125, 15, 15, 16)),
         HUMAN_ANATOMY(Shapes.or(
                 box(2.8, 0, 3.2, 13.2, 1.25, 12.8),
                 box(4.5, 1.25, 5.2, 11.5, 6.2, 11.4),
@@ -95,13 +97,24 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
                 box(6.6575, 3.015, 7.325, 8.0225, 6.7725, 8.69),
                 box(8.2625, 1.05, 7.6775, 10.8275, 1.7925, 8.3375),
                 box(8.6375, .87, 7.1825, 9.6575, 2.16, 8.5025),
-                box(8.6525, 1.1325, 6.4175, 9.5975, 2.0175, 7.1825)));
+                box(8.6525, 1.1325, 6.4175, 9.5975, 2.0175, 7.1825))),
+        PROJECTOR(Mount.CEILING, Shapes.or(
+                box(2.35, 7.28, 3.17, 13.65, 11.88, 13.15), box(2.99, 6.75, 3.85, 13.01, 7.28, 12.72),
+                box(3.69, 7.9, 2.74, 7.69, 10.88, 3.28), box(4.19, 8.18, 1.99, 7.19, 10.57, 2.74),
+                box(6.05, 8, 13.15, 10.86, 9.99, 13.35),
+                box(6.08, 11.88, 7.35, 9.92, 12.67, 10.48), box(7.28, 12.67, 8.28, 8.72, 15.25, 9.72),
+                box(5.28, 15.25, 6.42, 10.72, 16, 11.58))),
+        PAINT_SET(Shapes.or(
+                box(2.35, 0, 4.28, 8.55, .82, 9.69),
+                box(10.44, 0, 4.51, 12.94, 2.21, 7.01), box(9.60, 0, 8, 11.66, 2.21, 10.06),
+                box(3.36, 0, 9.90, 9.60, .4, 10.56), box(4.03, 0, 11.95, 9.69, .4, 12.61),
+                box(10.13, 0, 11.15, 13, .73, 12.07)));
 
-        private final boolean wallMounted;
+        private final Mount mount;
         private final VoxelShape[] shapes;
-        Design(VoxelShape shape) { this(false, shape); }
-        Design(boolean wallMounted, VoxelShape shape) {
-            this.wallMounted = wallMounted;
+        Design(VoxelShape shape) { this(Mount.TABLETOP, shape); }
+        Design(Mount mount, VoxelShape shape) {
+            this.mount = mount;
             shapes = RestaurantKitchenBlock.rotations(shape);
         }
 
@@ -135,19 +148,24 @@ public final class SchoolPropBlock extends RotatableDecorationBlock {
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        if (design.wallMounted) {
+        if (design.mount == Mount.WALL) {
             Direction face = context.getClickedFace();
             if (!face.getAxis().isHorizontal()) return null;
             state = state.setValue(FACING, face);
+        } else if (design.mount == Mount.CEILING && context.getClickedFace() != Direction.DOWN) {
+            return null;
         }
         return canSurvive(state, context.getLevel(), context.getClickedPos()) ? state : null;
     }
 
     @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (DecorationSupport.isPlaced(state, level, pos)) return true;
-        if (design.wallMounted) {
+        if (design.mount == Mount.WALL) {
             Direction face = state.getValue(FACING);
             return GymEquipmentBlock.supported(level, pos.relative(face.getOpposite()), face);
+        }
+        if (design.mount == Mount.CEILING) {
+            return GymEquipmentBlock.supported(level, pos.above(), Direction.DOWN);
         }
         BlockPos surface = pos.below();
         return level.hasChunkAt(surface)
