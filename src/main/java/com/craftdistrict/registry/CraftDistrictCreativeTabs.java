@@ -69,7 +69,7 @@ public final class CraftDistrictCreativeTabs {
                 Game.GAMING_CHAIR,
 
                 Game.CLASSIC_ARCADE_MACHINE, Game.RACING_ARCADE_MACHINE, Game.DANCE_ARCADE_MACHINE,
-                Game.BASKETBALL_ARCADE_MACHINE, Game.WHACK_A_MOLE_MACHINE, Game.CLAW_MACHINE,
+                Game.BASKETBALL_ARCADE_MACHINE, Game.PUNCH_MACHINE, Game.WHACK_A_MOLE_MACHINE, Game.CLAW_MACHINE,
                 Game.COIN_PUSHER_MACHINE, Game.ARCADE_PRIZE_SHELF,
 
                 Game.BOWLING_LANE, Game.BOWLING_GUTTER, Game.BOWLING_PINS, Game.BOWLING_BALL,

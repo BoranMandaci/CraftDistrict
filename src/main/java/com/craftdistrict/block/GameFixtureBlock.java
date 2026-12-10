@@ -70,7 +70,8 @@ public abstract class GameFixtureBlock extends MultiBlockDecorationBlock {
         else if (side.getAxis() == front.getAxis()) z += side == front ? -1 : 1;
         else x += side == front.getClockWise() ? 1 : -1;
         int linked = layout.partAt(x, z, y);
-        if (linked >= 0 && neighbor != stateForPart(state, linked) && !isRemovingLinkedStructure(state, level, pos)) {
+        if (linked >= 0 && !matchesStructurePart(neighbor, stateForPart(state, linked))
+                && !isRemovingLinkedStructure(state, level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, side, neighbor, level, pos, neighborPos);

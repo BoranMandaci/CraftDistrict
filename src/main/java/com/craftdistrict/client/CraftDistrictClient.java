@@ -129,6 +129,7 @@ public final class CraftDistrictClient {
                 CraftDistrictBlocks.Pharmacy.REFRIGERATOR.get());
             RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Office.GLASS_PARTITION.get(),
                     CraftDistrictBlocks.Office.GLASS_PARTITION_DOOR.get(), CraftDistrictBlocks.Hotel.POOL_UMBRELLA.get(),
+                    CraftDistrictBlocks.Hotel.MODERN_BATHTUB.get(),
                     CraftDistrictBlocks.Casino.BIG_SIX_WHEEL.get(), CraftDistrictBlocks.Sports.FOOTBALL_GOAL_NET.get(),
                     CraftDistrictBlocks.Sports.BASKETBALL_HOOP.get(), CraftDistrictBlocks.Sports.SPORTS_NET.get(),
                     CraftDistrictBlocks.Sports.TENNIS_RACKET.get(), CraftDistrictBlocks.Sports.ARCHERY_TARGET.get(),

@@ -22,7 +22,7 @@ public final class PoliceArmoryPropBlock extends BakerySignageBlock {
     //?}
 
     public enum Prop implements StringRepresentable {
-        RADIO("radio", 0), PISTOL("pistol", 2);
+        RADIO("radio", 0);
 
         private final String name;
         private final int shapeIndex;
@@ -39,7 +39,7 @@ public final class PoliceArmoryPropBlock extends BakerySignageBlock {
     private final Prop prop;
 
     public PoliceArmoryPropBlock(Prop prop, Properties properties) {
-        super(prop == Prop.PISTOL ? Variant.WALL_SHOP : Variant.SIDEWALK_MENU, properties);
+        super(Variant.SIDEWALK_MENU, properties);
         this.prop = prop;
     }
 

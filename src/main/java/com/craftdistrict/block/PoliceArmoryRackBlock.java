@@ -24,7 +24,7 @@ public final class PoliceArmoryRackBlock extends PoliceEntranceBlock {
     //?}
 
     public enum Rack implements StringRepresentable {
-        EQUIPMENT("equipment", 1), RIFLE("rifle", 3);
+        EQUIPMENT("equipment", 1);
 
         private final String name;
         private final int shapeIndex;

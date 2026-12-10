@@ -4,6 +4,7 @@ import com.craftdistrict.CraftDistrict;
 import com.craftdistrict.block.CasinoHangingFixtureBlock;
 import com.craftdistrict.block.CasinoTabletopBlock;
 import com.craftdistrict.block.HotelSingleElevatorDoorBlock;
+import com.craftdistrict.block.HotelTripleElevatorDoorBlock;
 import com.craftdistrict.block.SmallCasinoChandelierBlock;
 import com.craftdistrict.block.CollectionAccentBlock;
 import com.craftdistrict.block.ClassicArcadeBlock;
@@ -119,6 +120,7 @@ import com.craftdistrict.block.BowlingSurfaceBlock;
 import com.craftdistrict.block.ArcadePrizeShelfBlock;
 import com.craftdistrict.block.DiscoBallBlock;
 import com.craftdistrict.block.WhackAMoleBlock;
+import com.craftdistrict.block.PunchMachineBlock;
 import com.craftdistrict.block.BoardGameShelfBlock;
 import com.craftdistrict.block.GymFloorPropBlock;
 import com.craftdistrict.block.GymLockersBlock;
@@ -151,6 +153,7 @@ import com.craftdistrict.block.HotelRoomRugBlock;
 import com.craftdistrict.block.HotelBathroomAccessoryBlock;
 import com.craftdistrict.block.HotelVanitySinkBlock;
 import com.craftdistrict.block.HotelBathtubBlock;
+import com.craftdistrict.block.ModernBathtubBlock;
 import com.craftdistrict.block.HotelShowerEnclosureBlock;
 import com.craftdistrict.block.HotelBathrobeHookBlock;
 import com.craftdistrict.block.HotelVanityMirrorBlock;
@@ -207,6 +210,8 @@ import com.craftdistrict.block.PoliceDetentionPropBlock;
 import com.craftdistrict.block.OneWayGlassBlock;
 import com.craftdistrict.block.PoliceArmoryRackBlock;
 import com.craftdistrict.block.PoliceArmoryPropBlock;
+import com.craftdistrict.block.PoliceArmoryCabinetBlock;
+import com.craftdistrict.block.PoliceTabletopWeaponBlock;
 import com.craftdistrict.block.FireStationBlock;
 import com.craftdistrict.block.FireExtinguisherBlock;
 import com.craftdistrict.block.FireRescuePropBlock;
@@ -628,6 +633,8 @@ public final class CraftDistrictBlocks {
                 () -> new ArcadePrizeShelfBlock(properties()));
         public static final RegistrySupplier<WhackAMoleBlock> WHACK_A_MOLE_MACHINE = register("whack_a_mole_machine",
                 () -> new WhackAMoleBlock(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<PunchMachineBlock> PUNCH_MACHINE = register("punch_machine",
+                () -> new PunchMachineBlock(properties().sound(SoundType.METAL).pushReaction(PushReaction.BLOCK)));
         public static final RegistrySupplier<DiscoBallBlock> DISCO_BALL = register("disco_ball",
                 () -> new DiscoBallBlock(properties().strength(.9F).sound(SoundType.GLASS).lightLevel(DiscoBallBlock::lightLevel)));
 
@@ -935,6 +942,8 @@ public final class CraftDistrictBlocks {
                 () -> new HotelShowerFloorBlock(false, metalProperties().sound(SoundType.STONE)));
         public static final RegistrySupplier<HotelBathtubBlock> BATHTUB = register("hotel_bathtub",
                 () -> new HotelBathtubBlock(metalProperties().sound(SoundType.STONE)));
+        public static final RegistrySupplier<ModernBathtubBlock> MODERN_BATHTUB = register("modern_bathtub",
+                () -> new ModernBathtubBlock(metalProperties().sound(SoundType.STONE).pushReaction(PushReaction.BLOCK)));
         public static final RegistrySupplier<HotelToiletBlock> TOILET = register("hotel_toilet",
                 () -> new HotelToiletBlock(metalProperties().sound(SoundType.STONE)));
         public static final RegistrySupplier<HotelBathroomAccessoryBlock> PAPER_HOLDER = register("hotel_toilet_paper_holder",
@@ -959,6 +968,8 @@ public final class CraftDistrictBlocks {
                 () -> new HotelElevatorDoorsBlock(metalProperties()));
         public static final RegistrySupplier<HotelSingleElevatorDoorBlock> ELEVATOR_DOOR = register("elevator_door",
                 () -> new HotelSingleElevatorDoorBlock(metalProperties().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<HotelTripleElevatorDoorBlock> THREE_BLOCK_ELEVATOR_DOOR = register("three_block_elevator_door",
+                () -> new HotelTripleElevatorDoorBlock(metalProperties().pushReaction(PushReaction.BLOCK)));
         public static final RegistrySupplier<HotelCorridorWallBlock> ELEVATOR_CALL_PANEL = register("elevator_call_panel",
                 () -> new HotelCorridorWallBlock(HotelCorridorWallBlock.Design.CALL_PANEL, metalProperties().strength(.75F)));
         public static final RegistrySupplier<RoomNumberPlaqueBlock> ELEVATOR_INDICATOR = register("elevator_floor_indicator",
@@ -1363,6 +1374,8 @@ public final class CraftDistrictBlocks {
                 () -> new RestaurantServicePropBlock(RestaurantServicePropBlock.Design.UTENSIL_STATION, metalProperties()));
         public static final RegistrySupplier<FastFoodMenuScreenBlock> FAST_FOOD_MENU_SCREEN = register("fast_food_menu_screen",
                 () -> new FastFoodMenuScreenBlock(metalProperties()));
+        public static final RegistrySupplier<FastFoodMenuScreenBlock> CAFE_MENU_SCREEN = register("cafe_menu_screen",
+                () -> new FastFoodMenuScreenBlock(metalProperties().pushReaction(PushReaction.BLOCK)));
         public static final RegistrySupplier<RestaurantServicePropBlock> COMMERCIAL_COFFEE_MACHINE = register("commercial_coffee_machine",
                 () -> new RestaurantServicePropBlock(RestaurantServicePropBlock.Design.COFFEE_MACHINE, metalProperties()));
         public static final RegistrySupplier<KitchenOrderDisplayBlock> KITCHEN_ORDER_DISPLAY = register("kitchen_order_display",
@@ -1570,10 +1583,22 @@ public final class CraftDistrictBlocks {
                 () -> new PoliceArmoryPropBlock(PoliceArmoryPropBlock.Prop.RADIO, entranceProperties()));
         public static final RegistrySupplier<PoliceArmoryRackBlock> EQUIPMENT_RACK = register("police_equipment_rack",
                 () -> new PoliceArmoryRackBlock(PoliceArmoryRackBlock.Rack.EQUIPMENT, entranceProperties()));
-        public static final RegistrySupplier<PoliceArmoryPropBlock> PISTOL_RACK = register("pistol_rack",
-                () -> new PoliceArmoryPropBlock(PoliceArmoryPropBlock.Prop.PISTOL, entranceProperties()));
-        public static final RegistrySupplier<PoliceArmoryRackBlock> RIFLE_RACK = register("rifle_rack",
-                () -> new PoliceArmoryRackBlock(PoliceArmoryRackBlock.Rack.RIFLE, entranceProperties()));
+        public static final RegistrySupplier<PoliceArmoryCabinetBlock> ARMORY_CABINET = armory("armory_cabinet",
+                PoliceArmoryCabinetBlock.Design.MIXED);
+        public static final RegistrySupplier<PoliceArmoryCabinetBlock> PISTOL_ARMORY_CABINET = armory("pistol_armory_cabinet",
+                PoliceArmoryCabinetBlock.Design.PISTOLS);
+        public static final RegistrySupplier<PoliceArmoryCabinetBlock> RIFLE_ARMORY_CABINET = armory("rifle_armory_cabinet",
+                PoliceArmoryCabinetBlock.Design.RIFLES);
+        // Reuse the persisted registry keys instead of registering separate, unobtainable copies.
+        public static final RegistrySupplier<PoliceTabletopWeaponBlock> TABLETOP_PISTOL = register("pistol_rack",
+                () -> new PoliceTabletopWeaponBlock(PoliceTabletopWeaponBlock.Design.PISTOL, entranceProperties()));
+        public static final RegistrySupplier<PoliceTabletopWeaponBlock> TABLETOP_RIFLE = register("rifle_rack",
+                () -> new PoliceTabletopWeaponBlock(PoliceTabletopWeaponBlock.Design.RIFLE,
+                        entranceProperties().pushReaction(PushReaction.BLOCK)));
+
+        private static RegistrySupplier<PoliceArmoryCabinetBlock> armory(String id, PoliceArmoryCabinetBlock.Design design) {
+            return register(id, () -> new PoliceArmoryCabinetBlock(design, entranceProperties().pushReaction(PushReaction.BLOCK)));
+        }
 
         private static BlockBehaviour.Properties entranceProperties() {
             return BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).noOcclusion();

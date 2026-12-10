@@ -8,17 +8,23 @@ import static com.craftdistrict.block.RestaurantKitchenBlock.rotations;
 import static net.minecraft.world.level.block.Block.box;
 
 final class GameFixtureShapes {
-    record Layout(int width, int depth, int upperRows, VoxelShape[][] collision, VoxelShape[][] outline) {
+    record Layout(int width, int depth, int upperRows, int topRows, VoxelShape[][] collision, VoxelShape[][] outline) {
         private int floorParts() { return width * depth; }
-        int size() { return width * (depth + upperRows); }
+        int size() { return width * (depth + upperRows + topRows); }
         int column(int part) { return part % width; }
-        int row(int part) { return part < floorParts() ? part / width : part / width - upperRows; }
-        int height(int part) { return part < floorParts() ? 0 : 1; }
+        int row(int part) {
+            int height = height(part);
+            return part / width - (height == 0 ? 0 : upperRows) - (height == 2 ? topRows : 0);
+        }
+        int height(int part) {
+            return part < floorParts() ? 0 : part < floorParts() + width * upperRows ? 1 : 2;
+        }
 
         int partAt(int x, int z, int y) {
             if (x < 0 || x >= width || z < 0 || z >= depth) return -1;
             if (y == 0) return z * width + x;
-            return y == 1 && z >= depth - upperRows ? (z + upperRows) * width + x : -1;
+            if (y == 1 && z >= depth - upperRows) return (z + upperRows) * width + x;
+            return y == 2 && z >= depth - topRows ? (z + upperRows + topRows) * width + x : -1;
         }
     }
 
@@ -157,8 +163,12 @@ final class GameFixtureShapes {
     }
 
     static Layout packed(int width, int depth, int upperRows, VoxelShape collision, VoxelShape details) {
-        int size = width * (depth + upperRows);
-        var layout = new Layout(width, depth, upperRows, new VoxelShape[size][], new VoxelShape[size][]);
+        return packed(width, depth, upperRows, 0, collision, details);
+    }
+
+    static Layout packed(int width, int depth, int upperRows, int topRows, VoxelShape collision, VoxelShape details) {
+        int size = width * (depth + upperRows + topRows);
+        var layout = new Layout(width, depth, upperRows, topRows, new VoxelShape[size][], new VoxelShape[size][]);
         VoxelShape outline = Shapes.or(collision, details);
         for (int i = 0; i < size; i++) {
             int x = layout.column(i), y = layout.height(i), z = layout.row(i);

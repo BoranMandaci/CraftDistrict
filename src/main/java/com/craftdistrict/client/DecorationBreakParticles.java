@@ -27,6 +27,8 @@ import com.craftdistrict.block.MultiBlockDecorationBlock;
 import com.craftdistrict.block.OfficeChairBlock;
 import com.craftdistrict.block.OfficeGlassDoorBlock;
 import com.craftdistrict.block.PoliceHoldingCellDoorBlock;
+import com.craftdistrict.block.PoliceArmoryCabinetBlock;
+import com.craftdistrict.block.PoliceTabletopWeaponBlock;
 import com.craftdistrict.block.RestaurantSeatBlock;
 import com.craftdistrict.block.RestaurantServingCartBlock;
 import com.craftdistrict.block.SlidingEntranceBlock;
@@ -113,6 +115,11 @@ public final class DecorationBreakParticles {
         var collections = AssemblyCatalog.collectionsFor(state.getBlock().asItem());
         return collections.contains(DecorationCollection.SPORTS) || collections.contains(DecorationCollection.GAME)
                 || collections.contains(DecorationCollection.SCHOOL)
+                || state.getBlock() instanceof PoliceArmoryCabinetBlock
+                || state.getBlock() instanceof PoliceTabletopWeaponBlock
+                || state.is(CraftDistrictBlocks.Hotel.THREE_BLOCK_ELEVATOR_DOOR.get())
+                || state.is(CraftDistrictBlocks.Hotel.MODERN_BATHTUB.get())
+                || state.is(CraftDistrictBlocks.Restaurant.CAFE_MENU_SCREEN.get())
                 || state.is(CraftDistrictBlocks.Bank.ATM_MACHINE.get())
                 || state.is(CraftDistrictBlocks.Bank.LOGO_SIGN.get())
                 || state.is(CraftDistrictBlocks.Bank.TELLER_COUNTER.get())

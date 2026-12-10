@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A two-cell freestanding tub uses the existing atomic placement and single-drop lifecycle. */
-public final class HotelBathtubBlock extends MultiBlockDecorationBlock {
+public class HotelBathtubBlock extends MultiBlockDecorationBlock {
     private static final VoxelShape[][] SHAPES = {
             RestaurantKitchenBlock.rotations(Shapes.or(box(2, 0, 1, 14, 4, 16), box(1, 4, 2, 15, 11, 4),
                     box(1, 4, 4, 3.25, 11, 16), box(12.75, 4, 4, 15, 11, 16)).optimize()),
