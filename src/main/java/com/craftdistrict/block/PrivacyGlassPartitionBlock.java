@@ -117,8 +117,10 @@ public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock 
     }
 
     private BlockState stack(BlockState state, LevelReader level, BlockPos pos) {
-        boolean above = modular(level.getBlockState(pos.above()));
-        boolean below = modular(level.getBlockState(pos.below()));
+        return stack(state, modular(level.getBlockState(pos.above())), modular(level.getBlockState(pos.below())));
+    }
+
+    private static BlockState stack(BlockState state, boolean above, boolean below) {
         return state.setValue(STACK, above ? (below ? Stack.BOTH : Stack.ABOVE) : (below ? Stack.BELOW : Stack.SINGLE));
     }
 
@@ -130,7 +132,12 @@ public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock 
     @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (modular(state)) {
-            return side.getAxis().isHorizontal() ? state.setValue(connection(side), modular(neighbor)) : stack(state, level, pos);
+            boolean joined = modular(neighbor);
+            return switch (side) {
+                case UP -> stack(state, joined, modular(level.getBlockState(pos.below())));
+                case DOWN -> stack(state, modular(level.getBlockState(pos.above())), joined);
+                default -> state.setValue(connection(side), joined);
+            };
         }
         if (side == (state.getValue(PRIMARY) ? Direction.UP : Direction.DOWN)
                 && !isRemovingLinkedStructure(state, level, pos) && !isPartner(state, neighbor)) {

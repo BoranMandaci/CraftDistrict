@@ -11,8 +11,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
+import java.util.function.BiConsumer;
 //? if >=1.21 {
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.datafix.DataFixTypes;
@@ -38,7 +40,6 @@ public final class LightProximityData extends SavedData {
     @SuppressWarnings("unchecked")
     public LightProximityData() {
         phases = new Long2ObjectOpenHashMap[INTERVAL];
-        for (int i = 0; i < INTERVAL; i++) phases[i] = new Long2ObjectOpenHashMap<>();
         effects = new Long2ObjectOpenHashMap[EFFECT_TRANSITIONS.length][INTERVAL];
         animated.defaultReturnValue((byte)-1);
     }
@@ -56,17 +57,33 @@ public final class LightProximityData extends SavedData {
         // Palette-filtered discovery on load also preserves effects saved by the earlier texture-only implementation.
         // The event may run on a chunk IO worker; SavedData and world changes belong exclusively to the server thread.
         ChunkEvent.LOAD_DATA.register((chunk, level, tag) -> {
-            Long2ByteOpenHashMap found = new Long2ByteOpenHashMap();
+            LoadedAnimations found = new LoadedAnimations();
             chunk.findBlocks(state -> LightControls.settingsEligible(state.getBlock()) && !LedLightGroups.panel(state) && state.getValue(LightControls.LIT)
-                            && LightControls.effect(state) != LightEffect.STEADY,
-                    (pos, state) -> found.put(LightControls.origin(state, pos).asLong(), (byte)LightControls.effect(state).ordinal()));
-            if (found.isEmpty()) return;
+                            && LightControls.effect(state) != LightEffect.STEADY, found);
+            found.enqueue(level);
+        });
+    }
+
+    /** Most loaded sections contain no configured lights. Allocate the index only on the first match. */
+    private static final class LoadedAnimations implements BiConsumer<BlockPos, BlockState> {
+        private Long2ByteOpenHashMap positions;
+
+        @Override public void accept(BlockPos pos, BlockState state) {
+            if (positions == null) positions = new Long2ByteOpenHashMap();
+            positions.put(LightControls.origin(state, pos).asLong(), (byte)LightControls.effect(state).ordinal());
+        }
+
+        private void enqueue(ServerLevel level) {
+            if (positions == null) return;
             level.getServer().execute(() -> {
                 LightProximityData data = get(level);
-                for (var entry : found.long2ByteEntrySet())
+                var entries = positions.long2ByteEntrySet().fastIterator();
+                while (entries.hasNext()) {
+                    var entry = entries.next();
                     data.setAnimation(BlockPos.of(entry.getLongKey()), LightEffect.byId(entry.getByteValue()));
+                }
             });
-        });
+        }
     }
 
     static int phase(long pos) { return (int)Long.remainderUnsigned(HashCommon.mix(pos), INTERVAL); }
@@ -101,9 +118,15 @@ public final class LightProximityData extends SavedData {
     public boolean set(BlockPos origin, boolean enabled) {
         long pos = origin.asLong();
         if (enabled ? !origins.add(pos) : !origins.remove(pos)) return false;
-        var bucket = phases[phase(pos)];
-        if (enabled) bucket.computeIfAbsent(chunk(origin), ignored -> new LongOpenHashSet()).add(pos);
-        else remove(bucket, chunk(origin), pos);
+        int phase = phase(pos);
+        var bucket = phases[phase];
+        if (enabled) {
+            if (bucket == null) phases[phase] = bucket = new Long2ObjectOpenHashMap<>();
+            bucket.computeIfAbsent(chunk(origin), ignored -> new LongOpenHashSet()).add(pos);
+        } else if (bucket != null) {
+            remove(bucket, chunk(origin), pos);
+            if (bucket.isEmpty()) phases[phase] = null;
+        }
         setDirty();
         return true;
     }
@@ -116,7 +139,12 @@ public final class LightProximityData extends SavedData {
         int previous = animated.get(pos), next = effect == LightEffect.STEADY ? -1 : effect.ordinal();
         if (previous == next && (next < 0 || offsets.get(pos) == offset)) return;
         int phase = offset; long chunk = chunk(origin);
-        if (previous >= 0) remove(effects[previous][offsets.get(pos)], chunk, pos);
+        if (previous >= 0) {
+            int previousOffset = offsets.get(pos);
+            var previousGroups = effects[previous][previousOffset];
+            remove(previousGroups, chunk, pos);
+            if (previousGroups.isEmpty()) effects[previous][previousOffset] = null;
+        }
         if (next < 0) { animated.remove(pos); offsets.remove(pos); }
         else {
             animated.put(pos, (byte)next); offsets.put(pos, (byte)offset);
@@ -131,7 +159,12 @@ public final class LightProximityData extends SavedData {
         LedLightGroups groups = LedLightGroups.get(level);
         groups.tickLoads(level);
         long time = level.getGameTime();
-        if (!origins.isEmpty()) proximity(level, groups, phases[Math.floorMod(time, INTERVAL)]);
+        int phaseIndex = Math.floorMod(time, INTERVAL);
+        var nearby = phases[phaseIndex];
+        if (nearby != null) {
+            proximity(level, groups, nearby);
+            if (nearby.isEmpty() && phases[phaseIndex] == nearby) phases[phaseIndex] = null;
+        }
         if (animated.isEmpty()) return;
         for (int id = 1; id < EFFECT_TRANSITIONS.length; id++) {
             LightEffect effect = LightEffect.byId(id);
@@ -171,6 +204,7 @@ public final class LightProximityData extends SavedData {
                     }
                     if (entry.getValue().isEmpty()) chunks.remove();
                 }
+                if (phaseGroup.isEmpty() && effects[id][offset] == phaseGroup) effects[id][offset] = null;
             }
         }
     }
