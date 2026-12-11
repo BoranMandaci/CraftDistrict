@@ -46,8 +46,8 @@ public final class RestaurantServicePropBlock extends CashRegisterBlock {
             RestaurantKitchenBlock.rotations(Shapes.or(Block.box(1, 0, 1.5, 15, 1.25, 14.5),
                     Block.box(1.75, 1.25, 8.5, 14.25, 9.5, 14.5),
                     Block.box(1, 6, 6.5, 15, 16, 14.5))),
-            RestaurantKitchenBlock.rotations(Shapes.or(Block.box(1, 0, 1.5, 15, 4.4, 14.5),
-                    Block.box(1, 4.4, 7.75, 15, 10.85, 14.5), Block.box(10, 10.85, 9.5, 14.5, 12.5, 14.1)))
+            RestaurantKitchenBlock.rotations(Shapes.or(Block.box(3.8, 0, 4.1, 12.2, 2.64, 11.9),
+                    Block.box(3.8, 2.64, 7.85, 12.2, 6.51, 11.9), Block.box(9.2, 6.51, 8.9, 11.9, 7.5, 11.66)))
     };
     private final Design design;
 

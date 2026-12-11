@@ -29,7 +29,6 @@ final class RotaryEntranceShapes {
                     Math.min(46.25, depth[i + 1]));
         }
         add(frame, 22.9, 1.25, 22.9, 25.1, 43.25, 25.1);
-        add(frame, 22.2, 1.25, 22.2, 25.8, 1.9, 25.8);
         double radius = 21.8;
         double half = radius * Math.tan(Math.PI / 16);
         for (int facet = 0; facet < 16; facet++) {

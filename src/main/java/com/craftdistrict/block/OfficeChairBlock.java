@@ -17,12 +17,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Simple cached chair envelopes; solid-floor placement, shared sitting behavior. */
 public final class OfficeChairBlock extends RestaurantSeatBlock {
     private static final VoxelShape[] SHAPES = rotations(Shapes.or(
-            Block.box(1.5, 0, 1.5, 14.5, 2, 14.5),
-            Block.box(7.125, 2, 7.125, 8.875, 7.25, 8.875),
-            Block.box(3, 7.25, 3, 13, 8.75, 12.25),
-            Block.box(3, 8.75, 11.151845, 13, 15.841633, 14.736395),
-            Block.box(2.375, 7.25, 4.75, 3.375, 11.375, 10),
-            Block.box(12.625, 7.25, 4.75, 13.625, 11.375, 10)).optimize());
+            Block.box(0.98, 0, 0.98, 15.02, 2.16, 15.02),
+            Block.box(7.055, 2.16, 7.055, 8.945, 7.83, 8.945),
+            Block.box(2.6, 7.83, 2.6, 13.4, 9.45, 12.59),
+            Block.box(2.6, 9.45, 11.4, 13.4, 12.25, 13.4),
+            Block.box(2.6, 12.25, 12, 13.4, 14.75, 14.5),
+            Block.box(2.6, 14.75, 13, 13.4, 17.11, 15.28),
+            Block.box(1.925, 7.83, 4.49, 3.005, 12.285, 10.16),
+            Block.box(12.995, 7.83, 4.49, 14.075, 12.285, 10.16)).optimize());
     //? if >=1.21 {
     public static final MapCodec<OfficeChairBlock> CODEC = simpleCodec(OfficeChairBlock::new);
     //?}
@@ -45,7 +47,7 @@ public final class OfficeChairBlock extends RestaurantSeatBlock {
         return result;
     }
 
-    @Override public double seatHeight() { return 8.75/16; }
+    @Override public double seatHeight() { return 9.45 / 16; }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

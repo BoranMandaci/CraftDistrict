@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 //?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,11 +22,21 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock {
+    private enum Stack implements StringRepresentable {
+        LEGACY("legacy"), SINGLE("single"), ABOVE("above"), BELOW("below"), BOTH("both");
+
+        private final String name;
+        Stack(String name) { this.name = name; }
+        @Override public String getSerializedName() { return name; }
+    }
+
+    private static final EnumProperty<Stack> STACK = EnumProperty.create("stack", Stack.class);
     private static final Direction[] SIDES = { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };
     private static final int JOIN_UPDATE = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final VoxelShape[] SHAPES = new VoxelShape[16];
@@ -46,11 +57,12 @@ public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock 
         super(properties);
         BlockState state = defaultBlockState();
         for (Direction side : SIDES) state = state.setValue(connection(side), false);
-        registerDefaultState(state);
+        registerDefaultState(state.setValue(STACK, Stack.LEGACY));
     }
 
     @Override protected void addPartProperties(StateDefinition.Builder<Block, BlockState> builder) {
         super.addPartProperties(builder);
+        builder.add(STACK);
         for (Direction side : SIDES) builder.add(connection(side));
     }
 
@@ -60,14 +72,24 @@ public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock 
 
     @Override protected Direction getExtensionDirection(BlockState state) { return Direction.UP; }
 
+    private boolean modular(BlockState state) {
+        return state.is(this) && state.getValue(STACK) != Stack.LEGACY;
+    }
+
+    @Override protected int partCount(BlockState state) { return modular(state) ? 1 : super.partCount(state); }
+
+    @Override protected int partIndex(BlockState state) { return modular(state) ? 0 : super.partIndex(state); }
+
     @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (DecorationSupport.isPlaced(state, level, pos)) return true;
         BlockPos floor = structureOrigin(state, pos).below();
-        return level.hasChunkAt(floor) && level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP);
+        if (!level.hasChunkAt(floor)) return false;
+        BlockState support = level.getBlockState(floor);
+        return (modular(state) && support.is(this)) || support.isFaceSturdy(level, floor, Direction.UP);
     }
 
     private boolean isPartner(BlockState state, BlockState other) {
-        return other.is(this) && other.getValue(PRIMARY) != state.getValue(PRIMARY)
+        return other.is(this) && !modular(other) && !modular(state) && other.getValue(PRIMARY) != state.getValue(PRIMARY)
                 && other.getValue(FACING) == state.getValue(FACING);
     }
 
@@ -85,16 +107,31 @@ public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock 
     }
 
     @Override protected BlockState getPlacementState(BlockPlaceContext context) {
-        return joins(super.getPlacementState(context), context.getLevel(), context.getClickedPos());
+        BlockState state = super.getPlacementState(context).setValue(STACK, Stack.SINGLE);
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        for (Direction side : SIDES) {
+            state = state.setValue(connection(side), modular(level.getBlockState(pos.relative(side))));
+        }
+        return stack(state, level, pos);
+    }
+
+    private BlockState stack(BlockState state, LevelReader level, BlockPos pos) {
+        boolean above = modular(level.getBlockState(pos.above()));
+        boolean below = modular(level.getBlockState(pos.below()));
+        return state.setValue(STACK, above ? (below ? Stack.BOTH : Stack.ABOVE) : (below ? Stack.BELOW : Stack.SINGLE));
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (!level.isClientSide && state.getValue(PRIMARY)) refreshAround(level, pos);
+        if (!level.isClientSide && !modular(state) && state.getValue(PRIMARY)) refreshAround(level, pos);
     }
 
     @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (modular(state)) {
+            return side.getAxis().isHorizontal() ? state.setValue(connection(side), modular(neighbor)) : stack(state, level, pos);
+        }
         if (side == (state.getValue(PRIMARY) ? Direction.UP : Direction.DOWN)
                 && !isRemovingLinkedStructure(state, level, pos) && !isPartner(state, neighbor)) {
             return Blocks.AIR.defaultBlockState();
@@ -103,7 +140,7 @@ public final class PrivacyGlassPartitionBlock extends MultiBlockDecorationBlock 
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        boolean removed = !level.isClientSide && !replacement.is(this) && !isRemovingLinkedStructure(state, level, pos);
+        boolean removed = !level.isClientSide && !modular(state) && !replacement.is(this) && !isRemovingLinkedStructure(state, level, pos);
         super.onRemove(state, level, pos, replacement, moving);
         if (!removed) return;
         BlockPos origin = structureOrigin(state, pos);

@@ -20,7 +20,7 @@ public final class PoliceInterrogationChairBlock extends RestaurantSeatBlock {
         super(Design.DINER, properties);
     }
 
-    @Override public double seatHeight() { return 8.5/16; }
+    @Override public double seatHeight() { return 9.35 / 16; }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

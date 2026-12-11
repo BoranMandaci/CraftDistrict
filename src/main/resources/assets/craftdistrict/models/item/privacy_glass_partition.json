@@ -6,18 +6,17 @@
     "particle": "craftdistrict:block/particles/particle_glass",
     "frost": "craftdistrict:block/bank/privacy_frost"
   },
-  "render_type": "minecraft:translucent",
   "elements": [
     {
       "name": "Continuous aluminum rail",
       "from": [
         7.34,
-        -8,
+        0,
         0.84
       ],
       "to": [
         8.66,
-        -6.72,
+        1.28,
         15.16
       ],
       "faces": {
@@ -63,12 +62,12 @@
       "name": "Single frosted pane",
       "from": [
         7.98,
-        -6.72,
+        1.28,
         0.84
       ],
       "to": [
         8.02,
-        8,
+        14.72,
         15.16
       ],
       "faces": {
@@ -76,138 +75,18 @@
           "texture": "#frost",
           "uv": [
             0.84,
-            8,
+            1.28,
             15.16,
-            15.36
+            14.72
           ]
         },
         "east": {
           "texture": "#frost",
           "uv": [
-            0.8399999999999999,
-            8,
+            0.84,
+            1.28,
             15.16,
-            15.36
-          ]
-        }
-      }
-    },
-    {
-      "name": "Continuous slim aluminum post",
-      "from": [
-        7.34,
-        -8,
-        0
-      ],
-      "to": [
-        8.66,
-        8,
-        0.84
-      ],
-      "faces": {
-        "north": {
-          "texture": "#atlas",
-          "uv": [
-            2.15625,
-            11.5625,
-            2.84375,
-            12.6875
-          ]
-        },
-        "south": {
-          "texture": "#atlas",
-          "uv": [
-            2.15625,
-            11.5625,
-            2.84375,
-            12.6875
-          ]
-        },
-        "west": {
-          "texture": "#atlas",
-          "uv": [
-            1.15625,
-            11.5625,
-            1.84375,
-            12.6875
-          ]
-        },
-        "east": {
-          "texture": "#atlas",
-          "uv": [
-            1.15625,
-            11.5625,
-            1.84375,
-            12.6875
-          ]
-        },
-        "down": {
-          "texture": "#atlas",
-          "uv": [
-            1.15625,
-            11.5625,
-            1.84375,
-            12.6875
-          ]
-        }
-      }
-    },
-    {
-      "name": "Continuous slim aluminum post",
-      "from": [
-        7.34,
-        -8,
-        15.16
-      ],
-      "to": [
-        8.66,
-        8,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#atlas",
-          "uv": [
-            2.15625,
-            11.5625,
-            2.84375,
-            12.6875
-          ]
-        },
-        "south": {
-          "texture": "#atlas",
-          "uv": [
-            2.15625,
-            11.5625,
-            2.84375,
-            12.6875
-          ]
-        },
-        "west": {
-          "texture": "#atlas",
-          "uv": [
-            1.15625,
-            11.5625,
-            1.84375,
-            12.6875
-          ]
-        },
-        "east": {
-          "texture": "#atlas",
-          "uv": [
-            1.15625,
-            11.5625,
-            1.84375,
-            12.6875
-          ]
-        },
-        "down": {
-          "texture": "#atlas",
-          "uv": [
-            1.15625,
-            11.5625,
-            1.84375,
-            12.6875
+            14.72
           ]
         }
       }
@@ -215,13 +94,13 @@
     {
       "name": "Continuous aluminum rail",
       "from": [
-        7.36,
-        22.72,
+        7.34,
+        14.72,
         0.84
       ],
       "to": [
-        8.64,
-        24,
+        8.66,
+        16,
         15.16
       ],
       "faces": {
@@ -264,48 +143,15 @@
       }
     },
     {
-      "name": "Single frosted pane",
-      "from": [
-        7.98,
-        8,
-        0.84
-      ],
-      "to": [
-        8.02,
-        22.72,
-        15.16
-      ],
-      "faces": {
-        "west": {
-          "texture": "#frost",
-          "uv": [
-            0.84,
-            0.6399999999999997,
-            15.16,
-            8
-          ]
-        },
-        "east": {
-          "texture": "#frost",
-          "uv": [
-            0.8399999999999999,
-            0.6399999999999997,
-            15.16,
-            8
-          ]
-        }
-      }
-    },
-    {
       "name": "Continuous slim aluminum post",
       "from": [
         7.34,
-        8,
+        0,
         0
       ],
       "to": [
         8.66,
-        24,
+        16,
         0.84
       ],
       "faces": {
@@ -345,6 +191,15 @@
             12.6875
           ]
         },
+        "down": {
+          "texture": "#atlas",
+          "uv": [
+            1.15625,
+            11.5625,
+            1.84375,
+            12.6875
+          ]
+        },
         "up": {
           "texture": "#atlas",
           "uv": [
@@ -360,12 +215,12 @@
       "name": "Continuous slim aluminum post",
       "from": [
         7.34,
-        8,
+        0,
         15.16
       ],
       "to": [
         8.66,
-        24,
+        16,
         16
       ],
       "faces": {
@@ -397,6 +252,15 @@
           ]
         },
         "east": {
+          "texture": "#atlas",
+          "uv": [
+            1.15625,
+            11.5625,
+            1.84375,
+            12.6875
+          ]
+        },
+        "down": {
           "texture": "#atlas",
           "uv": [
             1.15625,
@@ -417,6 +281,7 @@
       }
     }
   ],
+  "render_type": "minecraft:translucent",
   "display": {
     "gui": {
       "rotation": [
@@ -430,9 +295,9 @@
         0
       ],
       "scale": [
-        0.435,
-        0.435,
-        0.435
+        0.79,
+        0.79,
+        0.79
       ]
     },
     "ground": {
@@ -454,9 +319,14 @@
         0
       ],
       "scale": [
-        0.435,
-        0.435,
-        0.435
+        0.77,
+        0.77,
+        0.77
+      ],
+      "translation": [
+        0,
+        0,
+        0
       ]
     },
     "thirdperson_righthand": {

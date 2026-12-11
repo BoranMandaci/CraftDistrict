@@ -1,6 +1,7 @@
 package com.craftdistrict.client;
 
 import com.craftdistrict.registry.DecorationCollection;
+import com.craftdistrict.registry.CraftDistrictBlocks;
 import dev.architectury.platform.Platform;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -165,7 +166,11 @@ public final class CollectionNavigation {
             super(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT, collection.title(),
                     button -> onPress.run(), DEFAULT_NARRATION);
             this.collection = collection;
-            this.icon = collection.icon();
+            this.icon = switch (collection) {
+                case POLICE_STATION -> new ItemStack(CraftDistrictBlocks.Police.RIFLE_ARMORY_CABINET.get());
+                case SCHOOL -> new ItemStack(CraftDistrictBlocks.School.SCHOOL_BACKPACK.get());
+                default -> collection.icon();
+            };
             setTooltip(Tooltip.create(collection.title()));
         }
 
@@ -198,6 +203,12 @@ public final class CollectionNavigation {
             graphics.pose().pushPose();
             graphics.pose().translate(x + (width - ICON_SIZE) / 2, y + (height - ICON_SIZE) / 2, 0);
             graphics.pose().scale(ICON_SIZE / 16.0F, ICON_SIZE / 16.0F, 1.0F);
+            // Offset the projected silhouette in the 16px item slot, only in this sidebar.
+            switch (collection) {
+                case FIRE_STATION -> graphics.pose().translate(-3.12F, 0.67F, 0.0F);
+                case SCHOOL -> graphics.pose().translate(-0.04F, -1.54F, 0.0F);
+                default -> { }
+            }
             graphics.renderItem(icon, 0, 0);
             graphics.pose().popPose();
         }

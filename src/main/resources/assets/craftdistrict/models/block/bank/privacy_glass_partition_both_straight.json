@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "atlas": "craftdistrict:block/bank/bank_service",
+    "particle": "craftdistrict:block/particles/particle_glass",
+    "frost": "craftdistrict:block/bank/privacy_frost"
+  },
+  "elements": [
+    {
+      "name": "Single frosted pane",
+      "from": [
+        7.98,
+        0,
+        7.42
+      ],
+      "to": [
+        8.02,
+        16,
+        8.58
+      ],
+      "faces": {
+        "west": {
+          "texture": "#frost",
+          "uv": [
+            7.42,
+            0,
+            8.58,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#frost",
+          "uv": [
+            7.42,
+            0,
+            8.58,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

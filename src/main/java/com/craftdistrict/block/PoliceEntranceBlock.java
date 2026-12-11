@@ -56,6 +56,9 @@ public class PoliceEntranceBlock extends MultiBlockDecorationBlock {
 
     @Override
     protected Direction getPlacementFacing(BlockPlaceContext context) {
+        if (variant == Variant.RECEPTION_DESK) {
+            return context.getHorizontalDirection();
+        }
         if (variant != Variant.DEPARTMENT_SIGN) {
             return super.getPlacementFacing(context);
         }

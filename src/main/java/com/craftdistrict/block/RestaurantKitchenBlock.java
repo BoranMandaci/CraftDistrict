@@ -30,12 +30,16 @@ public class RestaurantKitchenBlock extends CashRegisterBlock {
     //?}
 
     private static final VoxelShape[][] SHAPES = {
-            rotations(Shapes.or(Block.box(0, 0, 1, 16, 13.5, 16),
-                    Block.box(0, 13.5, 0, 16, 15.125, 16), Block.box(0, 15.125, 14.5, 16, 16.5, 16))),
-            rotations(Shapes.or(Block.box(0, 0, 1, 16, 13.5, 16),
-                    Block.box(0, 13.5, 0, 16, 15.375, 16), Block.box(1, 15.375, 13, 15, 17, 16))),
-            rotations(Shapes.or(Block.box(0, 0, 1, 16, 13.5, 16),
-                    Block.box(0, 13.5, 0, 16, 14.5, 16), Block.box(0, 14.5, 14.5, 16, 16.5, 16))),
+            rotations(Shapes.or(Block.box(0, 0, 1, 16, 15, 16),
+                    Block.box(0, 15, 0, 16, 16, 16), Block.box(0, 16, 14.5, 16, 18, 16),
+                    Block.box(2, 16, 2.5, 6, 16.625, 6.5), Block.box(2, 16, 8.5, 6, 16.625, 12.5),
+                    Block.box(10, 16, 2.5, 14, 16.625, 6.5), Block.box(10, 16, 8.5, 14, 16.625, 12.5))),
+            rotations(Shapes.or(Block.box(0, 0, 1, 16, 15, 16),
+                    Block.box(0, 15, 0, 16, 16, 16), Block.box(1, 16, 13, 15, 18.5, 16),
+                    Block.box(4.125, 16, 0, 6.125, 16.875, .75),
+                    Block.box(9.375, 16, 0, 11.375, 16.875, .75))),
+            rotations(Shapes.or(Block.box(0, 0, 1, 16, 15, 16),
+                    Block.box(0, 15, 0, 16, 16, 16), Block.box(0, 16, 14.5, 16, 18, 16))),
             rotations(openFrame()),
             rotations(Shapes.or(openFrame(), Block.box(2, 12.25, 2.5, 14, 15, 12),
                     Block.box(7.5, 16, 13.5, 8.5, 20.75, 14.5),
