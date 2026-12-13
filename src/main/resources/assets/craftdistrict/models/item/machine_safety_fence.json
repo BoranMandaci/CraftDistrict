@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "atlas": "craftdistrict:block/factory/factory_line",
+    "particle": "craftdistrict:block/factory/particle_yellow",
+    "mesh": "craftdistrict:block/factory/safety_mesh"
+  },
+  "render_type": "minecraft:cutout",
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        150,
+        0
+      ],
+      "translation": [
+        -0.0,
+        0.07971,
+        0
+      ],
+      "scale": [
+        0.66465,
+        0.66465,
+        0.66465
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -0.0,
+        -0.0,
+        0
+      ],
+      "scale": [
+        0.8125,
+        0.8125,
+        0.8125
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.29,
+        0.29,
+        0.29
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        67,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.305,
+        0.305,
+        0.305
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        67,
+        215,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.305,
+        0.305,
+        0.305
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.37,
+        0.37,
+        0.37
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        315,
+        0
+      ],
+      "scale": [
+        0.37,
+        0.37,
+        0.37
+      ]
+    }
+  },
+  "elements": [
+    {"name":"continuous yellow upright","from":[7.28,0,7.28],"to":[8.72,16,8.72],"faces":{"west":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"east":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"north":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"south":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"floor mounting plate","from":[6.57,0,6.77],"to":[9.43,0.45,9.23],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"upper post cap","from":[7.28,16,7.28],"to":[8.72,16,8.72],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"lower channel","from":[7.6,0,1.36],"to":[8.4,0.32,7.28],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"upper channel","from":[7.6,15.68,1.36],"to":[8.4,16,7.28],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"welded rectangular wire grid","from":[8,0.28,1.36],"to":[8,15.72,7.28],"faces":{"west":{"texture":"#mesh","uv":[1.36,0.28,7.28,15.72]},"east":{"texture":"#mesh","uv":[8.719999999999999,0.28,14.64,15.72]}}},
+    {"name":"continuous yellow upright","from":[7.28,0,0.18],"to":[8.72,16,1.36],"faces":{"west":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"east":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"north":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"south":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"floor mounting plate","from":[6.57,0,0],"to":[9.43,0.45,1.71],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"upper post cap","from":[7.28,16,0.18],"to":[8.72,16,1.36],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"lower channel","from":[7.6,0,8.719999999999999],"to":[8.4,0.32,14.64],"faces":{"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75],"rotation":180},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75],"rotation":180}}},
+    {"name":"upper channel","from":[7.6,15.68,8.719999999999999],"to":[8.4,16,14.64],"faces":{"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75],"rotation":180},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75],"rotation":180}}},
+    {"name":"welded rectangular wire grid","from":[8,0.28,8.719999999999999],"to":[8,15.72,14.64],"faces":{"east":{"texture":"#mesh","uv":[1.36,0.28,7.28,15.72]},"west":{"texture":"#mesh","uv":[8.719999999999999,0.28,14.64,15.72]}}},
+    {"name":"continuous yellow upright","from":[7.279999999999999,0,14.64],"to":[8.719999999999999,16,15.82],"faces":{"east":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"west":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"south":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]},"north":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"floor mounting plate","from":[6.57,0,14.29],"to":[9.43,0.45,16],"faces":{"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75],"rotation":180},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"upper post cap","from":[7.279999999999999,16,14.64],"to":[8.719999999999999,16,15.82],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75],"rotation":180}}}
+  ]
+}

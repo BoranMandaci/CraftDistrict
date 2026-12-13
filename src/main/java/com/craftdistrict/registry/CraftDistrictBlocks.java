@@ -1,6 +1,8 @@
 package com.craftdistrict.registry;
 
 import com.craftdistrict.CraftDistrict;
+import com.craftdistrict.block.FactoryFixtureBlock;
+import com.craftdistrict.block.FactoryLineBlock;
 import com.craftdistrict.block.CasinoHangingFixtureBlock;
 import com.craftdistrict.block.CasinoTabletopBlock;
 import com.craftdistrict.block.HotelSingleElevatorDoorBlock;
@@ -333,6 +335,7 @@ public final class CraftDistrictBlocks {
         Sports.initialize();
         Game.initialize();
         School.initialize();
+        Factory.initialize();
         BLOCKS.register();
     }
 
@@ -352,6 +355,37 @@ public final class CraftDistrictBlocks {
                 ? new ShoppingCartBlockItem(block.get(), new Item.Properties())
                 : new BlockItem(block.get(), new Item.Properties()));
         return block;
+    }
+
+    public static final class Factory {
+        public static final RegistrySupplier<FactoryLineBlock> BELT_CONVEYOR =
+                line("belt_conveyor", FactoryLineBlock.Design.BELT);
+        public static final RegistrySupplier<FactoryLineBlock> ROLLER_CONVEYOR =
+                line("roller_conveyor", FactoryLineBlock.Design.ROLLER);
+        public static final RegistrySupplier<FactoryFixtureBlock> HYDRAULIC_PRESS =
+                fixture("hydraulic_press", FactoryFixtureBlock.Design.PRESS);
+        public static final RegistrySupplier<FactoryFixtureBlock> INDUSTRIAL_ROBOT_ARM =
+                fixture("industrial_robot_arm", FactoryFixtureBlock.Design.ROBOT);
+        public static final RegistrySupplier<FactoryFixtureBlock> INDUSTRIAL_CONTROL_PANEL =
+                fixture("industrial_control_panel", FactoryFixtureBlock.Design.CONSOLE);
+        public static final RegistrySupplier<FactoryFixtureBlock> STACKABLE_PARTS_BIN =
+                fixture("stackable_parts_bin", FactoryFixtureBlock.Design.BIN);
+        public static final RegistrySupplier<FactoryLineBlock> MACHINE_SAFETY_FENCE =
+                line("machine_safety_fence", FactoryLineBlock.Design.FENCE);
+
+        private static RegistrySupplier<FactoryLineBlock> line(String id, FactoryLineBlock.Design design) {
+            return register(id, () -> FactoryLineBlock.create(design, metal()));
+        }
+
+        private static RegistrySupplier<FactoryFixtureBlock> fixture(String id, FactoryFixtureBlock.Design design) {
+            return register(id, () -> FactoryFixtureBlock.create(design, metal().pushReaction(PushReaction.BLOCK)));
+        }
+
+        private static BlockBehaviour.Properties metal() {
+            return BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2).noOcclusion();
+        }
+
+        private static void initialize() { }
     }
 
     public static final class Doors {

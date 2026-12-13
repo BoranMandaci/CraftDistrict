@@ -115,6 +115,7 @@ public final class DecorationBreakParticles {
         var collections = AssemblyCatalog.collectionsFor(state.getBlock().asItem());
         return collections.contains(DecorationCollection.SPORTS) || collections.contains(DecorationCollection.GAME)
                 || collections.contains(DecorationCollection.SCHOOL)
+                || collections.contains(DecorationCollection.FACTORY)
                 || state.getBlock() instanceof PoliceArmoryCabinetBlock
                 || state.getBlock() instanceof PoliceTabletopWeaponBlock
                 || state.is(CraftDistrictBlocks.Hotel.THREE_BLOCK_ELEVATOR_DOOR.get())

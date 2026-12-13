@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "atlas": "craftdistrict:block/factory/factory_line",
+    "particle": "craftdistrict:block/factory/particle_yellow",
+    "mesh": "craftdistrict:block/factory/safety_mesh"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {"name":"lower channel","from":[7.6,0,0],"to":[8.4,0.32,7.28],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"upper channel","from":[7.6,15.68,0],"to":[8.4,16,7.28],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
+    {"name":"welded rectangular wire grid","from":[8,0.28,0],"to":[8,15.72,7.28],"faces":{"west":{"texture":"#mesh","uv":[0,0.28,7.28,15.72]},"east":{"texture":"#mesh","uv":[8.719999999999999,0.28,16,15.72]}}}
+  ]
+}

@@ -729,7 +729,15 @@ public enum DecorationCollection {
             CraftDistrictBlocks.School.PROJECTOR,
             CraftDistrictBlocks.School.PROJECTION_SCREEN,
             CraftDistrictBlocks.School.SCHOOL_BENCH,
-            CraftDistrictBlocks.School.DRINKING_FOUNTAIN);
+            CraftDistrictBlocks.School.DRINKING_FOUNTAIN),
+    FACTORY("factory", CraftDistrictBlocks.Factory.HYDRAULIC_PRESS,
+            CraftDistrictBlocks.Factory.BELT_CONVEYOR,
+            CraftDistrictBlocks.Factory.ROLLER_CONVEYOR,
+            CraftDistrictBlocks.Factory.HYDRAULIC_PRESS,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_ROBOT_ARM,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_CONTROL_PANEL,
+            CraftDistrictBlocks.Factory.STACKABLE_PARTS_BIN,
+            CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

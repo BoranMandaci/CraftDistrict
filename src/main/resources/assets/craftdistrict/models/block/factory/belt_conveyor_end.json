@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "atlas": "craftdistrict:block/factory/factory_line",
+    "particle": "craftdistrict:block/particles/particle_black",
+    "curve": "craftdistrict:block/factory/conveyor_curves"
+  },
+  "elements": [
+    {"name":"folded steel bed","from":[2.5,10.35,0],"to":[13.5,12.85,2.5],"faces":{"west":{"texture":"#atlas","uv":[10.125,13.25,11.875,15.875]},"east":{"texture":"#atlas","uv":[10.125,13.25,11.875,15.875]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}},"shade":false},
+    {"name":"left guide","from":[2.5,12.85,0],"to":[3.46,14,2.5],"faces":{"west":{"texture":"#atlas","uv":[10.125,12.125,11.875,13.25]},"east":{"texture":"#atlas","uv":[10.125,12.125,11.875,13.25]},"up":{"texture":"#curve","uv":[1.25,8.0,1.73,9.25]}},"shade":false},
+    {"name":"right guide","from":[12.54,12.85,0],"to":[13.5,14,2.5],"faces":{"west":{"texture":"#atlas","uv":[10.125,12.125,11.875,13.25]},"east":{"texture":"#atlas","uv":[10.125,12.125,11.875,13.25]},"up":{"texture":"#curve","uv":[6.27,8.0,6.75,9.25]}},"shade":false},
+    {"name":"continuous rubber belt","from":[3.46,12.85,0],"to":[12.54,13.98,2.5],"faces":{"up":{"texture":"#curve","uv":[1.73,8.0,6.27,9.25]}}},
+    {"name":"end beam","from":[2.5,10.35,0],"to":[13.5,12.85,0],"faces":{"north":{"texture":"#atlas","uv":[10.125,13.25,11.875,15.875]}},"shade":false},
+    {"name":"left guide cap","from":[2.5,12.85,0],"to":[3.46,14,0],"faces":{"north":{"texture":"#atlas","uv":[10.125,12.125,11.875,13.25]}},"shade":false},
+    {"name":"right guide cap","from":[12.54,12.85,0],"to":[13.5,14,0],"faces":{"north":{"texture":"#atlas","uv":[10.125,12.125,11.875,13.25]}},"shade":false},
+    {"name":"recessed transfer edge","from":[3.46,12.85,0],"to":[12.54,13.98,0],"faces":{"north":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]}}}
+  ]
+}
