@@ -3,6 +3,7 @@ package com.craftdistrict.registry;
 import com.craftdistrict.CraftDistrict;
 import com.craftdistrict.block.FactoryFixtureBlock;
 import com.craftdistrict.block.FactoryLineBlock;
+import com.craftdistrict.block.IndustrialPipeBlock;
 import com.craftdistrict.block.CasinoHangingFixtureBlock;
 import com.craftdistrict.block.CasinoTabletopBlock;
 import com.craftdistrict.block.HotelSingleElevatorDoorBlock;
@@ -372,6 +373,20 @@ public final class CraftDistrictBlocks {
                 fixture("stackable_parts_bin", FactoryFixtureBlock.Design.BIN);
         public static final RegistrySupplier<FactoryLineBlock> MACHINE_SAFETY_FENCE =
                 line("machine_safety_fence", FactoryLineBlock.Design.FENCE);
+        public static final RegistrySupplier<IndustrialPipeBlock> INDUSTRIAL_PIPE =
+                register("industrial_pipe", () -> new IndustrialPipeBlock(metal()));
+        public static final RegistrySupplier<IndustrialPipeBlock.Fitting> HANDWHEEL_VALVE =
+                register("handwheel_valve", () -> new IndustrialPipeBlock.Fitting(metal()));
+        public static final RegistrySupplier<IndustrialPipeBlock.Gauge> PRESSURE_GAUGE =
+                register("pressure_gauge", () -> new IndustrialPipeBlock.Gauge(metal()));
+        public static final RegistrySupplier<FactoryFixtureBlock> INDUSTRIAL_PUMP =
+                fixture("industrial_pump", FactoryFixtureBlock.Design.PUMP);
+        public static final RegistrySupplier<FactoryFixtureBlock> AIR_COMPRESSOR =
+                fixture("air_compressor", FactoryFixtureBlock.Design.COMPRESSOR);
+        public static final RegistrySupplier<FactoryFixtureBlock> VERTICAL_TANK =
+                fixture("vertical_tank", FactoryFixtureBlock.Design.TANK);
+        public static final RegistrySupplier<FactoryFixtureBlock> ELECTRICAL_PANEL =
+                fixture("electrical_panel", FactoryFixtureBlock.Design.ELECTRICAL_PANEL);
 
         private static RegistrySupplier<FactoryLineBlock> line(String id, FactoryLineBlock.Design design) {
             return register(id, () -> FactoryLineBlock.create(design, metal()));

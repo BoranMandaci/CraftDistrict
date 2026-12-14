@@ -8,8 +8,11 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -48,7 +51,19 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
                 box(2.8, 10, 3.7, 13.2, 13.2, 7.8), box(2.8, 11.65, 7.8, 13.2, 15.45, 12.5))),
         BIN(Shapes.or(box(1, 0, 1.3, 15, 3.2, 14.7), box(1, 3.2, 2.15, 2.72, BIN_RIM, 14.7),
                 box(13.28, 3.2, 2.15, 15, BIN_RIM, 14.7), box(2.72, 3.2, 13.32, 13.28, BIN_RIM, 14.7),
-                box(2.45, 3.2, 1.59, 13.55, 5.875, 3.25), box(3.1, 3.2, 7.75, 12.75, 7.95, 12.85)));
+                box(2.45, 3.2, 1.59, 13.55, 5.875, 3.25), box(3.1, 3.2, 7.75, 12.75, 7.95, 12.85))),
+        PUMP(Shapes.or(box(1.5, 0, 2.2, 14.5, 2.25, 13.8), box(0, 5.7, 5.7, 16, 10.3, 10.3),
+                box(3.05, 2.25, 3.1, 10.65, 12.65, 12.9), box(10.65, 3.25, 4.15, 14.2, 11.5, 11.85))),
+        COMPRESSOR(Shapes.or(box(2.1, 0, 3.05, 13.9, 1.85, 12.95),
+                box(1.35, 1.85, 3.7, 14.65, 8.9, 12.3), box(9.5, 5.7, 5.7, 16, 10.3, 10.3),
+                box(3.2, 8.9, 4.8, 12.6, 13.75, 11.2))),
+        TANK(
+                Shapes.or(box(2.1, 0, 2.75, 13.9, 2.5, 13.25), box(2.2, 2.5, 2.2, 13.8, 16, 13.8),
+                        box(5.7, 5.7, 0, 10.3, 10.3, 2.2)),
+                Shapes.or(box(2.2, 0, 2.2, 13.8, 11.3, 13.8), box(3.25, 11.3, 3.25, 12.75, 13.25, 12.75),
+                        box(5.7, 13.25, 5.7, 10.3, 16, 10.3))),
+        ELECTRICAL_PANEL(Shapes.or(box(2.75, 0, 6.25, 13.25, 1.3, 15.25), box(3.15, 1.3, 7, 12.85, 14.85, 15),
+                box(7.25, 5.1, 6.55, 12.05, 12.55, 7)));
 
         private final VoxelShape[][] sections;
         Design(VoxelShape... shapes) {
@@ -66,7 +81,21 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
     }
 
     public static FactoryFixtureBlock create(Design design, Properties properties) {
-        return design == Design.BIN ? new PartsBin(properties) : new Expanded(design, properties);
+        return switch (design) {
+            case BIN -> new PartsBin(properties);
+            case PRESS, ROBOT, CONSOLE, ELECTRICAL_PANEL -> new Expanded(design, properties);
+            default -> new FactoryFixtureBlock(design, properties);
+        };
+    }
+
+    boolean hasPipePort(BlockState state, Direction port) {
+        Direction front = state.getValue(FACING);
+        return switch (design) {
+            case PUMP -> port.getAxis() == front.getClockWise().getAxis();
+            case COMPRESSOR -> port == front.getClockWise();
+            case TANK -> port == (state.getValue(PRIMARY) ? front : Direction.UP);
+            default -> false;
+        };
     }
 
     @Override protected int partCount() { return design.sections.length; }
@@ -74,6 +103,15 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
 
     @Override protected Direction getPlacementFacing(BlockPlaceContext context) {
         return design == Design.CONSOLE ? context.getHorizontalDirection() : super.getPlacementFacing(context);
+    }
+
+    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (design == Design.TANK && !level.isClientSide && partIndex(state) == 0 && isStructureComplete(state, level, pos)) {
+            BlockPos top = pos.above();
+            // The linked upper part is placed without notifying an existing pipe above it.
+            level.getBlockState(top).updateNeighbourShapes(level, top, Block.UPDATE_CLIENTS);
+        }
     }
 
     @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
@@ -164,6 +202,11 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
         private static final VoxelShape[][] CONSOLE = sectionShapes(VERTICAL, Shapes.or(
                 box(3.5, 0, 4, 12.5, 1.15, 12), box(6, 1.15, 6.9, 10, 16.55, 11),
                 box(2.8, 14.3, 3.7, 13.2, 17.55, 7.8), box(2.8, 16.05, 7.8, 13.2, 20, 12.05)));
+        private static final VoxelShape[][] ELECTRICAL_PANEL = sectionShapes(VERTICAL, Shapes.or(
+                box(0, 0, 6.25, 16, 1.3, 15.25), box(0, 1.3, 7, 16, 28, 15),
+                box(12.8, 11.7, 6.55, 14.15, 14.6, 7), box(3, 3.55, 6.91, 5.8, 5.8, 7),
+                box(.2, 4.9, 6.78, .92, 6.1, 7), box(.2, 23.35, 6.78, .92, 24.55, 7),
+                box(6.05, 19.7, 6.92, 9.95, 23.6, 7), box(2.35, 24.9, 6.96, 13.65, 26.69, 7)));
 
         private final BlockPos[] cells;
         private final VoxelShape[][] shapes;
@@ -178,6 +221,7 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
             shapes = switch (design) {
                 case PRESS -> PRESS;
                 case ROBOT -> ROBOT;
+                case ELECTRICAL_PANEL -> ELECTRICAL_PANEL;
                 default -> CONSOLE;
             };
         }

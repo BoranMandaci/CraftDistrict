@@ -1,0 +1,439 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "x"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "true",
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_sleeve_x"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "true",
+            "up": "true"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "y"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "true",
+            "up": "false"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_sleeve_y"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "z"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "north": "false",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_sleeve_z"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_junction"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "z"
+          },
+          {
+            "north": "false",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_cap_north"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "z"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_cap_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "x"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "true",
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_cap_west"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "x"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "false",
+            "down": "false",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_cap_east"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_down"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "y"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_cap_down"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_up"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "false",
+            "up": "false",
+            "axis": "y"
+          },
+          {
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "down": "true",
+            "up": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_cap_up"
+      }
+    },
+    {
+      "when": {
+        "mount": "north"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_north"
+      }
+    },
+    {
+      "when": {
+        "mount": "south"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_south"
+      }
+    },
+    {
+      "when": {
+        "mount": "west"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_west"
+      }
+    },
+    {
+      "when": {
+        "mount": "east"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_east"
+      }
+    },
+    {
+      "when": {
+        "mount": "down"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_down"
+      }
+    },
+    {
+      "when": {
+        "mount": "up"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_up"
+      }
+    }
+  ]
+}

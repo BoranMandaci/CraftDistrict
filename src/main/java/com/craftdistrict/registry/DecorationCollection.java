@@ -737,7 +737,14 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Factory.INDUSTRIAL_ROBOT_ARM,
             CraftDistrictBlocks.Factory.INDUSTRIAL_CONTROL_PANEL,
             CraftDistrictBlocks.Factory.STACKABLE_PARTS_BIN,
-            CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE);
+            CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_PIPE,
+            CraftDistrictBlocks.Factory.HANDWHEEL_VALVE,
+            CraftDistrictBlocks.Factory.PRESSURE_GAUGE,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_PUMP,
+            CraftDistrictBlocks.Factory.AIR_COMPRESSOR,
+            CraftDistrictBlocks.Factory.VERTICAL_TANK,
+            CraftDistrictBlocks.Factory.ELECTRICAL_PANEL);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;
