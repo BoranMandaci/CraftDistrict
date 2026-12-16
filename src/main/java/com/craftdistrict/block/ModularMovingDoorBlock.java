@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** One crafted segment per cell. Open panels have owned parking cells, not entities. */
 public final class ModularMovingDoorBlock extends HorizontalDirectionalBlock {
     public enum Design implements StringRepresentable {
-        INDUSTRIAL, SOLID_GARAGE, WINDOWED_GARAGE;
+        INDUSTRIAL, SOLID_GARAGE, WINDOWED_GARAGE, ROLLER_SHUTTER;
         @Override public String getSerializedName(){return name().toLowerCase(java.util.Locale.ROOT);}
     }
     public enum Role implements StringRepresentable {
@@ -73,6 +73,20 @@ public final class ModularMovingDoorBlock extends HorizontalDirectionalBlock {
     }
 
     private final Design design;
+    private static final VoxelShape[][] SHUTTER_CLOSED = shutterShapes(false);
+    private static final VoxelShape[][] SHUTTER_OPEN = shutterShapes(true);
+
+    private static VoxelShape[][] shutterShapes(boolean open) {
+        VoxelShape[][] result = new VoxelShape[16][];
+        for (int edges = 0; edges < result.length; edges++) {
+            VoxelShape shape = open ? Shapes.empty() : box(0, 0, 13.45, 16, 16, 14.5);
+            if ((edges & LEFT_EDGE) == 0) shape = Shapes.or(shape, box(0, 0, 12.6, 1.1, 16, 15.6));
+            if ((edges & RIGHT_EDGE) == 0) shape = Shapes.or(shape, box(14.9, 0, 12.6, 16, 16, 15.6));
+            if ((edges & TOP_EDGE) == 0) shape = Shapes.or(shape, box(0, 11.8, 10.8, 16, 16, 16));
+            result[edges] = RestaurantKitchenBlock.rotations(shape.optimize());
+        }
+        return result;
+    }
     //? if >=1.21 {
     public static final MapCodec<ModularMovingDoorBlock> CODEC=RecordCodecBuilder.mapCodec(instance->instance.group(
             StringRepresentable.fromEnum(Design::values).fieldOf("design").forGetter((ModularMovingDoorBlock b)->b.design),
@@ -84,9 +98,10 @@ public final class ModularMovingDoorBlock extends HorizontalDirectionalBlock {
         registerDefaultState(defaultBlockState().setValue(FACING,Direction.NORTH).setValue(OPEN,false).setValue(ROLE,Role.ANCHOR)
                 .setValue(LEFT,false).setValue(RIGHT,false).setValue(UP,false).setValue(DOWN,false));
     }
-    public boolean garage(){return design!=Design.INDUSTRIAL;}
+    public boolean garage(){return design==Design.SOLID_GARAGE || design==Design.WINDOWED_GARAGE;}
+    boolean shutter() { return design == Design.ROLLER_SHUTTER; }
     public boolean compatible(BlockState a,BlockState b) {
-        return b.getBlock() instanceof ModularMovingDoorBlock door && door.garage()==garage()
+        return b.getBlock() instanceof ModularMovingDoorBlock door && (door.design == design || garage() && door.garage())
                 && a.getValue(FACING)==b.getValue(FACING);
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){super.createBlockStateDefinition(b);b.add(FACING,OPEN,ROLE,LEFT,RIGHT,UP,DOWN);}
@@ -106,7 +121,7 @@ public final class ModularMovingDoorBlock extends HorizontalDirectionalBlock {
         Direction facing=context.getHorizontalDirection().getOpposite();
         BlockPos behind=context.getClickedPos().relative(context.getClickedFace().getOpposite());
         BlockState neighbor=context.getLevel().getBlockState(behind);
-        if(neighbor.getBlock() instanceof ModularMovingDoorBlock door&&door.garage()==garage()
+        if(neighbor.getBlock() instanceof ModularMovingDoorBlock door&&(door.design == design || garage() && door.garage())
                 && (context.getClickedFace().getAxis()==Direction.Axis.Y
                 || context.getClickedFace().getAxis()!=neighbor.getValue(FACING).getAxis())) facing=neighbor.getValue(FACING);
         return layout(defaultBlockState().setValue(FACING,facing),context.getLevel(),context.getClickedPos());
@@ -141,6 +156,7 @@ public final class ModularMovingDoorBlock extends HorizontalDirectionalBlock {
 
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int facing = RestaurantKitchenBlock.turn(state);
+        if (shutter()) return (state.getValue(OPEN) ? SHUTTER_OPEN : SHUTTER_CLOSED)[edges(state)][facing];
         if (!state.getValue(OPEN)) return CLOSED_SHAPES[edges(state)][facing];
         return switch (state.getValue(ROLE)) {
             case ANCHOR -> OPEN_FRAME_SHAPES[edges(state)][facing];

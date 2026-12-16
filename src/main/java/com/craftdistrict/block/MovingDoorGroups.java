@@ -55,9 +55,11 @@ public final class MovingDoorGroups extends SavedData {
             this.cells=List.copyOf(cells);
             for(Cell c:cells)open.put(c.anchor,c.closed.setValue(ModularMovingDoorBlock.OPEN,true)
                     .setValue(ModularMovingDoorBlock.ROLE,ModularMovingDoorBlock.Role.ANCHOR));
-            for(Cell c:cells)open.put(c.parked,c.closed.setValue(ModularMovingDoorBlock.OPEN,true)
-                    .setValue(ModularMovingDoorBlock.ROLE,open.containsKey(c.parked)
-                            ?ModularMovingDoorBlock.Role.SHARED:ModularMovingDoorBlock.Role.PANEL));
+            if (!((ModularMovingDoorBlock) cells.get(0).closed.getBlock()).shutter()) {
+                for(Cell c:cells)open.put(c.parked,c.closed.setValue(ModularMovingDoorBlock.OPEN,true)
+                        .setValue(ModularMovingDoorBlock.ROLE,open.containsKey(c.parked)
+                                ?ModularMovingDoorBlock.Role.SHARED:ModularMovingDoorBlock.Role.PANEL));
+            }
         }
     }
     private final Set<Group> groups=new LinkedHashSet<>();
@@ -214,10 +216,14 @@ public final class MovingDoorGroups extends SavedData {
                 }
             }
             int width=maxSide-minSide+1;
+            if (door.shutter() && found.size() != width * (maxY - minY + 1)) return fail(player,"door_shutter_rectangle");
             List<Cell> cells=new ArrayList<>();Set<BlockPos> travel=new HashSet<>();
             for(var entry:found.entrySet()) {
                 BlockPos p=entry.getKey(),parked;
-                if(door.garage()) {
+                if(door.shutter()) {
+                    // The curtain rolls into the top casing within the doorway's own footprint.
+                    parked=p;
+                } else if(door.garage()) {
                     int depth=maxY-p.getY()+1;
                     // Start behind the doorway plane, including the uppermost section.
                     // Stored anchor/parking pairs still close older, already-open layouts unchanged.
@@ -315,6 +321,7 @@ public final class MovingDoorGroups extends SavedData {
                 BlockState state=NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),c.getCompound("state"));
                 if(!(state.getBlock() instanceof ModularMovingDoorBlock door)||state.getValue(ModularMovingDoorBlock.OPEN)
                         ||state.getValue(ModularMovingDoorBlock.ROLE)!=ModularMovingDoorBlock.Role.ANCHOR
+                        ||door.shutter()&&!a.equals(p)
                         ||!anchors.add(a)||!parking.add(p)||data.members.containsKey(a)||data.members.containsKey(p)){valid=false;break;}
                 if(first==null){first=state;origin=a;}
                 if(!door.compatible(first,state)||a.distManhattan(origin)>2*SPAN||a.distManhattan(p)>2*SPAN){valid=false;break;}

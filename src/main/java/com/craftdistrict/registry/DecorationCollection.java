@@ -565,6 +565,7 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Doors.INDUSTRIAL_SLIDING,
             CraftDistrictBlocks.Doors.SOLID_GARAGE,
             CraftDistrictBlocks.Doors.WINDOWED_GARAGE,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_ROLLER_SHUTTER,
             CraftDistrictBlocks.Doors.BAR,
             CraftDistrictBlocks.Doors.CLASSIC_WHITE_PANEL,
             CraftDistrictBlocks.Doors.MODERN_INTERIOR,
@@ -744,7 +745,14 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Factory.INDUSTRIAL_PUMP,
             CraftDistrictBlocks.Factory.AIR_COMPRESSOR,
             CraftDistrictBlocks.Factory.VERTICAL_TANK,
-            CraftDistrictBlocks.Factory.ELECTRICAL_PANEL);
+            CraftDistrictBlocks.Factory.ELECTRICAL_PANEL,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_ROLLER_SHUTTER,
+            CraftDistrictBlocks.Factory.PALLET_JACK,
+            CraftDistrictBlocks.Factory.FORKLIFT,
+            CraftDistrictBlocks.Factory.PACKING_STATION,
+            CraftDistrictBlocks.Factory.CONVEYOR_END_STOP,
+            CraftDistrictBlocks.Supermarket.STOCK_PALLET,
+            CraftDistrictBlocks.Supermarket.STOCK_RACK);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

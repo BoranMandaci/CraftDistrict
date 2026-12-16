@@ -168,6 +168,13 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
         return mask;
     }
 
+    boolean hasConveyorEnd(BlockState state, Direction side) {
+        if (design.fence || !side.getAxis().isHorizontal()) return false;
+        int mask = connectionMask(state);
+        return mask == 0 ? state.getValue(FACING).getAxis() == side.getAxis()
+                : Integer.bitCount(mask) == 1 && state.getValue(connection(side.getOpposite()));
+    }
+
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int mask = connectionMask(state);
         if (mask == 0) mask = state.getValue(FACING).getAxis() == Direction.Axis.Z ? 5 : 10;

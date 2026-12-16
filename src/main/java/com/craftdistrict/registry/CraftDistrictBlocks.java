@@ -2,6 +2,7 @@ package com.craftdistrict.registry;
 
 import com.craftdistrict.CraftDistrict;
 import com.craftdistrict.block.FactoryFixtureBlock;
+import com.craftdistrict.block.ConveyorEndStopBlock;
 import com.craftdistrict.block.FactoryLineBlock;
 import com.craftdistrict.block.IndustrialPipeBlock;
 import com.craftdistrict.block.CasinoHangingFixtureBlock;
@@ -387,6 +388,14 @@ public final class CraftDistrictBlocks {
                 fixture("vertical_tank", FactoryFixtureBlock.Design.TANK);
         public static final RegistrySupplier<FactoryFixtureBlock> ELECTRICAL_PANEL =
                 fixture("electrical_panel", FactoryFixtureBlock.Design.ELECTRICAL_PANEL);
+        public static final RegistrySupplier<ModularMovingDoorBlock> INDUSTRIAL_ROLLER_SHUTTER =
+                register("industrial_roller_shutter", () -> new ModularMovingDoorBlock(ModularMovingDoorBlock.Design.ROLLER_SHUTTER,
+                        metal().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<FactoryFixtureBlock> PALLET_JACK = fixture("pallet_jack", FactoryFixtureBlock.Design.PALLET_JACK);
+        public static final RegistrySupplier<FactoryFixtureBlock> FORKLIFT = fixture("forklift", FactoryFixtureBlock.Design.FORKLIFT);
+        public static final RegistrySupplier<FactoryFixtureBlock> PACKING_STATION = fixture("packing_station", FactoryFixtureBlock.Design.PACKING_STATION);
+        public static final RegistrySupplier<ConveyorEndStopBlock> CONVEYOR_END_STOP = register("conveyor_end_stop",
+                () -> new ConveyorEndStopBlock(metal().pushReaction(PushReaction.BLOCK)));
 
         private static RegistrySupplier<FactoryLineBlock> line(String id, FactoryLineBlock.Design design) {
             return register(id, () -> FactoryLineBlock.create(design, metal()));
