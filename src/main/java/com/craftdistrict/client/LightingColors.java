@@ -59,7 +59,8 @@ public final class LightingColors {
                         CraftDistrictBlocks.Hotel.READING_LIGHT.get(), CraftDistrictBlocks.Hotel.SINGLE_BED.get(),
                         CraftDistrictBlocks.Hotel.DOUBLE_BED.get(),
                         CraftDistrictBlocks.Restaurant.TABLECLOTH_MODULAR_TABLE.get(), CraftDistrictBlocks.Game.BOWLING_BALL.get(),
-                        CraftDistrictBlocks.Game.BOWLING_BALL_RETURN.get())).toArray(Block[]::new);
+                        CraftDistrictBlocks.Game.BOWLING_BALL_RETURN.get(),
+                        CraftDistrictBlocks.Factory.METAL_DRUM.get())).toArray(Block[]::new);
         ColorHandlerRegistry.registerBlockColors((state, level, pos, tint) -> color(state, tint,
                 level == null || pos == null || tint < 0 || (tint & 0x1000000) == 0
                         || (tint & 0x4000000) != 0 ? -1 : dye(pos)), tintable);

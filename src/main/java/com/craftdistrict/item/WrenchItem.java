@@ -3,7 +3,7 @@ package com.craftdistrict.item;
 import com.craftdistrict.block.OverbedTableBlock;
 import com.craftdistrict.CraftDistrict;
 import com.craftdistrict.access.AccessControl;
-import com.craftdistrict.block.BowlingBallBlock;
+import com.craftdistrict.block.DyeableDecorationBlock;
 import com.craftdistrict.block.ClassicArcadeBlock;
 import com.craftdistrict.block.ControlledLight;
 import com.craftdistrict.block.DiscoBallBlock;
@@ -84,7 +84,7 @@ public final class WrenchItem extends Item {
         if (access != InteractionResult.PASS) return access;
         if (block instanceof ClassicArcadeBlock) return ArcadeThemeMenu.open(level, pos, player, context.getHand());
         if (block instanceof DiscoBallBlock) return DiscoBallMenu.open(level, pos, player, context.getHand());
-        if (block instanceof BowlingBallBlock) return LightColorMenu.open(state, level, pos, player, context.getHand());
+        if (block instanceof DyeableDecorationBlock) return LightColorMenu.open(state, level, pos, player, context.getHand());
         if (block instanceof RotaryEntranceBlock rotary) {
             var controller = rotary.controllerPos(state, pos);
             if (!player.mayBuild() || player.isSpectator() || !level.hasChunkAt(controller)

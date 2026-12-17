@@ -1,6 +1,6 @@
 package com.craftdistrict.menu;
 
-import com.craftdistrict.block.BowlingBallBlock;
+import com.craftdistrict.block.DyeableDecorationBlock;
 import com.craftdistrict.block.HotelGuestBedBlock;
 import com.craftdistrict.block.TableclothTableBlock;
 import com.craftdistrict.item.WrenchItem;
@@ -82,7 +82,7 @@ public final class LightColorMenu extends AbstractContainerMenu {
     private static String decorationColorPrefix(Block block) {
         if (block instanceof TableclothTableBlock) return "screen.craftdistrict.tablecloth_color.";
         if (block instanceof HotelGuestBedBlock bed && bed.dyeable()) return "screen.craftdistrict.bedding_color.";
-        if (block instanceof BowlingBallBlock) return "screen.craftdistrict.bowling_ball_color.";
+        if (block instanceof DyeableDecorationBlock decoration) return decoration.colorMenuPrefix();
         return null;
     }
 
@@ -208,7 +208,7 @@ public final class LightColorMenu extends AbstractContainerMenu {
             color.set(previous); finish(Feedback.STALE); return;
         }
         if (selected == previous) { complete(player); return; }
-        boolean applied = block instanceof BowlingBallBlock ball ? ball.color(server, pos, player, selected)
+        boolean applied = block instanceof DyeableDecorationBlock decoration ? decoration.color(server, pos, player, selected)
                 : block instanceof HotelGuestBedBlock bed && bed.color(server, pos, player, selected);
         if (!applied) { finish(Feedback.MISSING_DYE); return; }
         color.set(selected); WrenchItem.used(player, wrenchHand, wrench); complete(player);

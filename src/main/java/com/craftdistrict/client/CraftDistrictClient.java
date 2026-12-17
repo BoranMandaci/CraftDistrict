@@ -68,6 +68,7 @@ public final class CraftDistrictClient {
             ColorHandlerRegistry.registerItemColors((stack, tint) -> tint == 0 ? AccessCardScreen.cardColor(AccessCardItem.color(stack)) : -1,
                     CraftDistrictItems.ACCESS_CARD.get());
             RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE.get(),
+                    CraftDistrictBlocks.Factory.MACHINE_SAFETY_GATE.get(),
                     CraftDistrictBlocks.Factory.INDUSTRIAL_ROBOT_ARM.get(),
                     CraftDistrictBlocks.Doors.FIRE_EXIT.get(),
                     CraftDistrictBlocks.Doors.MESH_SECURITY.get(), CraftDistrictBlocks.Doors.KITCHEN_SERVICE.get(),

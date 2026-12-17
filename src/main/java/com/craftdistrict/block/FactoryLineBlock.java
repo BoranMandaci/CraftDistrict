@@ -62,9 +62,18 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
 
     private static BooleanProperty connection(Direction side) { return PipeBlock.PROPERTY_BY_DIRECTION.get(side); }
 
-    private boolean connects(BlockState neighbor) {
+    static boolean isSafetyFence(BlockState state) {
+        return state.getBlock() instanceof FactoryLineBlock other && other.design.fence;
+    }
+
+    private boolean connects(BlockState neighbor, Direction side) {
         // Belt and roller units share the same frame width and transfer height.
-        return neighbor.getBlock() instanceof FactoryLineBlock other && other.design.fence == design.fence;
+        if (neighbor.getBlock() instanceof FactoryLineBlock other) {
+            return other.design.fence == design.fence
+                    && (!(other instanceof SafetyFence) || !neighbor.getValue(SafetyFence.GATE_TOP)
+                    || side.getAxis() == neighbor.getValue(FACING).getAxis());
+        }
+        return design.fence && MachineSafetyGateBlock.connects(neighbor, side);
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -73,14 +82,18 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
         BlockState state = super.getStateForPlacement(context);
         if (design.fence) {
             BlockPos below = pos.below();
-            Direction facing = isFenceSupport(level, below) ? level.getBlockState(below).getValue(FACING)
-                    : state.getValue(FACING).getClockWise();
+            Direction facing = state.getValue(FACING).getClockWise();
+            if (isFenceSupport(level, below)) {
+                BlockState support = level.getBlockState(below);
+                facing = support.getValue(FACING);
+                if (MachineSafetyGateBlock.supportsFence(support)) facing = facing.getClockWise();
+            }
             state = state.setValue(FACING, facing);
         }
         if (!canSurvive(state, level, pos)) return null;
         for (Direction side : SIDES) {
             BlockPos adjacent = pos.relative(side);
-            state = state.setValue(connection(side), level.hasChunkAt(adjacent) && connects(level.getBlockState(adjacent)));
+            state = state.setValue(connection(side), level.hasChunkAt(adjacent) && connects(level.getBlockState(adjacent), side));
         }
         return state;
     }
@@ -91,13 +104,15 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
                 || GymEquipmentBlock.supported(level, below, Direction.UP);
     }
 
-    private boolean isFenceSupport(LevelReader level, BlockPos below) {
-        return design.fence && level.hasChunkAt(below) && level.getBlockState(below).is(this);
+    final boolean isFenceSupport(LevelReader level, BlockPos below) {
+        if (!design.fence || !level.hasChunkAt(below)) return false;
+        BlockState support = level.getBlockState(below);
+        return support.is(this) || MachineSafetyGateBlock.supportsFence(support);
     }
 
     @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                                             BlockPos pos, BlockPos neighborPos) {
-        return side.getAxis().isHorizontal() ? state.setValue(connection(side), connects(neighbor))
+        return side.getAxis().isHorizontal() ? state.setValue(connection(side), connects(neighbor, side))
                 : super.updateShape(state, side, neighbor, level, pos, neighborPos);
     }
 
@@ -190,17 +205,22 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
     private static final class SafetyFence extends FactoryLineBlock {
         private static final BooleanProperty ABOVE = connection(Direction.UP);
         private static final BooleanProperty BELOW = connection(Direction.DOWN);
+        private static final BooleanProperty GATE_TOP = BooleanProperty.create("gate_top");
         private static final VoxelShape[] FLOOR_SHAPES = fenceShapes(true);
         private static final VoxelShape[] STACKED_SHAPES = fenceShapes(false);
+        private static final VoxelShape[] GATE_TOP_SHAPES = RestaurantKitchenBlock.rotations(Shapes.or(
+                box(0, 0, 7.27, 1.44, 16, 8.73), box(14.56, 0, 7.27, 16, 16, 8.73),
+                box(1.44, 0, 7.60, 14.56, 16, 8.40)));
 
         private SafetyFence(Properties properties) {
             super(Design.FENCE, properties);
-            registerDefaultState(defaultBlockState().setValue(ABOVE, false).setValue(BELOW, false));
+            registerDefaultState(defaultBlockState().setValue(ABOVE, false).setValue(BELOW, false)
+                    .setValue(GATE_TOP, false));
         }
 
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             super.createBlockStateDefinition(builder);
-            builder.add(ABOVE, BELOW);
+            builder.add(ABOVE, BELOW, GATE_TOP);
         }
 
         @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -209,16 +229,24 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
             BlockPos pos = context.getClickedPos();
             var level = context.getLevel();
             return state.setValue(ABOVE, level.hasChunkAt(pos.above()) && level.getBlockState(pos.above()).is(this))
-                    .setValue(BELOW, level.hasChunkAt(pos.below()) && level.getBlockState(pos.below()).is(this));
+                    .setValue(BELOW, isFenceSupport(level, pos.below()))
+                    .setValue(GATE_TOP, level.hasChunkAt(pos.below())
+                            && MachineSafetyGateBlock.supportsFence(level.getBlockState(pos.below())));
         }
 
         @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                                                 BlockPos pos, BlockPos neighborPos) {
-            return side.getAxis().isVertical() ? state.setValue(connection(side), neighbor.is(this))
+            if (side == Direction.DOWN) {
+                boolean overGate = MachineSafetyGateBlock.supportsFence(neighbor);
+                BlockState updated = state.setValue(BELOW, neighbor.is(this) || overGate).setValue(GATE_TOP, overGate);
+                return overGate ? updated.setValue(FACING, neighbor.getValue(FACING).getClockWise()) : updated;
+            }
+            return side == Direction.UP ? state.setValue(ABOVE, neighbor.is(this))
                     : super.updateShape(state, side, neighbor, level, pos, neighborPos);
         }
 
         @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            if (state.getValue(GATE_TOP)) return GATE_TOP_SHAPES[state.getValue(FACING).getAxis() == Direction.Axis.X ? 0 : 1];
             int mask = connectionMask(state);
             if (mask == 0 && state.getValue(FACING).getAxis() == Direction.Axis.X) mask = 16;
             return (state.getValue(BELOW) ? STACKED_SHAPES : FLOOR_SHAPES)[mask];

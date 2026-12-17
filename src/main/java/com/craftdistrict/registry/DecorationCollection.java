@@ -752,7 +752,11 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Factory.PACKING_STATION,
             CraftDistrictBlocks.Factory.CONVEYOR_END_STOP,
             CraftDistrictBlocks.Supermarket.STOCK_PALLET,
-            CraftDistrictBlocks.Supermarket.STOCK_RACK);
+            CraftDistrictBlocks.Supermarket.STOCK_RACK,
+            CraftDistrictBlocks.Factory.MACHINE_SAFETY_GATE,
+            CraftDistrictBlocks.Factory.INDUSTRIAL_MAINTENANCE_BENCH,
+            CraftDistrictBlocks.Factory.METAL_DRUM,
+            CraftDistrictBlocks.Factory.TOOL_CABINET);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

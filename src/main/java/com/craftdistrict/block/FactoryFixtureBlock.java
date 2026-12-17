@@ -67,7 +67,9 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
         PALLET_JACK(Shapes.or(box(4.1, .2, 4.15, 11.9, 5.2, 12.1), box(6.1, 5.2, 9, 9.9, 14, 14.2))),
         FORKLIFT(Shapes.or(box(.85, 0, 1, 15.15, 7.7, 15.45), box(1.15, 7.7, 2, 14.85, 16, 13.6))),
         PACKING_STATION(Shapes.or(box(.8, 11.35, 2, 16, 13.2, 14.6), box(1.6, 0, 2.75, 3.05, 11.35, 4.2),
-                box(1.6, 0, 12.15, 3.05, 11.35, 13.6)));
+                box(1.6, 0, 12.15, 3.05, 11.35, 13.6))),
+        MAINTENANCE_BENCH(box(.75, 0, 1.75, 16, 16, 14.25)),
+        TOOL_CABINET(box(.55, 0, 2.15, 16, 16, 13.80));
 
         private final VoxelShape[][] sections;
         Design(VoxelShape... shapes) {
@@ -88,7 +90,7 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
     public static FactoryFixtureBlock create(Design design, Properties properties) {
         return switch (design) {
             case BIN -> new PartsBin(properties);
-            case PRESS, ROBOT, CONSOLE, ELECTRICAL_PANEL -> new Expanded(design, properties);
+            case PRESS, ROBOT, CONSOLE, ELECTRICAL_PANEL, MAINTENANCE_BENCH, TOOL_CABINET -> new Expanded(design, properties);
             case PALLET_JACK -> new Shipping(design, properties);
             case PACKING_STATION -> new TallPackingStation(properties);
             case FORKLIFT -> new ExtendedForklift(properties);
@@ -146,6 +148,11 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
         return getShape(state, level, pos, context);
     }
 
+    @Override public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        VoxelShape shape = super.getBlockSupportShape(state, level, pos);
+        return design == Design.TOOL_CABINET ? DecorationSupport.withTop(shape) : shape;
+    }
+
     private static final class PartsBin extends FactoryFixtureBlock {
         private static final BooleanProperty STACKED = BooleanProperty.create("stacked");
         private static final VoxelShape[] STACKING_SHAPES = RestaurantKitchenBlock.rotations(Shapes.or(
@@ -192,6 +199,9 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
         private static final BlockPos[] FORKS = {BlockPos.ZERO, new BlockPos(0, 0, -1)};
         private static final BlockPos[] LIFT = {BlockPos.ZERO, new BlockPos(0, 0, -1), new BlockPos(0, 1, 0)};
         private static final BlockPos[] WORKTOP = {BlockPos.ZERO, new BlockPos(1, 0, 0)};
+        private static final BlockPos[] MAINTENANCE_CELLS = {
+                BlockPos.ZERO, new BlockPos(1, 0, 0), new BlockPos(0, 1, 0), new BlockPos(1, 1, 0)};
+        private static final BlockPos[] CABINET_CELLS = {BlockPos.ZERO, new BlockPos(1, 0, 0)};
 
         private static final VoxelShape[][] PRESS = sectionShapes(PRESS_CELLS, Shapes.or(
                 box(3.8, 0, 3.8, 28.2, 2.8, 28.2),
@@ -233,6 +243,17 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
                 box(1.6, 0, 12.15, 3.05, 11.35, 13.6), box(28.95, 0, 2.75, 30.4, 11.35, 4.2),
                 box(28.95, 0, 12.15, 30.4, 11.35, 13.6), box(2, 3.05, 3.7, 30, 4.15, 12.9),
                 box(3.1, 13.2, 6.3, 10.45, 15.9, 12.5), box(19, 13.2, 4.2, 29.8, 16, 12.7)));
+        private static final VoxelShape[][] MAINTENANCE_BENCH = sectionShapes(MAINTENANCE_CELLS, Shapes.or(
+                box(.75, 14.55, 1.75, 31.25, 16, 14.25),
+                box(1.5, 0, 2.65, 3.40, 14.55, 4.60), box(28.60, 0, 2.65, 30.5, 14.55, 4.60),
+                box(1.5, 0, 12.05, 3.40, 26.5, 14), box(28.6, 0, 12.05, 30.5, 26.5, 14),
+                box(3.35, 4.4, 6.20, 28.65, 5.45, 13.20), box(2.8, 17.35, 11.28, 29.20, 26.2, 14),
+                box(4.1, 16, 2.75, 11.2, 20.15, 8.42), box(13.1, 16, 5.18, 19.96, 17.53, 9.44),
+                box(20.40, 16, 5.89, 27.68, 16.76, 10.74), box(9.79, 16, 9.57, 13.48, 18.12, 10.92)));
+        private static final VoxelShape[][] TOOL_CABINET = sectionShapes(CABINET_CELLS, Shapes.or(
+                box(.55, 14.20, 2.15, 31.45, 16, 13.80), box(1.73, 2.95, 2.52, 30.95, 14.20, 13.44),
+                box(1.22, 0, 3.12, 5.55, 2.95, 12.91), box(26.45, 0, 3.12, 30.78, 2.95, 12.91),
+                box(.05, 11.96, 3.19, 1.76, 13.38, 12.23)));
 
         private final BlockPos[] cells;
         private final VoxelShape[][] shapes;
@@ -245,6 +266,8 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
                 case PALLET_JACK -> FORKS;
                 case FORKLIFT -> LIFT;
                 case PACKING_STATION -> WORKTOP;
+                case MAINTENANCE_BENCH -> MAINTENANCE_CELLS;
+                case TOOL_CABINET -> CABINET_CELLS;
                 default -> VERTICAL;
             };
             shapes = switch (design) {
@@ -254,6 +277,8 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
                 case PALLET_JACK -> PALLET_JACK;
                 case FORKLIFT -> FORKLIFT;
                 case PACKING_STATION -> PACKING_STATION;
+                case MAINTENANCE_BENCH -> MAINTENANCE_BENCH;
+                case TOOL_CABINET -> TOOL_CABINET;
                 default -> CONSOLE;
             };
         }
@@ -321,7 +346,8 @@ public class FactoryFixtureBlock extends MultiBlockDecorationBlock {
 
         @Override public BlockState mirror(BlockState state, Mirror mirror) {
             BlockState mirrored = super.mirror(state, mirror);
-            return cells == PRESS_CELLS && expanded(state) && mirror != Mirror.NONE
+            return (cells == PRESS_CELLS || cells == MAINTENANCE_CELLS || cells == CABINET_CELLS)
+                    && expanded(state) && mirror != Mirror.NONE
                     ? stateForPart(mirrored, partIndex(state) ^ 1) : mirrored;
         }
 

@@ -3,11 +3,15 @@
     {
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_center"
+      },
+      "when": {
+        "gate_top": "false"
       }
     },
     {
       "when": {
-        "down": "false"
+        "down": "false",
+        "gate_top": "false"
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_center_base"
@@ -15,7 +19,8 @@
     },
     {
       "when": {
-        "up": "false"
+        "up": "false",
+        "gate_top": "false"
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_center_top"
@@ -23,7 +28,8 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "gate_top": "false"
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_arm"
@@ -36,14 +42,16 @@
             "north": "false",
             "east": "false",
             "south": "true",
-            "west": "false"
+            "west": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
             "east": "false",
             "south": "false",
             "west": "false",
-            "facing": "north|south"
+            "facing": "north|south",
+            "gate_top": "false"
           }
         ]
       },
@@ -59,7 +67,8 @@
             "east": "false",
             "south": "true",
             "west": "false",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -67,7 +76,8 @@
             "south": "false",
             "west": "false",
             "facing": "north|south",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -83,7 +93,8 @@
             "east": "false",
             "south": "true",
             "west": "false",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -91,7 +102,8 @@
             "south": "false",
             "west": "false",
             "facing": "north|south",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -101,7 +113,8 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "gate_top": "false"
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_arm",
@@ -115,14 +128,16 @@
             "north": "false",
             "east": "false",
             "south": "false",
-            "west": "true"
+            "west": "true",
+            "gate_top": "false"
           },
           {
             "north": "false",
             "east": "false",
             "south": "false",
             "west": "false",
-            "facing": "east|west"
+            "facing": "east|west",
+            "gate_top": "false"
           }
         ]
       },
@@ -139,7 +154,8 @@
             "east": "false",
             "south": "false",
             "west": "true",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -147,7 +163,8 @@
             "south": "false",
             "west": "false",
             "facing": "east|west",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -164,7 +181,8 @@
             "east": "false",
             "south": "false",
             "west": "true",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -172,7 +190,8 @@
             "south": "false",
             "west": "false",
             "facing": "east|west",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -183,7 +202,8 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "gate_top": "false"
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_arm",
@@ -197,14 +217,16 @@
             "north": "true",
             "east": "false",
             "south": "false",
-            "west": "false"
+            "west": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
             "east": "false",
             "south": "false",
             "west": "false",
-            "facing": "north|south"
+            "facing": "north|south",
+            "gate_top": "false"
           }
         ]
       },
@@ -221,7 +243,8 @@
             "east": "false",
             "south": "false",
             "west": "false",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -229,7 +252,8 @@
             "south": "false",
             "west": "false",
             "facing": "north|south",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -246,7 +270,8 @@
             "east": "false",
             "south": "false",
             "west": "false",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -254,7 +279,8 @@
             "south": "false",
             "west": "false",
             "facing": "north|south",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -265,7 +291,8 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "gate_top": "false"
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_arm",
@@ -279,14 +306,16 @@
             "north": "false",
             "east": "true",
             "south": "false",
-            "west": "false"
+            "west": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
             "east": "false",
             "south": "false",
             "west": "false",
-            "facing": "east|west"
+            "facing": "east|west",
+            "gate_top": "false"
           }
         ]
       },
@@ -303,7 +332,8 @@
             "east": "true",
             "south": "false",
             "west": "false",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -311,7 +341,8 @@
             "south": "false",
             "west": "false",
             "facing": "east|west",
-            "down": "false"
+            "down": "false",
+            "gate_top": "false"
           }
         ]
       },
@@ -328,7 +359,8 @@
             "east": "true",
             "south": "false",
             "west": "false",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           },
           {
             "north": "false",
@@ -336,13 +368,33 @@
             "south": "false",
             "west": "false",
             "facing": "east|west",
-            "up": "false"
+            "up": "false",
+            "gate_top": "false"
           }
         ]
       },
       "apply": {
         "model": "craftdistrict:block/factory/machine_safety_fence_end_top",
         "y": 270
+      }
+    },
+    {
+      "when": {
+        "gate_top": "true",
+        "facing": "east|west"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/machine_safety_fence_gate_top"
+      }
+    },
+    {
+      "when": {
+        "gate_top": "true",
+        "facing": "north|south"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/machine_safety_fence_gate_top",
+        "y": 90
       }
     }
   ]

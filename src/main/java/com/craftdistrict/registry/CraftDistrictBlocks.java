@@ -118,6 +118,8 @@ import com.craftdistrict.block.GameFixtureBlock;
 import com.craftdistrict.block.GameTableBlock;
 import com.craftdistrict.block.BilliardCueRackBlock;
 import com.craftdistrict.block.BowlingBallBlock;
+import com.craftdistrict.block.MachineSafetyGateBlock;
+import com.craftdistrict.block.MetalDrumBlock;
 import com.craftdistrict.block.BowlingBallReturnBlock;
 import com.craftdistrict.block.BowlingPinsBlock;
 import com.craftdistrict.block.BowlingSurfaceBlock;
@@ -396,6 +398,14 @@ public final class CraftDistrictBlocks {
         public static final RegistrySupplier<FactoryFixtureBlock> PACKING_STATION = fixture("packing_station", FactoryFixtureBlock.Design.PACKING_STATION);
         public static final RegistrySupplier<ConveyorEndStopBlock> CONVEYOR_END_STOP = register("conveyor_end_stop",
                 () -> new ConveyorEndStopBlock(metal().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<MachineSafetyGateBlock> MACHINE_SAFETY_GATE = register("machine_safety_gate",
+                () -> new MachineSafetyGateBlock(metal().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<FactoryFixtureBlock> INDUSTRIAL_MAINTENANCE_BENCH =
+                fixture("industrial_maintenance_bench", FactoryFixtureBlock.Design.MAINTENANCE_BENCH);
+        public static final RegistrySupplier<MetalDrumBlock> METAL_DRUM = register("metal_drum",
+                () -> new MetalDrumBlock(metal().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<FactoryFixtureBlock> TOOL_CABINET =
+                fixture("tool_cabinet", FactoryFixtureBlock.Design.TOOL_CABINET);
 
         private static RegistrySupplier<FactoryLineBlock> line(String id, FactoryLineBlock.Design design) {
             return register(id, () -> FactoryLineBlock.create(design, metal()));
