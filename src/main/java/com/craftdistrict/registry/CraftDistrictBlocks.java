@@ -3,6 +3,7 @@ package com.craftdistrict.registry;
 import com.craftdistrict.CraftDistrict;
 import com.craftdistrict.block.FactoryFixtureBlock;
 import com.craftdistrict.block.ConveyorEndStopBlock;
+import com.craftdistrict.block.DoorbellBlock;
 import com.craftdistrict.block.FactoryLineBlock;
 import com.craftdistrict.block.IndustrialPipeBlock;
 import com.craftdistrict.block.CasinoHangingFixtureBlock;
@@ -43,6 +44,10 @@ import com.craftdistrict.block.StudentDeskBlock;
 import com.craftdistrict.block.NestingShoppingCartBlock;
 import com.craftdistrict.block.FastFoodMenuScreenBlock;
 import com.craftdistrict.block.MicroscopeBlock;
+import com.craftdistrict.block.HospitalLabCountertopBlock;
+import com.craftdistrict.block.HospitalAutopsyTableBlock;
+import com.craftdistrict.block.HospitalSampleRefrigeratorBlock;
+import com.craftdistrict.block.MorgueDrawerBlock;
 import com.craftdistrict.block.EmergencyMedicalRackBlock;
 import com.craftdistrict.block.StockRackBlock;
 import com.craftdistrict.block.TableclothTableBlock;
@@ -443,6 +448,9 @@ public final class CraftDistrictBlocks {
         public static final RegistrySupplier<CollectionDoorBlock> CLASSIC_WHITE_PANEL = door("classic_white_panel_door", CollectionDoorBlock.Design.CLASSIC_WHITE_PANEL);
         public static final RegistrySupplier<CollectionDoorBlock> MODERN_INTERIOR = door("modern_interior_door", CollectionDoorBlock.Design.MODERN_INTERIOR);
         public static final RegistrySupplier<CollectionDoorBlock> CRAFTSMAN_FRONT = door("craftsman_front_door", CollectionDoorBlock.Design.CRAFTSMAN_FRONT);
+        public static final RegistrySupplier<DoorbellBlock> DOORBELL = register("doorbell",
+                () -> new DoorbellBlock(BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.METAL)
+                        .noOcclusion().noCollission()));
         public static final RegistrySupplier<CollectionDoorBlock> COTTAGE = door("cottage_door", CollectionDoorBlock.Design.COTTAGE);
         public static final RegistrySupplier<CollectionDoorBlock> FRENCH_GLASS = door("french_glass_door", CollectionDoorBlock.Design.FRENCH_GLASS);
         public static final RegistrySupplier<RotaryEntranceBlock> GLASS_REVOLVING = register("glass_revolving_door",
@@ -1168,6 +1176,16 @@ public final class CraftDistrictBlocks {
     public static final class Hospital {
         public static final RegistrySupplier<MicroscopeBlock> MICROSCOPE = register("microscope",
                 () -> new MicroscopeBlock(metalProperties()));
+        public static final RegistrySupplier<MorgueDrawerBlock> MORGUE_DRAWER = register("morgue_drawer",
+                () -> new MorgueDrawerBlock(metalProperties()));
+        public static final RegistrySupplier<HospitalAutopsyTableBlock> AUTOPSY_TABLE = register("autopsy_table",
+                () -> new HospitalAutopsyTableBlock(metalProperties()));
+        public static final RegistrySupplier<HospitalLabCountertopBlock> BENCHTOP_CENTRIFUGE = register("benchtop_centrifuge",
+                () -> new HospitalLabCountertopBlock(HospitalLabCountertopBlock.Design.CENTRIFUGE, metalProperties()));
+        public static final RegistrySupplier<HospitalLabCountertopBlock> SAMPLE_TUBE_RACK = register("sample_tube_rack",
+                () -> new HospitalLabCountertopBlock(HospitalLabCountertopBlock.Design.TUBE_RACK, metalProperties()));
+        public static final RegistrySupplier<HospitalSampleRefrigeratorBlock> SAMPLE_REFRIGERATOR = register("sample_refrigerator",
+                () -> new HospitalSampleRefrigeratorBlock(metalProperties()));
         public static final RegistrySupplier<HospitalBedBlock> BED = register("hospital_bed",
                 () -> new HospitalBedBlock(metalProperties()));
         public static final RegistrySupplier<HospitalEquipmentBlock> PATIENT_MONITOR = register("patient_monitor",

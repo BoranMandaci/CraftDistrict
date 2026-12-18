@@ -356,7 +356,6 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Hospital.EXAMINATION_TABLE,
             CraftDistrictBlocks.Hospital.DENTAL_CHAIR,
             CraftDistrictBlocks.Hospital.INSTRUMENT_TROLLEY,
-            CraftDistrictBlocks.Hospital.MICROSCOPE,
             CraftDistrictBlocks.Hospital.SUPPLY_CABINET,
             // Monitoring, patient transport and emergency equipment.
             CraftDistrictBlocks.Hospital.PATIENT_MONITOR,
@@ -386,6 +385,13 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Hospital.RADIOLOGY_CONSOLE,
             CraftDistrictBlocks.Hospital.LEAD_APRON_RACK,
             CraftDistrictBlocks.Hospital.IMAGING_DISPLAY,
+            // Morgue and clinical laboratory.
+            CraftDistrictBlocks.Hospital.MORGUE_DRAWER,
+            CraftDistrictBlocks.Hospital.AUTOPSY_TABLE,
+            CraftDistrictBlocks.Hospital.MICROSCOPE,
+            CraftDistrictBlocks.Hospital.BENCHTOP_CENTRIFUGE,
+            CraftDistrictBlocks.Hospital.SAMPLE_TUBE_RACK,
+            CraftDistrictBlocks.Hospital.SAMPLE_REFRIGERATOR,
             // Hygiene, wall utilities and safety accessories.
             CraftDistrictBlocks.Hospital.HANDWASH_STATION,
             CraftDistrictBlocks.Hospital.SANITIZER_DISPENSER,
@@ -570,6 +576,7 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Doors.CLASSIC_WHITE_PANEL,
             CraftDistrictBlocks.Doors.MODERN_INTERIOR,
             CraftDistrictBlocks.Doors.CRAFTSMAN_FRONT,
+            CraftDistrictBlocks.Doors.DOORBELL,
             CraftDistrictBlocks.Doors.COTTAGE,
             CraftDistrictBlocks.Doors.FRENCH_GLASS,
             CraftDistrictBlocks.School.CLASSROOM_DOOR,
