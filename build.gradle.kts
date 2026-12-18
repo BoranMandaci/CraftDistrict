@@ -2,9 +2,12 @@ import groovy.json.JsonOutput
 import groovy.json.JsonGenerator
 import groovy.json.JsonSlurper
 import java.io.FilterReader
+import java.io.File
 import java.io.Reader
 import java.io.StringReader
 import java.math.BigDecimal
+import java.security.MessageDigest
+import java.util.zip.Deflater
 
 object DistributionJson {
     val writer: JsonGenerator = JsonGenerator.Options().disableUnicodeEscaping().build()
@@ -34,6 +37,98 @@ object DistributionJson {
             value.map { modelFloat(it as Number) }
         } else value.map { model(it, key) }
         else -> value
+    }
+}
+
+/** Share identical texture bindings in production models while keeping source models editable. */
+object DistributionMaterials {
+    private const val DIRECTORY = "block/shared_materials"
+    private const val ID_PREFIX = "craftdistrict:$DIRECTORY/"
+    private const val VANILLA_PARENT = "minecraft:block/block"
+    private const val MIN_SAVING = 128
+    private data class Candidate(val file: File, val text: String, val model: Map<String, Any?>)
+
+    private fun compressedSize(text: String): Int {
+        val deflater = Deflater(Deflater.BEST_COMPRESSION, true)
+        try {
+            deflater.setInput(text.toByteArray(Charsets.UTF_8))
+            deflater.finish()
+            val buffer = ByteArray(8192)
+            var size = 0
+            while (!deflater.finished()) size += deflater.deflate(buffer)
+            return size
+        } finally {
+            deflater.end()
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    fun share(models: File, originals: File): IntArray {
+        val directory = models.resolve(DIRECTORY).canonicalFile
+        require(directory.toPath().startsWith(models.canonicalFile.toPath()) && !originals.resolve(DIRECTORY).exists())
+        // A previous incremental copy may still have production-only parents. Clear only
+        // the generated files and reconstruct those children from their editable originals.
+        directory.listFiles()?.forEach { file ->
+            require(file.isFile && file.name.matches(Regex("[0-9a-f]{16}\\.json")))
+            check(file.delete())
+        }
+        val writer = DistributionJson.writer
+        val parser = JsonSlurper()
+        val candidates = mutableListOf<Candidate>()
+        models.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { file ->
+            var text = file.readText(Charsets.UTF_8)
+            var model = parser.parseText(text) as Map<String, Any?>
+            if ((model["parent"] as? String)?.startsWith(ID_PREFIX) == true) {
+                val original = originals.resolve(file.relativeTo(models).path)
+                if (!original.isFile) {
+                    check(file.delete())
+                    return@forEach
+                }
+                text = writer.toJson(DistributionJson.model(parser.parse(original)))
+                file.writeText(text, Charsets.UTF_8)
+                model = parser.parseText(text) as Map<String, Any?>
+            }
+            if (model["parent"] == VANILLA_PARENT && !model.containsKey("loader")
+                && (model["elements"] as? List<*>)?.isNotEmpty() == true
+                && ((model["textures"] as? Map<*, *>)?.size ?: 0) >= 2) {
+                candidates.add(Candidate(file, text, model))
+            }
+        }
+        var parents = 0
+        var children = 0
+        var bindings = 0
+        val groups = candidates.groupBy {
+            writer.toJson((it.model.getValue("textures") as Map<String, Any?>).toSortedMap())
+        }
+        for ((signature, group) in groups) {
+            if (group.size < 4) continue
+            val digest = MessageDigest.getInstance("SHA-256").digest(signature.toByteArray(Charsets.UTF_8))
+            val name = digest.take(8).joinToString("") { "%02x".format(it.toInt() and 255) }
+            val id = ID_PREFIX + name
+            val textureMap = parser.parseText(signature)
+            val parent = writer.toJson(mapOf("parent" to VANILLA_PARENT, "textures" to textureMap))
+            val rewritten = group.map { candidate ->
+                val model = candidate.model.toMutableMap().apply {
+                    this["parent"] = id
+                    remove("textures")
+                }
+                writer.toJson(model)
+            }
+            // Estimate the final level-nine ZIP saving, including both directory headers.
+            val path = "assets/craftdistrict/models/$DIRECTORY/$name.json"
+            val addedEntry = compressedSize(parent) + 76 + 2 * path.toByteArray(Charsets.UTF_8).size + 64
+            val saved = group.indices.sumOf { compressedSize(group[it].text) - compressedSize(rewritten[it]) } - addedEntry
+            if (saved < MIN_SAVING) continue
+            directory.mkdirs()
+            val output = directory.resolve("$name.json")
+            require(!output.exists())
+            output.writeText(parent, Charsets.UTF_8)
+            group.indices.forEach { group[it].file.writeText(rewritten[it], Charsets.UTF_8) }
+            parents++
+            children += group.size
+            bindings += (group.size - 1) * (textureMap as Map<*, *>).size
+        }
+        return intArrayOf(parents, children, bindings)
     }
 }
 
@@ -155,6 +250,7 @@ tasks.processResources {
     inputs.property("resource_pack_format", resourcePackFormat)
     inputs.property("mixin_java_version", "JAVA_$javaVersion")
     inputs.property("distribution_json_format", "minecraft-float32-utf8")
+    inputs.property("shared_model_materials", 1)
     inputs.property("lighting_effect_resources", 3)
     filesMatching("pack.mcmeta") {
         expand("resource_pack_format" to resourcePackFormat)
@@ -183,6 +279,9 @@ tasks.processResources {
                 && !rootProject.file("src/main/resources/assets/craftdistrict/" + path).exists())
             if (generated.exists()) check(generated.deleteRecursively())
         }
+        val shared = DistributionMaterials.share(assets.resolve("models"),
+            rootProject.file("src/main/resources/assets/craftdistrict/models"))
+        logger.lifecycle("Shared textures: ${shared[1]} models, ${shared[0]} parents, ${shared[2]} fewer texture bindings")
     }
     if (minecraftVersion == "1.21.1") {
         eachFile {

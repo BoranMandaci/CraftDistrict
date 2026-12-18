@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -32,6 +33,15 @@ import static net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION;
 public final class IndustrialPipeBlock extends Block {
     private static final Direction[] SIDES = Direction.values();
     private static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
+    private static final BooleanProperty[] PORT_PROPERTIES = new BooleanProperty[SIDES.length];
+    private static final int[] AXIS_PORTS = new int[Direction.Axis.values().length];
+    static {
+        for (Direction side : SIDES) PORT_PROPERTIES[side.ordinal()] = PROPERTY_BY_DIRECTION.get(side);
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            Direction side = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
+            AXIS_PORTS[axis.ordinal()] = 1 << side.ordinal() | 1 << side.getOpposite().ordinal();
+        }
+    }
     private static final VoxelShape[][] SHAPES = buildShapes();
 
     public IndustrialPipeBlock(Properties properties) {
@@ -89,14 +99,13 @@ public final class IndustrialPipeBlock extends Block {
     }
 
     private static int ports(Direction.Axis axis) {
-        Direction side = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
-        return 1 << side.ordinal() | 1 << side.getOpposite().ordinal();
+        return AXIS_PORTS[axis.ordinal()];
     }
 
     private static int pipePorts(BlockState state) {
         int mask = 0;
-        for (Direction side : SIDES) {
-            if (state.getValue(PROPERTY_BY_DIRECTION.get(side))) mask |= 1 << side.ordinal();
+        for (int i = 0; i < PORT_PROPERTIES.length; i++) {
+            if (state.getValue(PORT_PROPERTIES[i])) mask |= 1 << i;
         }
         if (mask == 0) {
             return ports(state.getValue(AXIS));
@@ -147,15 +156,20 @@ public final class IndustrialPipeBlock extends Block {
         PipeMount[] mounts = PipeMount.values();
         VoxelShape[] bracketShapes = new VoxelShape[mounts.length];
         for (PipeMount mount : mounts) bracketShapes[mount.ordinal()] = mount.shape(null, null);
-        VoxelShape[][] shapes = new VoxelShape[1 << SIDES.length][mounts.length];
+        VoxelShape[][] shapes = new VoxelShape[1 << SIDES.length][];
         for (int mask = 0; mask < shapes.length; mask++) {
+            // Isolated sections and one-neighbor ends resolve to two ports in pipePorts.
+            if (Integer.bitCount(mask) < 2) continue;
+            shapes[mask] = new VoxelShape[mounts.length];
             VoxelShape shape = box(5.7, 5.7, 5.7, 10.3, 10.3, 10.3);
             for (Direction side : SIDES) {
                 if ((mask & (1 << side.ordinal())) != 0) shape = Shapes.or(shape, arms[side.ordinal()]);
             }
+            VoxelShape unmounted = shape.optimize();
             for (PipeMount mount : mounts) {
                 int index = mount.ordinal();
-                shapes[mask][index] = Shapes.or(shape, bracketShapes[index]).optimize();
+                VoxelShape bracket = bracketShapes[index];
+                shapes[mask][index] = bracket.isEmpty() ? unmounted : Shapes.or(shape, bracket).optimize();
             }
         }
         return shapes;
@@ -211,7 +225,11 @@ public final class IndustrialPipeBlock extends Block {
         static VoxelShape[] mountShapes(Direction.Axis axis, VoxelShape base, Direction fittingFront) {
             PipeMount[] mounts = PipeMount.values();
             VoxelShape[] shapes = new VoxelShape[mounts.length];
-            for (PipeMount mount : mounts) shapes[mount.ordinal()] = Shapes.or(base, mount.shape(axis, fittingFront)).optimize();
+            VoxelShape unmounted = base.optimize();
+            for (PipeMount mount : mounts) {
+                VoxelShape bracket = mount.shape(axis, fittingFront);
+                shapes[mount.ordinal()] = bracket.isEmpty() ? unmounted : Shapes.or(base, bracket).optimize();
+            }
             return shapes;
         }
 
@@ -297,9 +315,12 @@ public final class IndustrialPipeBlock extends Block {
             VoxelShape crossTube = RestaurantKitchenBlock.rotations(Fitting.HORIZONTAL_TUBE)[1];
             for (int turn = 0; turn < 4; turn++) {
                 Direction face = Direction.from2DDataValue((turn + 2) & 3);
-                shapes[Direction.Axis.X.ordinal()][turn] = mountShapes(Direction.Axis.X, Shapes.or(Fitting.HORIZONTAL_TUBE, HORIZONTAL_GAUGE[turn]), null);
+                // Horizontal gauges normalize parallel facings before selecting a cached shape.
+                if (face.getAxis() != Direction.Axis.X)
+                    shapes[Direction.Axis.X.ordinal()][turn] = mountShapes(Direction.Axis.X, Shapes.or(Fitting.HORIZONTAL_TUBE, HORIZONTAL_GAUGE[turn]), null);
                 shapes[Direction.Axis.Y.ordinal()][turn] = mountShapes(Direction.Axis.Y, Shapes.or(Fitting.VERTICAL_TUBE, VERTICAL_GAUGE[turn]), face);
-                shapes[Direction.Axis.Z.ordinal()][turn] = mountShapes(Direction.Axis.Z, Shapes.or(crossTube, HORIZONTAL_GAUGE[turn]), null);
+                if (face.getAxis() != Direction.Axis.Z)
+                    shapes[Direction.Axis.Z.ordinal()][turn] = mountShapes(Direction.Axis.Z, Shapes.or(crossTube, HORIZONTAL_GAUGE[turn]), null);
             }
             return shapes;
         }

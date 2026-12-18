@@ -28,6 +28,9 @@ import java.util.Locale;
 /** Four immediate connections with baked straight, curved and junction models. */
 public class FactoryLineBlock extends RotatableDecorationBlock {
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+    private static final BooleanProperty[] CONNECTIONS = {
+            connection(Direction.NORTH), connection(Direction.EAST), connection(Direction.SOUTH), connection(Direction.WEST)
+    };
     private static final double CONVEYOR_BED_BOTTOM = 10.35;
     private static final double CONVEYOR_TOP = 14;
 
@@ -178,7 +181,7 @@ public class FactoryLineBlock extends RotatableDecorationBlock {
     private static int connectionMask(BlockState state) {
         int mask = 0;
         for (int i = 0; i < SIDES.length; i++) {
-            if (state.getValue(connection(SIDES[i]))) mask |= 1 << i;
+            if (state.getValue(CONNECTIONS[i])) mask |= 1 << i;
         }
         return mask;
     }

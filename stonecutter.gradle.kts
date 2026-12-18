@@ -20,23 +20,57 @@ stonecutter active "1.21.1" /* [SC] DO NOT EDIT */
 
 abstract class ReleaseWorkers @Inject constructor(val executor: WorkerExecutor)
 
+private class ReleaseZipOutputStream(file: java.io.File) : ZipOutputStream(file) {
+    fun compressionStrategy(strategy: Int) { def.setStrategy(strategy) }
+}
+
+/** Pick the smaller of the two lossless DEFLATE strategies for JSON entries. */
+private class JsonCompression : AutoCloseable {
+    private val normal = Deflater(Deflater.BEST_COMPRESSION, true)
+    private val filtered = Deflater(Deflater.BEST_COMPRESSION, true).apply { setStrategy(Deflater.FILTERED) }
+    private val buffer = ByteArray(8192)
+
+    private fun size(deflater: Deflater, data: ByteArray): Int {
+        deflater.reset()
+        deflater.setInput(data)
+        deflater.finish()
+        var length = 0
+        while (!deflater.finished()) length += deflater.deflate(buffer)
+        return length
+    }
+
+    fun strategy(data: ByteArray): Int =
+        if (size(filtered, data) < size(normal, data)) Deflater.FILTERED else Deflater.DEFAULT_STRATEGY
+
+    override fun close() {
+        normal.end()
+        filtered.end()
+    }
+}
+
 // Recompress production archives only. Entry contents, paths and manifests stay intact.
 fun compressReleaseJar(archive: java.io.File) {
     val temporary = Files.createTempFile(archive.toPath().parent, archive.name, ".tmp")
     try {
         ZipFile(archive).use { source ->
-            ZipOutputStream(temporary.toFile()).use { output ->
+            ReleaseZipOutputStream(temporary.toFile()).use { output ->
                 output.setLevel(Deflater.BEST_COMPRESSION)
-                source.entries().asSequence().forEach { entry ->
-                    val copy = ZipEntry(entry.name).apply {
-                        time = entry.time
-                        size = entry.size
-                        comment = entry.comment
-                        entry.extra?.let { extra = it }
+                JsonCompression().use { compression ->
+                    source.entries().asSequence().forEach { entry ->
+                        val copy = ZipEntry(entry.name).apply {
+                            time = entry.time
+                            size = entry.size
+                            comment = entry.comment
+                            entry.extra?.let { extra = it }
+                        }
+                        val json = if (!entry.isDirectory && entry.name.endsWith(".json"))
+                            source.getInputStream(entry).use { it.readBytes() } else null
+                        output.compressionStrategy(if (json != null) compression.strategy(json) else Deflater.DEFAULT_STRATEGY)
+                        output.putNextEntry(copy)
+                        if (json != null) output.write(json)
+                        else if (!entry.isDirectory) source.getInputStream(entry).use { it.copyTo(output) }
+                        output.closeEntry()
                     }
-                    output.putNextEntry(copy)
-                    if (!entry.isDirectory) source.getInputStream(entry).use { it.copyTo(output) }
-                    output.closeEntry()
                 }
             }
         }
@@ -60,6 +94,7 @@ subprojects {
 
     tasks.withType<RemapJarTask>().configureEach {
         val workers = project.objects.newInstance(ReleaseWorkers::class.java)
+        inputs.property("release_compression_strategy", 2)
         doLast {
             // Loom submits asynchronous work; finish it before touching its output.
             workers.executor.await()
