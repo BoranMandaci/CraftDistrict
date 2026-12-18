@@ -2,7 +2,7 @@
 
 # CraftDistrict
 
-**Detailed decorations for the places that make a Minecraft city.**
+**Bring everyday places to life in Minecraft!**
 
 **[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/craftdistrict)**
 
@@ -11,74 +11,57 @@
 ![Forge](https://img.shields.io/badge/Loader-Forge-34495e?style=flat-square)
 ![NeoForge](https://img.shields.io/badge/Loader-NeoForge-d3712c?style=flat-square)
 
-[Collections](#decoration-collections) · [Installation](#installation) · [Compatibility](#supported-versions-and-dependencies) · [Languages](#supported-languages)
-
-**CraftDistrict 1.1 — Restaurant Update is now available on CurseForge.**
+[Collections](#decoration-collections) · [Compatibility](#supported-versions-and-dependencies) · [Installation](#installation) · [Development](#development)
 
 ## About CraftDistrict
 
-CraftDistrict is a decoration-focused Minecraft mod for everyday spaces, shops, workplaces, public buildings, and restaurants. Build a welcoming bakery, a busy supermarket, a fully furnished police or fire station, or a complete restaurant with detailed furniture, equipment, appliances, signs, and architectural props.
+CraftDistrict is a decoration-focused Minecraft mod featuring detailed furniture, equipment, interactive doors, customizable lighting, and everyday props. Build realistic shops, workplaces, public buildings, homes, entertainment venues, and industrial districts across 18 themed decoration collections.
 
-The collections share a Minecraft-friendly voxel style, while a reusable lighting collection helps tie different buildings together.
-
-More decorations and new themed collections are planned for future updates.
+**Version 2.2 — Factory Collection Update** introduces 29 new decorations, including a new Factory collection, a Hospital expansion with morgue and laboratory equipment, and an interactive doorbell.
 
 ## Features
 
-- **Six themed collections:** Bakery, Police Station, Fire Station, Supermarket, Lighting, and Restaurant.
-- **Details beyond furniture:** industrial equipment, storage, display racks, tools, signage, and small countertop props.
-- **Flexible placement:** horizontal rotation, multi-block structures, and wall or ceiling mounts on supported decorations.
-- **Connected layouts:** modular dining tables, booths, benches, prep tables, and connectable kitchen ventilation ducts.
-- **Furniture interactions:** sit on supported seating and open selected doors, cabinets, and lids.
-- **Real block lighting:** lighting fixtures emit Minecraft light, including wall lights, ceiling fixtures, and illuminated signs.
-- **Performance-conscious design:** static decorative models, simplified collision shapes, and lightweight interactions.
-- **Survival support:** material-appropriate mining tags let suitable axes and pickaxes speed up mining on tagged blocks.
-- **Organized browsing:** one custom Creative tab with six collection filters and shared items where they make sense.
-- **Nine languages:** localized names and interface text, with the full language list below.
+- **Creative and Survival support** — Browse decorations in a dedicated Creative tab or craft them using the Assembly Station.
+- **Interactive decorations** — Sit, recline, sleep on supported beds, open cabinets and lockers, operate doors, bounce on trampolines, and use interactive equipment.
+- **Modular building** — Connect furniture, warehouse racks, ventilation ducts, LED panels, laboratory workbenches, bowling lanes, sports nets, conveyors, pipes, and safety fences.
+- **Wrench customization** — Configure supported furniture colors, tablecloths, bedding, signs, room numbers, arcade themes, bowling balls, metal drums, pipe supports, and door settings.
+- **Advanced lighting** — Six lighting effects, 16 dye colors, synchronized LED panels, and Manual, Redstone, or Proximity controls. Disco balls feature adjustable rotation and colored surface light projections.
+- **Interactive doors** — Residential, sliding, garage, elevator, revolving, hidden, and modular roller shutter doors.
+- **Access Control** — Customize Access Cards, register them with Badge Readers, and secure supported CraftDistrict and vanilla doors. Linked systems include ownership protection and Emergency Reset recovery.
+- **Security checkpoints** — Functional rotating security turnstiles with modular barriers.
+- **Performance-conscious design** — Optimized models, collision shapes, texture resources, and release JARs.
+- **Nine languages** — Localized decoration names and supported interface text.
 
-**Decoration comes first.** Most machinery, appliances, and display props do not provide inventories, storage, cooking, or production systems. Players can sit on supported furniture and sleep in the functional Holding Cell Bed. Selected doors and cabinets open and close, as does the kitchen trash bin lid. Lighting fixtures emit block light.
-
-Version 1.1 also improves decorative geometry, block shapes, and packaged resources. Release JARs are approximately **13–14% smaller** than the pre-optimization v1.1 builds.
+Most machines, appliances, vehicles, and display props are decorative. Supported interactions, lighting, and security mechanics add functionality to the buildings you create.
 
 ## Decoration collections
 
-### Bakery
+| Collection | Featured decorations |
+|---|---|
+| Bakery | Bread displays, pastry trays, ovens, mixers, and bakery furniture |
+| Police Station | Investigation equipment, holding cells, armories, and security props |
+| Fire Station | Firefighter gear, rescue equipment, hydrants, and dispatch furniture |
+| Supermarket | Shelves, refrigerated displays, checkouts, shopping carts, and stock racks |
+| Lighting | Lamps, streetlights, modular LED panels, chandeliers, and disco balls |
+| Restaurant | Dining furniture, commercial kitchen equipment, service counters, and drive-thru equipment |
+| Office | Workstations, conference tables, projectors, vending machines, and security systems |
+| Hospital | Patient furniture, surgical and imaging equipment, morgue drawers, and laboratory decorations |
+| Pharmacy | Medicine shelves, prescription stations, and pharmacy equipment |
+| Hotel | Lobby furniture, guest rooms, elevators, spas, and poolside accessories |
+| Bathroom | Showers, bathtubs, sinks, toilets, and restroom accessories |
+| Casino | Slot machines, gaming tables, casino chips, and vaults |
+| Doors | Residential, industrial, sliding, garage, elevator, revolving, and hidden doors, roller shutters, and doorbells |
+| Bank | ATMs, teller counters, vault walls, modular glass partitions, and banking equipment |
+| Sports | Gym equipment, modular sports nets, football goals, basketball hoops, archery, and golf equipment |
+| Games | Arcade machines, board games, gaming consoles, gaming PCs, billiards, bowling equipment, and punch machines |
+| School | Classroom furniture, lockers, educational posters, scientific models, and laboratory equipment |
+| Factory | Modular conveyors, robotic arms, hydraulic presses, pipe systems, safety gates, forklifts, and maintenance equipment |
 
-Warm wooden displays meet commercial bakery equipment. Furnish the customer area with bread shelves, pastry trays, cash registers, and shop signs, then complete the preparation room with dough tables, flour sacks, tray racks, industrial ovens, mixers, and bread slicers. Refrigerated cake and pastry displays add a different showcase style.
-
-### Police Station
-
-Create everything from a public reception area to investigation, booking, and detention rooms. The collection includes reception desks, dispatch consoles, waiting benches, office chairs, evidence storage, investigation boards, interrogation furniture, fingerprint equipment, security cameras, holding-cell fittings, and decorative pistol and rifle racks.
-
-### Fire Station
-
-Equip the station with firefighter gear lockers, breathing apparatus racks, extinguishers, hose reels and storage, rescue tools, stretchers, and a station pole. Dispatch desks, benches, incident boards, clocks, and first-aid cabinets complete the working interior.
-
-### Supermarket
-
-Build varied grocery aisles with pantry, canned, snack, and candy shelves, plus specialized cleaning, personal care, pet supplies, paper products, household, and stationery shelving. Add double-sided gondolas, hanging merchandise displays, fruit and vegetable stands, refrigerated cabinets, beverage coolers, freezers, deli counters, checkouts, self-checkout kiosks, carts, and basket stacks.
-
-### Universal Lighting
-
-A general-purpose lighting family for shops, workplaces, hallways, and outdoor spaces:
-
-- LED ceiling panels, fluorescent tubes, industrial pendants, recessed spotlights, and track lights.
-- Modern wall lights, industrial floodlights, security lights, desk lamps, outdoor bollards, and under-cabinet strips.
-- Illuminated EXIT signs with left/right arrows and neon OPEN signs, including supported hanging mounts.
-
-### Restaurant
-
-Furnish dining rooms with regular and modular connecting tables, sittable chairs, bar stools, booths, and benches. Service counters, POS terminals, and serving equipment complete the customer area. Build a professional kitchen with decorative commercial appliances, food decorations, prep stations, storage furniture, cookware, and accessories. Modular ventilation ducts complete the kitchen line; refrigerator and pantry cabinet doors open to reveal stocked interiors.
-
-## Creative inventory
-
-Open the **CraftDistrict** Creative tab and use the collection buttons around the inventory to choose **Bakery**, **Police Station**, **Fire Station**, **Supermarket**, **Lighting**, or **Restaurant**.
-
-All six collections live inside one Minecraft Creative tab. Switching collections filters the displayed decorations; general-purpose items such as office chairs, clocks, and fire extinguishers appear in multiple relevant collections. Restaurant also shares the existing Cash Register and Wall Clock.
+Open the **CraftDistrict** Creative tab to browse collections. General-purpose decorations appear in multiple relevant collections, and Survival & Crafting provides access to crafting materials and tools.
 
 ## Supported versions and dependencies
 
-Choose the exact Minecraft version **and** loader combination below. The versions listed reflect the current project configuration and tested setup.
+The following table lists the versions configured and tested in the project.
 
 | Minecraft | Mod loader | Java | Required mod dependencies |
 |---|---|---|---|
@@ -87,62 +70,91 @@ Choose the exact Minecraft version **and** loader combination below. The version
 | 1.21.1 | NeoForge 21.1.219 | 21 | Architectury API 13.0.8 |
 | 1.21.1 | Fabric Loader 0.19.3 | 21 | Architectury API 13.0.8 + Fabric API 0.116.6+1.21.1 |
 
-**Architectury API is required on every target, on both clients and dedicated servers. Fabric API is additionally required on Fabric.** Install the Architectury API build and other dependencies matching your Minecraft version and loader.
-
-Forge 1.21.1 and NeoForge 1.20.1 are not supported targets. Architectury's build tooling, Stonecutter, and Gradle are development tools; players do not install them as mods.
+**Architectury API is required on every supported target. Fabric API is additionally required on Fabric.**
 
 ## Installation
 
-1. Choose a supported Minecraft version and install its matching loader from the table above.
-2. Make sure the profile uses Java 17 for Minecraft 1.20.1 or Java 21 for Minecraft 1.21.1.
-3. Download the matching Architectury API file, plus Fabric API if using Fabric.
-4. Download the CraftDistrict release JAR for your exact Minecraft version and loader from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/craftdistrict).
-5. Put CraftDistrict and its required dependency JARs into that Minecraft instance's `mods` folder. Install only one CraftDistrict target JAR per instance.
-6. Launch Minecraft with the matching loader profile. In Creative mode, look for the **CraftDistrict** tab.
+1. Install a supported Minecraft version and its matching mod loader, using the Java version above.
+2. Download the CraftDistrict release JAR for your exact Minecraft version and loader from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/craftdistrict).
+3. Place CraftDistrict and its required dependency JARs in the instance's `mods` folder. Install one CraftDistrict JAR per instance.
+4. Launch Minecraft with the matching loader profile.
 
 ## Multiplayer and dedicated servers
 
-CraftDistrict supports dedicated servers on all four listed targets. Production server startup and representative world save/restart checks have been verified for each configuration.
+CraftDistrict supports dedicated servers on all four supported targets. Server startup checks for version 2.2 passed on each target.
 
-Install the matching CraftDistrict JAR and required dependencies on **both the server and joining clients**. Keep their Minecraft versions, loaders, and mod versions compatible.
+Install CraftDistrict and its required dependencies on both the server and joining clients, using compatible Minecraft, mod loader, and mod versions.
 
-Creative collection navigation is a client-side interface; the registered decorations remain server-compatible.
+## Development
+
+CraftDistrict is written in Java using official Mojang mappings, Architectury API, Architectury Loom, and Stonecutter. The Gradle wrapper pins Gradle 9.7.1.
+
+### Repository structure
+
+| Path | Purpose |
+|---|---|
+| [`src/main/java`](src/main/java) | Shared block, item, registry, networking, menu, rendering, and Mixin code |
+| [`src/main/resources`](src/main/resources) | Models, textures, blockstates, localization, recipes, and loot tables |
+| [`fabric/`](fabric), [`forge/`](forge), [`neoforge/`](neoforge) | Loader-specific integration and build configuration |
+| [`versions/`](versions) | Minecraft-specific Java and dependency versions |
+| [`build.gradle.kts`](build.gradle.kts) | Common build and resource processing |
+| [`stonecutter.gradle.kts`](stonecutter.gradle.kts) | Multi-version build configuration and release JAR compression |
+| [`gradle.properties`](gradle.properties) | Mod version and shared metadata |
+
+Stonecutter processes version conditionals in shared source files and generates the sources for each target. Open the root directory as a Gradle project in your IDE.
+
+### Build from source
+
+Use JDK 21 to run Gradle and make the Java 17 and Java 21 toolchains available for the supported targets. The first Gradle sync resolves the Minecraft and mod dependencies.
+
+To produce release JARs for all four targets:
+
+```bash
+./gradlew :fabric:1.20.1:remapJar :forge:1.20.1:remapJar :fabric:1.21.1:remapJar :neoforge:1.21.1:remapJar
+```
+
+On Windows PowerShell, use `.\gradlew.bat` in place of `./gradlew`.
+
+The remapped release JARs are written to the following target-specific directories:
+
+- `fabric/versions/1.20.1/build/libs/`
+- `forge/versions/1.20.1/build/libs/`
+- `fabric/versions/1.21.1/build/libs/`
+- `neoforge/versions/1.21.1/build/libs/`
+
+Release files use the naming scheme `craftdistrict-<loader>-<modVersion>+<minecraftVersion>.jar`.
+
+### Development runs
+
+Launch a development client or server using Gradle, for example:
+
+```bash
+./gradlew :fabric:1.21.1:runClient
+./gradlew :forge:1.20.1:runServer
+```
+
+Select the loader and Minecraft version by changing the task path to one of the four supported targets.
+
+### Implementation and performance
+
+- Most decorative geometry uses baked models, cached voxel shapes, and blockstate-driven modular connections.
+- Interactive features use server-side validation, Architectury networking, and persistent world data where required.
+- Production resources use compact JSON, shared texture definitions, losslessly compressed PNGs, and optimized JAR compression.
+- In version 2.2, isolated Minecraft model-loading tests measured approximately 2 MiB lower heap usage and all four release JARs became approximately 1.1% smaller. In-game FPS varies by setup.
+- Version 2.2 validation included release builds, dedicated server startup, model and resource verification, and collision and interaction regression checks on both Minecraft versions.
 
 ## Supported languages
 
-| Language | Locale |
-|---|---|
-| English | `en_us` |
-| Turkish | `tr_tr` |
-| Spanish (Spain) | `es_es` |
-| Portuguese (Brazil) | `pt_br` |
-| German | `de_de` |
-| French | `fr_fr` |
-| Russian | `ru_ru` |
-| Simplified Chinese | `zh_cn` |
-| Japanese | `ja_jp` |
+English (`en_us`), Turkish (`tr_tr`), Spanish (Spain, `es_es`), Portuguese (Brazil, `pt_br`), German (`de_de`), French (`fr_fr`), Russian (`ru_ru`), Simplified Chinese (`zh_cn`), and Japanese (`ja_jp`).
 
-Turkish translations have received manual review and corrections. Minecraft's selected language determines the in-game localization.
-
-## Downloads
-
-Download **CraftDistrict 1.1 — Restaurant Update** from the official [CurseForge project page](https://www.curseforge.com/minecraft/mc-mods/craftdistrict).
-
-Choose files using the compatibility table above. A Fabric, Forge, or NeoForge JAR is specific to its target and is not interchangeable with the others.
+Minecraft's selected language determines the in-game localization.
 
 ## Bug reports
 
-Use this repository's Issues section when it is available. Include:
-
-- Minecraft, loader, CraftDistrict, and dependency versions.
-- Whether the problem occurs in singleplayer, on a dedicated server, or both.
-- Clear reproduction steps, affected blocks, and expected versus actual behavior.
-- Relevant logs or a crash report, with private information removed.
+Use the repository's Issues section when available. Include the Minecraft, loader, CraftDistrict, and dependency versions, reproduction steps, affected blocks, and relevant logs or crash reports with private information removed.
 
 ## License
 
 Copyright (c) 2026 Boran Mandacı
 
-CraftDistrict's original source code, 3D models, textures, and other original project assets are distributed under the **MIT License (`MIT`)**, except where otherwise noted. See [LICENSE](LICENSE) for the complete license text.
-
-Third-party components retain their own licenses and notices.
+CraftDistrict's original source code, 3D models, textures, and other original project assets are distributed under the **MIT License (`MIT`)**, except where otherwise noted. See [LICENSE](LICENSE) for the complete license text. Third-party components retain their own licenses and notices.
