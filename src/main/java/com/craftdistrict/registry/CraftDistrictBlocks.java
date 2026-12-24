@@ -172,6 +172,11 @@ import com.craftdistrict.block.HotelBathroomBinBlock;
 import com.craftdistrict.item.VanityArrangementBlockItem;
 import com.craftdistrict.item.ShowerFixtureBlockItem;
 import com.craftdistrict.item.ShoppingCartBlockItem;
+import com.craftdistrict.item.EscalatorBlockItem;
+import com.craftdistrict.item.EscalatorLandingBlockItem;
+import com.craftdistrict.block.EscalatorBlock;
+import com.craftdistrict.block.EscalatorLandingBlock;
+import com.craftdistrict.block.BaggageScannerBlock;
 import com.craftdistrict.block.HotelFixedShowerPanelBlock;
 import com.craftdistrict.block.HotelShowerFixtureBlock;
 import com.craftdistrict.block.HotelShowerFloorBlock;
@@ -345,6 +350,7 @@ public final class CraftDistrictBlocks {
         Game.initialize();
         School.initialize();
         Factory.initialize();
+        Mall.initialize();
         BLOCKS.register();
     }
 
@@ -362,8 +368,26 @@ public final class CraftDistrictBlocks {
                 ? new ShowerFixtureBlockItem(block.get(), new Item.Properties())
                 : block.get() instanceof NestingShoppingCartBlock
                 ? new ShoppingCartBlockItem(block.get(), new Item.Properties())
+                : block.get() instanceof EscalatorBlock
+                ? new EscalatorBlockItem(block.get(), new Item.Properties())
+                : block.get() instanceof EscalatorLandingBlock
+                ? new EscalatorLandingBlockItem(block.get(), new Item.Properties())
                 : new BlockItem(block.get(), new Item.Properties()));
         return block;
+    }
+
+    public static final class Mall {
+        public static final RegistrySupplier<EscalatorBlock> ESCALATOR = register("escalator",
+                () -> new EscalatorBlock(BlockBehaviour.Properties.of().sound(SoundType.METAL)
+                        .strength(2).noOcclusion().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<EscalatorLandingBlock> ESCALATOR_LANDING = register("escalator_landing",
+                () -> new EscalatorLandingBlock(BlockBehaviour.Properties.of().sound(SoundType.METAL)
+                        .strength(2).noOcclusion().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<BaggageScannerBlock> BAGGAGE_XRAY_SCANNER = register("baggage_xray_scanner",
+                () -> new BaggageScannerBlock(BlockBehaviour.Properties.of().sound(SoundType.METAL)
+                        .strength(2).noOcclusion().pushReaction(PushReaction.BLOCK)));
+
+        private static void initialize() { }
     }
 
     public static final class Factory {

@@ -45,6 +45,14 @@ public final class CraftDistrictClient {
                 lines.add(Component.translatable("tooltip.craftdistrict.wrench.access_control.select").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("tooltip.craftdistrict.wrench.access_control.link").withStyle(ChatFormatting.GRAY));
             }
+            if (stack.is(CraftDistrictBlocks.Mall.ESCALATOR.get().asItem())) {
+                lines.add(Component.translatable("tooltip.craftdistrict.escalator.place").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("tooltip.craftdistrict.escalator.reverse").withStyle(ChatFormatting.GRAY));
+            }
+            if (stack.is(CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get().asItem())) {
+                lines.add(Component.translatable("tooltip.craftdistrict.escalator_landing.place").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("tooltip.craftdistrict.escalator_landing.wrench").withStyle(ChatFormatting.GRAY));
+            }
         });
         // NeoForge's RegisterMenuScreensEvent runs before CLIENT_SETUP. Listen as soon as the menu types exist.
         // Fabric/Forge register directly, retaining their existing client-setup timing.
@@ -67,7 +75,8 @@ public final class CraftDistrictClient {
             LightingColors.init();
             ColorHandlerRegistry.registerItemColors((stack, tint) -> tint == 0 ? AccessCardScreen.cardColor(AccessCardItem.color(stack)) : -1,
                     CraftDistrictItems.ACCESS_CARD.get());
-            RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE.get(),
+            RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Mall.ESCALATOR.get(),
+                    CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get(), CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE.get(),
                     CraftDistrictBlocks.Factory.MACHINE_SAFETY_GATE.get(),
                     CraftDistrictBlocks.Factory.INDUSTRIAL_ROBOT_ARM.get(),
                     CraftDistrictBlocks.Doors.FIRE_EXIT.get(),

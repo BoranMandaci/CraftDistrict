@@ -763,7 +763,12 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Factory.MACHINE_SAFETY_GATE,
             CraftDistrictBlocks.Factory.INDUSTRIAL_MAINTENANCE_BENCH,
             CraftDistrictBlocks.Factory.METAL_DRUM,
-            CraftDistrictBlocks.Factory.TOOL_CABINET);
+            CraftDistrictBlocks.Factory.TOOL_CABINET),
+    MALL("mall", CraftDistrictBlocks.Mall.ESCALATOR,
+            CraftDistrictBlocks.Mall.ESCALATOR,
+            CraftDistrictBlocks.Mall.ESCALATOR_LANDING,
+            CraftDistrictBlocks.Police.VISITOR_SECURITY_SCANNER,
+            CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

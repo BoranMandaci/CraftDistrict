@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "atlas": "craftdistrict:block/mall/mall_equipment",
+    "particle": "craftdistrict:block/mall/particle_metal",
+    "tread": "craftdistrict:block/mall/escalator_tread_up",
+    "glass": "craftdistrict:block/mall/escalator_glass",
+    "riser": "craftdistrict:block/mall/escalator_riser",
+    "comb": "craftdistrict:block/mall/escalator_comb"
+  },
+  "elements": [
+    {"name":"level corner chassis","from":[0,4,0],"to":[8,8,16],"faces":{"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"diagonal chassis","from":[8,0.221825,-3.313708],"to":[16,8.0,19.313708],"faces":{"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}},"rotation":{"axis":"x","angle":45,"origin":[8,8,8]}},
+    {"name":"fine fluted metal step riser","from":[0.008,8,0],"to":[7.992,16,4],"faces":{"north":{"texture":"#riser","uv":[0,0,8,16]},"west":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[0,15.95,0],"to":[8,16,4],"faces":{"up":{"texture":"#tread","uv":[0,0,8,16.0]}}},
+    {"name":"fine fluted metal step riser","from":[0.008,8,4],"to":[7.992,16,8],"faces":{"west":{"texture":"#riser","uv":[0,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[0,15.95,4],"to":[8,16,8],"faces":{"up":{"texture":"#tread","uv":[0,0,8,16.0]}}},
+    {"name":"fine fluted metal step riser","from":[0.008,8,8],"to":[7.992,16,12],"faces":{"west":{"texture":"#riser","uv":[0,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[0,15.95,8],"to":[8,16,12],"faces":{"up":{"texture":"#tread","uv":[0,0,8,16.0]}}},
+    {"name":"fine fluted metal step riser","from":[0.008,8,12],"to":[7.992,16,16],"faces":{"south":{"texture":"#riser","uv":[0,0,8,16]},"west":{"texture":"#riser","uv":[0,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"corner step side infill","from":[0.008,4,12],"to":[7.992,8,16],"faces":{"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[0,15.95,12],"to":[8,16,15.68],"faces":{"up":{"texture":"#tread","uv":[0,0,8,14.719999999999999]}}},
+    {"name":"yellow combed step nose","from":[0,15.95,15.68],"to":[8,16,16],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"fine fluted metal step riser","from":[8.008,12,0],"to":[15.992,16,4],"faces":{"north":{"texture":"#riser","uv":[8,0,16,16]},"south":{"texture":"#riser","uv":[8,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[8,15.95,0],"to":[16,16,3.68],"faces":{"up":{"texture":"#tread","uv":[8,0,16,14.72]}}},
+    {"name":"yellow combed step nose","from":[8,15.95,3.68],"to":[16,16,4],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"fine fluted metal step riser","from":[8.008,8,4],"to":[15.992,12,8],"faces":{"south":{"texture":"#riser","uv":[8,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[8,11.95,4],"to":[16,12,7.68],"faces":{"up":{"texture":"#tread","uv":[8,0,16,14.719999999999999]}}},
+    {"name":"yellow combed step nose","from":[8,11.95,7.68],"to":[16,12,8],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"fine fluted metal step riser","from":[8.008,4,8],"to":[15.992,8,12],"faces":{"south":{"texture":"#riser","uv":[8,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[8,7.95,8],"to":[16,8,11.68],"faces":{"up":{"texture":"#tread","uv":[8,0,16,14.719999999999999]}}},
+    {"name":"yellow combed step nose","from":[8,7.95,11.68],"to":[16,8,12],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"fine fluted metal step riser","from":[8.008,0,12],"to":[15.992,4,16],"faces":{"south":{"texture":"#riser","uv":[8,0,16,16]},"east":{"texture":"#riser","uv":[0,0,16,16]}}},
+    {"name":"fine grooved moving tread","from":[8,3.95,12],"to":[16,4,15.68],"faces":{"up":{"texture":"#tread","uv":[8,0,16,14.719999999999999]}}},
+    {"name":"yellow combed step nose","from":[8,3.95,15.68],"to":[16,4,16],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}}
+  ]
+}

@@ -116,6 +116,9 @@ public final class DecorationBreakParticles {
         return collections.contains(DecorationCollection.SPORTS) || collections.contains(DecorationCollection.GAME)
                 || collections.contains(DecorationCollection.SCHOOL)
                 || collections.contains(DecorationCollection.FACTORY)
+                || state.is(CraftDistrictBlocks.Mall.ESCALATOR.get())
+                || state.is(CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get())
+                || state.is(CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER.get())
                 || state.getBlock() instanceof PoliceArmoryCabinetBlock
                 || state.getBlock() instanceof PoliceTabletopWeaponBlock
                 || state.is(CraftDistrictBlocks.Hotel.THREE_BLOCK_ELEVATOR_DOOR.get())

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "atlas": "craftdistrict:block/mall/mall_equipment",
+    "particle": "craftdistrict:block/mall/particle_metal",
+    "tread": "craftdistrict:block/mall/escalator_tread_up",
+    "glass": "craftdistrict:block/mall/escalator_glass",
+    "riser": "craftdistrict:block/mall/escalator_riser",
+    "comb": "craftdistrict:block/mall/escalator_comb"
+  },
+  "elements": [
+    {"name":"transition step carrier","from":[0,0,0],"to":[16,1.25,4],"faces":{"north":{"texture":"#riser","uv":[0,0,16,16]},"south":{"texture":"#riser","uv":[0,0,16,16]},"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"moving approach tread","from":[0,1.2,0],"to":[16,1.25,3.73],"faces":{"up":{"texture":"#tread","uv":[0,0,16,14.92]}}},
+    {"name":"flat step demarcation","from":[0,1.2,3.73],"to":[16,1.25,4],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"transition step carrier","from":[0,0,4],"to":[16,1,8],"faces":{"north":{"texture":"#riser","uv":[0,0,16,16]},"south":{"texture":"#riser","uv":[0,0,16,16]},"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"moving approach tread","from":[0,0.95,4],"to":[16,1,7.73],"faces":{"up":{"texture":"#tread","uv":[0,0,16,14.920000000000002]}}},
+    {"name":"flat step demarcation","from":[0,0.95,7.73],"to":[16,1,8],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"transition step carrier","from":[0,0,8],"to":[16,0.65,12],"faces":{"north":{"texture":"#riser","uv":[0,0,16,16]},"south":{"texture":"#riser","uv":[0,0,16,16]},"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"moving approach tread","from":[0,0.6,8],"to":[16,0.65,11.73],"faces":{"up":{"texture":"#tread","uv":[0,0,16,14.920000000000002]}}},
+    {"name":"flat step demarcation","from":[0,0.6,11.73],"to":[16,0.65,12],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
+    {"name":"transition step carrier","from":[0,0,12],"to":[16,0.35,16],"faces":{"north":{"texture":"#riser","uv":[0,0,16,16]},"south":{"texture":"#riser","uv":[0,0,16,16]},"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"moving approach tread","from":[0,0.3,12],"to":[16,0.35,15.73],"faces":{"up":{"texture":"#tread","uv":[0,0,16,14.920000000000002]}}},
+    {"name":"flat step demarcation","from":[0,0.3,15.73],"to":[16,0.35,16],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}}
+  ]
+}

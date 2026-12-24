@@ -8,6 +8,8 @@ import com.craftdistrict.block.ClassicArcadeBlock;
 import com.craftdistrict.block.ControlledLight;
 import com.craftdistrict.block.DiscoBallBlock;
 import com.craftdistrict.block.IndustrialPipeBlock;
+import com.craftdistrict.block.EscalatorBlock;
+import com.craftdistrict.block.EscalatorLandingBlock;
 import com.craftdistrict.block.KitchenExhaustDuctBlock;
 import com.craftdistrict.block.ModularDiningTableBlock;
 import com.craftdistrict.block.ConferenceTableBlock;
@@ -105,6 +107,10 @@ public final class WrenchItem extends Item {
         if (block instanceof PoliceWaitingBenchBlock bench) return action(context, state, () -> bench.toggleSupport(state, level, pos, player));
         if (block instanceof IndustrialPipeBlock || block instanceof IndustrialPipeBlock.Fitting)
             return action(context, state, () -> IndustrialPipeBlock.toggleSupport(state, level, pos, player));
+        if (block instanceof EscalatorBlock escalator)
+            return action(context, state, () -> escalator.reverse(state, level, pos, player));
+        if (block instanceof EscalatorLandingBlock landing)
+            return action(context, state, () -> landing.configure(state, level, pos, player));
         if (block instanceof KitchenExhaustDuctBlock duct)
             return action(context, state, () -> duct.toggleConnection(state, level, pos, player, context.getClickedFace(), context.getClickLocation()));
         if (block instanceof OverbedTableBlock table) return action(context, state, () -> table.cycleDesign(state, level, pos, player));
