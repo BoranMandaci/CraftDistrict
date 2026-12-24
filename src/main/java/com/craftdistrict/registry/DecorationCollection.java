@@ -768,7 +768,13 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Mall.ESCALATOR,
             CraftDistrictBlocks.Mall.ESCALATOR_LANDING,
             CraftDistrictBlocks.Police.VISITOR_SECURITY_SCANNER,
-            CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER);
+            CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER,
+            CraftDistrictBlocks.Mall.MASSAGE_CHAIR,
+            CraftDistrictBlocks.Mall.CLOTHING_RACK,
+            CraftDistrictBlocks.Mall.ROUND_CLOTHING_RACK,
+            CraftDistrictBlocks.Mall.FOLDED_CLOTHES_DISPLAY,
+            CraftDistrictBlocks.Mall.DISPLAY_MANNEQUIN,
+            CraftDistrictBlocks.Mall.SHOE_DISPLAY);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

@@ -176,6 +176,8 @@ import com.craftdistrict.item.EscalatorBlockItem;
 import com.craftdistrict.item.EscalatorLandingBlockItem;
 import com.craftdistrict.block.EscalatorBlock;
 import com.craftdistrict.block.EscalatorLandingBlock;
+import com.craftdistrict.block.MallDisplayBlock;
+import com.craftdistrict.block.MassageChairBlock;
 import com.craftdistrict.block.BaggageScannerBlock;
 import com.craftdistrict.block.HotelFixedShowerPanelBlock;
 import com.craftdistrict.block.HotelShowerFixtureBlock;
@@ -386,6 +388,22 @@ public final class CraftDistrictBlocks {
         public static final RegistrySupplier<BaggageScannerBlock> BAGGAGE_XRAY_SCANNER = register("baggage_xray_scanner",
                 () -> new BaggageScannerBlock(BlockBehaviour.Properties.of().sound(SoundType.METAL)
                         .strength(2).noOcclusion().pushReaction(PushReaction.BLOCK)));
+        public static final RegistrySupplier<MassageChairBlock> MASSAGE_CHAIR = register("massage_chair",
+                () -> new MassageChairBlock(fixture(SoundType.WOOL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> CLOTHING_RACK = register("clothing_rack",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.CLOTHING_RACK, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock> ROUND_CLOTHING_RACK = register("round_clothing_rack",
+                () -> new MallDisplayBlock(MallDisplayBlock.Design.ROUND_RACK, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> FOLDED_CLOTHES_DISPLAY = register("folded_clothes_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.FOLDED_CLOTHES, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock> DISPLAY_MANNEQUIN = register("display_mannequin",
+                () -> new MallDisplayBlock(MallDisplayBlock.Design.MANNEQUIN, fixture(SoundType.WOOL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> SHOE_DISPLAY = register("shoe_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.SHOES, fixture(SoundType.WOOD)));
+
+        private static BlockBehaviour.Properties fixture(SoundType sound) {
+            return BlockBehaviour.Properties.of().sound(sound).strength(1.4F).noOcclusion().pushReaction(PushReaction.BLOCK);
+        }
 
         private static void initialize() { }
     }

@@ -7,11 +7,16 @@
     "tread": "craftdistrict:block/mall/escalator_tread_up",
     "glass": "craftdistrict:block/mall/escalator_glass",
     "riser": "craftdistrict:block/mall/escalator_riser",
-    "comb": "craftdistrict:block/mall/escalator_comb"
+    "comb": "craftdistrict:block/mall/escalator_comb",
+    "escalator_chassis_core": "craftdistrict:block/mall/escalator_chassis_core"
   },
   "elements": [
     {"name":"level corner chassis","from":[1.45,4,0],"to":[8,8,16],"faces":{"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"diagonal chassis","from":[8,0.221825,-3.313708],"to":[16,8.0,19.313708],"faces":{"north":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"south":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}},"rotation":{"axis":"x","angle":45,"origin":[8,8,8]}},
+    {"name":"level-cut chassis sides","from":[8,8,-14.313708498984761],"to":[16,15.778174593052022,16.091883092036785],"faces":{"west":{"texture":"#escalator_chassis_core","uv":[0,0,16,16]},"east":{"texture":"#escalator_chassis_core","uv":[16,0,0,16]}},"rotation":{"axis":"x","angle":45,"origin":[8,8,-3]}},
+    {"name":"inclined underside","from":[8,8,-14.313708498984761],"to":[16,15.778174593052022,8.313708498984761],"faces":{"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}},"rotation":{"axis":"x","angle":45,"origin":[8,8,-3]}},
+    {"name":"level lower closure","from":[8,0.0,5.0],"to":[16,0.02,16.0],"faces":{"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"level upper closure","from":[8,15.98,-11.0],"to":[16,16.0,0.0],"faces":{"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"stair support","from":[8,7.98,-3.313708498984761],"to":[16,8.0,19.31370849898476],"faces":{"up":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}},"rotation":{"axis":"x","angle":45.0,"origin":[8,8.0,8.0]}},
     {"name":"fine fluted metal step riser","from":[1.458,8,0],"to":[7.992,16,4],"faces":{"north":{"texture":"#riser","uv":[1.45,0,8,16]}}},
     {"name":"fine grooved moving tread","from":[1.67,15.95,0],"to":[8,16,4],"faces":{"up":{"texture":"#tread","uv":[1.67,0,8,16.0]}}},
     {"name":"left safety demarcation","from":[1.45,15.95,0],"to":[1.67,16,4],"faces":{"up":{"texture":"#atlas","uv":[10.125,0.25,11.875,3.75]}}},
