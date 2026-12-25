@@ -5,8 +5,12 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 //?}
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -23,7 +27,11 @@ public final class MallDisplayBlock extends GameFixtureBlock {
         MANNEQUIN(Shapes.or(box(2, 0, 2, 14, .65, 14), box(4.4, .65, 3.4, 7.6, 3.4, 9),
                 box(8.4, .65, 5.5, 11.6, 3.4, 11), box(4.4, 3.4, 5.5, 11.6, 15.3, 11),
                 box(2.4, 11.5, 4.5, 4.4, 23.5, 9.7), box(4.4, 15.3, 5.3, 11.6, 23.6, 11),
-                box(11.6, 15.3, 5, 14.5, 23, 9.5), box(5.6, 23.6, 5.6, 10.4, 31, 10.4)));
+                box(11.6, 15.3, 5, 14.5, 23, 9.5), box(5.6, 23.6, 5.6, 10.4, 31, 10.4))),
+        MIRROR(Shapes.or(box(.5, 0, 3, 15.5, 1.6, 13), box(1, 1.6, 7, 15, 31.6, 9))),
+        HEADPHONES(electronicsTable(16, Shapes.or(
+                box(3, 16, 5.5, 6.5, 16.5, 10.5), box(9.5, 16, 5.5, 13, 16.5, 10.5),
+                box(1.5, 17.9, 6.6, 7.5, 25, 10), box(8.5, 17.9, 6.6, 14.5, 25, 10))));
 
         private final GameFixtureShapes.Layout layout;
         Design(VoxelShape body) { layout = packed(1, 1, 1, body, Shapes.empty()); }
@@ -57,7 +65,17 @@ public final class MallDisplayBlock extends GameFixtureBlock {
                     box(6.6, 18.1, 1.1, 25.4, 18.8, 14.9), box(7, 18.8, 2, 16, 25.2, 13.5),
                     box(16, 18.8, 2, 24.8, 23.4, 13.5))),
             SHOES(Shapes.or(box(.3, 0, 9, 1.7, .43, 16), box(30.3, 0, 9, 31.7, .43, 16),
-                    box(.65, .43, 15.15, 31.35, 31.5, 16), box(1.35, 1.5, 10.2, 30.65, 30.75, 15.15)));
+                    box(.65, .43, 15.15, 31.35, 31.5, 16), box(1.35, 1.5, 10.2, 30.65, 30.75, 15.15))),
+            HANDBAGS(Shapes.or(box(.5, 0, 2, 31.5, 3.8, 14), box(1, 3.8, 2.5, 31, 30.8, 13.5))),
+            PHONES(electronicsTable(32, Shapes.or(
+                    phone(4), phone(10), phone(16), phone(22), phone(28)))),
+            LAPTOPS(electronicsTable(32, Shapes.or(
+                    box(2, 16, 3.5, 14, 16.65, 11.5), box(18, 16, 3.5, 30, 16.65, 11.5),
+                    box(2, 16.65, 10.8, 14, 23.2, 14.2), box(18, 16.65, 10.8, 30, 23.2, 14.2))));
+
+            private static VoxelShape phone(int x) {
+                return box(x - 1.55, 16, 6, x + 1.55, 22.4, 10);
+            }
 
             private final GameFixtureShapes.Layout layout;
             Design(VoxelShape body) { layout = packed(2, 1, 1, body, Shapes.empty()); }
@@ -75,6 +93,28 @@ public final class MallDisplayBlock extends GameFixtureBlock {
         public static final MapCodec<Wide> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 StringRepresentable.fromEnum(Design::values).fieldOf("design").forGetter((Wide b) -> b.design),
                 propertiesCodec()).apply(instance, Wide::new));
+        @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        //?}
+    }
+
+    private static VoxelShape electronicsTable(int width, VoxelShape devices) {
+        return Shapes.or(box(.5, 14, 1, width - .5, 16, 15), box(.5, 0, 1, 2.5, 14, 15),
+                box(width - 2.5, 0, 1, width - .5, 14, 15), box(2.5, 10, 10, width - 2.5, 14, 13), devices);
+    }
+
+    public static final class Boxes extends CashRegisterBlock {
+        private static final VoxelShape[] SHAPES = RestaurantKitchenBlock.rotations(Shapes.or(
+                box(1, 0, 4, 9, 9, 12), box(9.2, 0, 5.6, 15, 4.5, 13),
+                box(9.85, 4.5, 8.2, 14.35, 12, 11), box(9.85, 0, 2, 14.35, 7.5, 4.8)));
+
+        public Boxes(Properties properties) { super(properties); }
+
+        @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return SHAPES[RestaurantKitchenBlock.turn(state)];
+        }
+
+        //? if >=1.21 {
+        public static final MapCodec<Boxes> CODEC = simpleCodec(Boxes::new);
         @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
         //?}
     }

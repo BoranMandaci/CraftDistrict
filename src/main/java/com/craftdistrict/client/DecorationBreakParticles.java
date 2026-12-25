@@ -121,6 +121,7 @@ public final class DecorationBreakParticles {
                 || state.is(CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER.get())
                 || state.getBlock() instanceof com.craftdistrict.block.MallDisplayBlock
                 || state.getBlock() instanceof com.craftdistrict.block.MallDisplayBlock.Wide
+                || state.getBlock() instanceof com.craftdistrict.block.MallDisplayBlock.Boxes
                 || state.getBlock() instanceof com.craftdistrict.block.MassageChairBlock
                 || state.getBlock() instanceof PoliceArmoryCabinetBlock
                 || state.getBlock() instanceof PoliceTabletopWeaponBlock

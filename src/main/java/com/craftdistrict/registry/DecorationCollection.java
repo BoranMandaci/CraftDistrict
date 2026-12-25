@@ -774,7 +774,13 @@ public enum DecorationCollection {
             CraftDistrictBlocks.Mall.ROUND_CLOTHING_RACK,
             CraftDistrictBlocks.Mall.FOLDED_CLOTHES_DISPLAY,
             CraftDistrictBlocks.Mall.DISPLAY_MANNEQUIN,
-            CraftDistrictBlocks.Mall.SHOE_DISPLAY);
+            CraftDistrictBlocks.Mall.SHOE_DISPLAY,
+            CraftDistrictBlocks.Mall.HANDBAG_DISPLAY,
+            CraftDistrictBlocks.Mall.FITTING_ROOM_MIRROR,
+            CraftDistrictBlocks.Mall.PHONE_DISPLAY_TABLE,
+            CraftDistrictBlocks.Mall.LAPTOP_DISPLAY_TABLE,
+            CraftDistrictBlocks.Mall.HEADPHONE_DISPLAY,
+            CraftDistrictBlocks.Mall.ELECTRONICS_BOXES);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;
