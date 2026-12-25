@@ -77,6 +77,8 @@ public final class CraftDistrictClient {
                     CraftDistrictItems.ACCESS_CARD.get());
             RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Mall.ESCALATOR.get(),
                     CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get(), CraftDistrictBlocks.Mall.SHOE_DISPLAY.get(),
+                    CraftDistrictBlocks.Mall.EYEWEAR_DISPLAY.get(),
+                    CraftDistrictBlocks.Mall.WATCH_DISPLAY.get(), CraftDistrictBlocks.Mall.KEYBOARD_MOUSE_DISPLAY.get(),
                     CraftDistrictBlocks.Factory.MACHINE_SAFETY_FENCE.get(),
                     CraftDistrictBlocks.Factory.MACHINE_SAFETY_GATE.get(),
                     CraftDistrictBlocks.Factory.INDUSTRIAL_ROBOT_ARM.get(),

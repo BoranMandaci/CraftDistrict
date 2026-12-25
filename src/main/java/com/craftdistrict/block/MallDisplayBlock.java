@@ -31,7 +31,11 @@ public final class MallDisplayBlock extends GameFixtureBlock {
         MIRROR(Shapes.or(box(.5, 0, 3, 15.5, 1.6, 13), box(1, 1.6, 7, 15, 31.6, 9))),
         HEADPHONES(electronicsTable(16, Shapes.or(
                 box(3, 16, 5.5, 6.5, 16.5, 10.5), box(9.5, 16, 5.5, 13, 16.5, 10.5),
-                box(1.5, 17.9, 6.6, 7.5, 25, 10), box(8.5, 17.9, 6.6, 14.5, 25, 10))));
+                box(1.5, 17.9, 6.6, 7.5, 25, 10), box(8.5, 17.9, 6.6, 14.5, 25, 10)))),
+        WATCHES(Shapes.or(box(1, 0, 2, 15, 14, 14), box(.5, 14, 1.5, 15.5, 16, 14.5),
+                box(1, 16, 2.2, 15, 17.75, 7.7), box(1, 16, 8.3, 15, 19.35, 13.8))),
+        EYEWEAR(Shapes.or(box(2, 0, 2, 14, 6, 14), box(3, 6, 3, 13, 30.5, 13),
+                box(1.75, 30.5, 1.75, 14.25, 31.5, 14.25)));
 
         private final GameFixtureShapes.Layout layout;
         Design(VoxelShape body) { layout = packed(1, 1, 1, body, Shapes.empty()); }
@@ -71,7 +75,12 @@ public final class MallDisplayBlock extends GameFixtureBlock {
                     phone(4), phone(10), phone(16), phone(22), phone(28)))),
             LAPTOPS(electronicsTable(32, Shapes.or(
                     box(2, 16, 3.5, 14, 16.65, 11.5), box(18, 16, 3.5, 30, 16.65, 11.5),
-                    box(2, 16.65, 10.8, 14, 23.2, 14.2), box(18, 16.65, 10.8, 30, 23.2, 14.2))));
+                    box(2, 16.65, 10.8, 14, 23.2, 14.2), box(18, 16.65, 10.8, 30, 23.2, 14.2)))),
+            KEYBOARDS(electronicsTable(32, Shapes.or(
+                    box(2, 16, 3, 15.5, 17.15, 12), box(16.5, 16, 3, 30, 17.15, 12)))),
+            SHELF(Shapes.or(box(.5, 0, 2, 31.5, 1.5, 14), box(.5, 1.5, 2, 1.5, 31, 14),
+                    box(30.5, 1.5, 2, 31.5, 31, 14), box(1.5, 1.5, 3, 30.5, 31, 14),
+                    box(.5, 31, 2, 31.5, 32, 14)));
 
             private static VoxelShape phone(int x) {
                 return box(x - 1.55, 16, 6, x + 1.55, 22.4, 10);
@@ -88,6 +97,12 @@ public final class MallDisplayBlock extends GameFixtureBlock {
             this.design = design;
         }
         @Override protected IntegerProperty partProperty() { return PART; }
+
+        @Override public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+            VoxelShape shape = super.getBlockSupportShape(state, level, pos);
+            return design == Design.SHELF && layout(state).height(partIndex(state)) == 1
+                    ? DecorationSupport.withTop(shape) : shape;
+        }
 
         //? if >=1.21 {
         public static final MapCodec<Wide> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(

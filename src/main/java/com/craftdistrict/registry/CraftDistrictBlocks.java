@@ -412,6 +412,18 @@ public final class CraftDistrictBlocks {
                 () -> new MallDisplayBlock(MallDisplayBlock.Design.HEADPHONES, fixture(SoundType.WOOD)));
         public static final RegistrySupplier<MallDisplayBlock.Boxes> ELECTRONICS_BOXES = register("electronics_boxes",
                 () -> new MallDisplayBlock.Boxes(BlockBehaviour.Properties.of().sound(SoundType.WOOL).strength(.6F).noOcclusion()));
+        public static final RegistrySupplier<MallDisplayBlock> WATCH_DISPLAY = register("watch_display",
+                () -> new MallDisplayBlock(MallDisplayBlock.Design.WATCHES, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> COSMETICS_SHELF = register("cosmetics_shelf",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.SHELF, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock> EYEWEAR_DISPLAY = register("eyewear_display",
+                () -> new MallDisplayBlock(MallDisplayBlock.Design.EYEWEAR, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> TOY_STORE_SHELF = register("toy_store_shelf",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.SHELF, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> TOY_STORE_SHELF_2 = register("toy_store_shelf_2",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.SHELF, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> KEYBOARD_MOUSE_DISPLAY = register("keyboard_mouse_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.KEYBOARDS, fixture(SoundType.WOOD)));
 
         private static BlockBehaviour.Properties fixture(SoundType sound) {
             return BlockBehaviour.Properties.of().sound(sound).strength(1.4F).noOcclusion().pushReaction(PushReaction.BLOCK);
