@@ -120,6 +120,9 @@ public final class DecorationBreakParticles {
                 || state.is(CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get())
                 || state.is(CraftDistrictBlocks.Mall.MOVING_WALKWAY.get())
                 || state.is(CraftDistrictBlocks.Mall.WALL_TELEVISION_DISPLAY.get())
+                || state.is(CraftDistrictBlocks.Mall.GLASS_RAILING.get())
+                || state.is(CraftDistrictBlocks.Mall.MALL_SEATING.get())
+                || state.getBlock() instanceof com.craftdistrict.block.MallIslandBlock
                 || state.is(CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER.get())
                 || state.getBlock() instanceof com.craftdistrict.block.MallDisplayBlock
                 || state.getBlock() instanceof com.craftdistrict.block.MallDisplayBlock.Wide

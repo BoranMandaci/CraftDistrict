@@ -80,7 +80,7 @@ public final class CraftDistrictClient {
             ColorHandlerRegistry.registerItemColors((stack, tint) -> tint == 0 ? AccessCardScreen.cardColor(AccessCardItem.color(stack)) : -1,
                     CraftDistrictItems.ACCESS_CARD.get());
             RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Mall.ESCALATOR.get(),
-                    CraftDistrictBlocks.Mall.JEWELRY_DISPLAY.get(), CraftDistrictBlocks.Mall.MOVING_WALKWAY.get(),
+                    CraftDistrictBlocks.Mall.JEWELRY_DISPLAY.get(), CraftDistrictBlocks.Mall.MOVING_WALKWAY.get(), CraftDistrictBlocks.Mall.GIFT_SHOP_SHELF.get(), CraftDistrictBlocks.Mall.MALL_ISLAND_PLANTER.get(),
                     CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get(), CraftDistrictBlocks.Mall.SHOE_DISPLAY.get(),
                     CraftDistrictBlocks.Mall.EYEWEAR_DISPLAY.get(),
                     CraftDistrictBlocks.Mall.WATCH_DISPLAY.get(), CraftDistrictBlocks.Mall.KEYBOARD_MOUSE_DISPLAY.get(),
@@ -95,7 +95,7 @@ public final class CraftDistrictClient {
                     CraftDistrictBlocks.Doors.GLASS_REVOLVING.get(), CraftDistrictBlocks.Bank.COIN_ROLL_TRAY.get(),
                     CraftDistrictBlocks.Casino.SCATTERED_CHIPS.get(), CraftDistrictBlocks.Casino.CHIP_PILE.get(),
                     CraftDistrictBlocks.Casino.RING_CHANDELIER.get(), CraftDistrictBlocks.Casino.GRAND_CHANDELIER.get());
-            RenderTypeRegistry.register(RenderType.translucent(), CraftDistrictBlocks.Casino.CASHIER_COUNTER.get(),
+            RenderTypeRegistry.register(RenderType.translucent(), CraftDistrictBlocks.Mall.GLASS_RAILING.get(), CraftDistrictBlocks.Casino.CASHIER_COUNTER.get(),
                     CraftDistrictBlocks.Casino.VIP_DIVIDER.get(), CraftDistrictBlocks.Bank.TELLER_SECURITY_GLASS.get(),
                     CraftDistrictBlocks.Bank.PRIVACY_GLASS_PARTITION.get(), CraftDistrictBlocks.School.CLASSROOM_DOOR.get(),
                     CraftDistrictBlocks.School.LABORATORY_GLASSWARE.get(),

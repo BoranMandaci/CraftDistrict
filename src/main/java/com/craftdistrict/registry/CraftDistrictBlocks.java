@@ -2,6 +2,9 @@ package com.craftdistrict.registry;
 
 import com.craftdistrict.CraftDistrict;
 import com.craftdistrict.block.FactoryFixtureBlock;
+import com.craftdistrict.block.GlassRailingBlock;
+import com.craftdistrict.block.MallSeatingBlock;
+import com.craftdistrict.block.MallIslandBlock;
 import com.craftdistrict.block.ConveyorEndStopBlock;
 import com.craftdistrict.block.DoorbellBlock;
 import com.craftdistrict.block.FactoryLineBlock;
@@ -454,6 +457,20 @@ public final class CraftDistrictBlocks {
                 () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.HATS, fixture(SoundType.METAL)));
         public static final RegistrySupplier<MallDisplayBlock.Wide> TIE_DISPLAY = register("tie_display",
                 () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.TIES, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> HOME_TEXTILE_SHELF = register("home_textile_shelf",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.HOME_TEXTILES, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> GIFT_SHOP_SHELF = register("gift_shop_shelf",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.GIFTS, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<GlassRailingBlock> GLASS_RAILING = register("glass_railing",
+                () -> new GlassRailingBlock(fixture(SoundType.GLASS)));
+        public static final RegistrySupplier<MallSeatingBlock> MALL_SEATING = register("mall_seating",
+                () -> new MallSeatingBlock(fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.PhotoBooth> PHOTO_BOOTH = register("photo_booth",
+                () -> new MallDisplayBlock.PhotoBooth(fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallIslandBlock.Seat> MALL_ISLAND_SEATING = register("mall_island_seating",
+                () -> new MallIslandBlock.Seat(fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallIslandBlock.Planter> MALL_ISLAND_PLANTER = register("mall_island_planter",
+                () -> new MallIslandBlock.Planter(fixture(SoundType.WOOD)));
 
         private static BlockBehaviour.Properties fixture(SoundType sound) {
             return BlockBehaviour.Properties.of().sound(sound).strength(1.4F).noOcclusion().pushReaction(PushReaction.BLOCK);

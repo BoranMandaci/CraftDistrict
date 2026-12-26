@@ -6,13 +6,22 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 //?}
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import com.craftdistrict.entity.Seating;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionResult;
+//? if <1.21 {
+/*import net.minecraft.world.InteractionHand;
+*///?}
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.Locale;
 
@@ -55,7 +64,7 @@ public final class MallDisplayBlock extends GameFixtureBlock {
     @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
     //?}
 
-    public static final class Wide extends GameFixtureBlock.Indexed {
+    public static class Wide extends GameFixtureBlock.Indexed {
         private static final IntegerProperty PART = IntegerProperty.create("part", 0, 3);
         public enum Design implements StringRepresentable {
             CLOTHING_RACK(Shapes.or(box(.6, 0, 1.2, 31.4, 1.12, 14.8),
@@ -121,9 +130,21 @@ public final class MallDisplayBlock extends GameFixtureBlock {
             TIES(Shapes.or(box(.5, 0, 2.2, 31.5, 1.25, 14), box(.5, 1.25, 3.35, 31.5, 18.55, 14),
                     box(.5, 18.55, 3.35, 1.12, 31.1, 14), box(30.88, 18.55, 3.35, 31.5, 31.1, 14),
                     box(1.12, 18.55, 7.13, 30.88, 31.1, 14), box(.5, 31.1, 3.35, 31.5, 32, 14))),
+            HOME_TEXTILES(merchandiseShelf()),
+            GIFTS(merchandiseShelf()),
+            PHOTO_BOOTH(Shapes.or(box(.5,0,1,10.5,29.7,14.5), box(10.5,0,13.8,31.5,29.7,15.5),
+                    box(30,0,1,31.5,29.7,13.8), box(.5,29.7,1,31.5,32,15.5),
+                    box(24.5,1.5,1,30,28.8,2.5), box(22.15,0,3.25,30,8.5,13.35),
+                    box(29.08,8.5,3.35,30,15,13.3))),
             SHELF(Shapes.or(box(.5, 0, 2, 31.5, 1.5, 14), box(.5, 1.5, 2, 1.5, 31, 14),
                     box(30.5, 1.5, 2, 31.5, 31, 14), box(1.5, 1.5, 3, 30.5, 31, 14),
                     box(.5, 31, 2, 31.5, 32, 14)));
+
+            private static VoxelShape merchandiseShelf() {
+                return Shapes.or(box(.5, 0, 2, 31.5, 1.5, 14.5), box(.5,1.5,2,1.4,31,14.5),
+                        box(30.6,1.5,2,31.5,31,14.5), box(1.4,1.5,3,30.6,31,14.5),
+                        box(.5,31,2,31.5,32,14.5));
+            }
 
             private static VoxelShape phone(int x) {
                 return box(x - 1.55, 16, 6, x + 1.55, 22.4, 10);
@@ -143,7 +164,7 @@ public final class MallDisplayBlock extends GameFixtureBlock {
 
         @Override public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
             VoxelShape shape = super.getBlockSupportShape(state, level, pos);
-            return (design == Design.SHELF || design == Design.SPORTS) && layout(state).height(partIndex(state)) == 1
+            return (design == Design.SHELF || design == Design.SPORTS || design == Design.HOME_TEXTILES || design == Design.GIFTS || design == Design.PHOTO_BOOTH) && layout(state).height(partIndex(state)) == 1
                     ? DecorationSupport.withTop(shape) : shape;
         }
 
@@ -153,6 +174,36 @@ public final class MallDisplayBlock extends GameFixtureBlock {
                 propertiesCodec()).apply(instance, Wide::new));
         @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
         //?}
+    }
+
+    /** The right-hand bottom cell contains a real seat facing the interior camera. */
+    public static final class PhotoBooth extends Wide implements SittableBlock {
+        public PhotoBooth(Properties properties) { super(Wide.Design.PHOTO_BOOTH, properties); }
+        @Override public boolean isSittable(BlockState state) { return partIndex(state) == 1; }
+        @Override public double seatHeight() { return 8.5 / 16; }
+        @Override public Direction seatFacing(BlockState state) { return state.getValue(FACING).getCounterClockWise(); }
+
+        private InteractionResult sit(BlockState state, Level level, BlockPos pos, Player player) {
+            if (!isSittable(state) || (!level.isClientSide && !isStructureComplete(state, level, pos))) return InteractionResult.PASS;
+            return Seating.sit(state, level, pos, player);
+        }
+
+        //? if >=1.21 {
+        @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            return sit(state, level, pos, player);
+        }
+        public static final MapCodec<PhotoBooth> CODEC = simpleCodec(PhotoBooth::new);
+        @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        //?} else {
+        /*@Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            return hand == InteractionHand.MAIN_HAND ? sit(state, level, pos, player) : InteractionResult.PASS;
+        }
+        *///?}
+
+        @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+            if (isSittable(state) && (!replacement.is(this) || !replacement.equals(state))) Seating.removeAt(level, pos);
+            super.onRemove(state, level, pos, replacement, moving);
+        }
     }
 
     private static VoxelShape electronicsTable(int width, VoxelShape devices) {
