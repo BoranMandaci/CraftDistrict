@@ -60,10 +60,16 @@ public final class LightingColors {
                         CraftDistrictBlocks.Hotel.DOUBLE_BED.get(),
                         CraftDistrictBlocks.Restaurant.TABLECLOTH_MODULAR_TABLE.get(), CraftDistrictBlocks.Game.BOWLING_BALL.get(),
                         CraftDistrictBlocks.Game.BOWLING_BALL_RETURN.get(),
+                        CraftDistrictBlocks.Sports.STADIUM_SEAT.get(), CraftDistrictBlocks.Sports.VIP_STADIUM_SEAT.get(),
+                        CraftDistrictBlocks.Sports.DUGOUT_SEAT.get(),
                         CraftDistrictBlocks.Factory.METAL_DRUM.get())).toArray(Block[]::new);
-        ColorHandlerRegistry.registerBlockColors((state, level, pos, tint) -> color(state, tint,
-                level == null || pos == null || tint < 0 || (tint & 0x1000000) == 0
-                        || (tint & 0x4000000) != 0 ? -1 : dye(pos)), tintable);
+        ColorHandlerRegistry.registerBlockColors((state, level, pos, tint) -> {
+            // Terrain debris asks for tint index zero, independent of the rendered quad tint.
+            if (tint == 0 && state.getBlock() instanceof com.craftdistrict.block.StadiumSeatBlock seat)
+                tint = 0x1000000 | seat.defaultColor();
+            return color(state, tint, level == null || pos == null || tint < 0 || (tint & 0x1000000) == 0
+                    || (tint & 0x4000000) != 0 ? -1 : dye(pos));
+        }, tintable);
         ColorHandlerRegistry.registerItemColors((stack, tint) -> color(tint, -1), tintable);
         LightDyeNetworking.receiveWith(LightingColors::receive);
         ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> clear());

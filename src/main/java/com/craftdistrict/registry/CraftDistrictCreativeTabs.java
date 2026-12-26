@@ -79,6 +79,7 @@ public final class CraftDistrictCreativeTabs {
 
         private static final List<Item> SPORTS = items(
                 Sports.GYM_RUBBER_FLOORING, Sports.GYM_MIRROR, Sports.GYM_LOCKERS,
+                Sports.PLAYER_LOCKER, Sports.EMPTY_PLAYER_LOCKER, Sports.LOCKER_ROOM_ISLAND,
                 CraftDistrictBlocks.FireStation.LOCKER_BENCH,
 
                 Sports.TREADMILL, Sports.EXERCISE_BIKE, Sports.ELLIPTICAL_TRAINER,
@@ -92,6 +93,7 @@ public final class CraftDistrictCreativeTabs {
                 Sports.ROLLED_YOGA_MAT_STACK, Sports.EXERCISE_BALL,
 
                 Sports.FOOTBALL_GOAL_POST, Sports.FOOTBALL_GOAL_NET, Sports.FOOTBALL,
+                Sports.STADIUM_SEAT, Sports.VIP_STADIUM_SEAT, Sports.DUGOUT_SEAT, Sports.ADVERTISING_BOARD,
 
                 Sports.BASKETBALL_POLE, Sports.BASKETBALL_HOOP, Sports.BASKETBALL,
 

@@ -122,6 +122,10 @@ import com.craftdistrict.block.SportsPostBlock;
 import com.craftdistrict.block.SportsDisplayBlock;
 import com.craftdistrict.block.TrampolineBlock;
 import com.craftdistrict.block.GymEquipmentBlock;
+import com.craftdistrict.block.StadiumSeatBlock;
+import com.craftdistrict.block.StadiumAdvertisingBoardBlock;
+import com.craftdistrict.block.PlayerLockerBlock;
+import com.craftdistrict.block.LockerRoomIslandBlock;
 import com.craftdistrict.block.GameFixtureBlock;
 import com.craftdistrict.block.GameTableBlock;
 import com.craftdistrict.block.BilliardCueRackBlock;
@@ -669,6 +673,20 @@ public final class CraftDistrictBlocks {
                 () -> new GymFloorPropBlock(GymFloorPropBlock.Design.EXERCISE_BALL, properties().strength(.4F).sound(SoundType.WOOL)));
         public static final RegistrySupplier<GymLockersBlock> GYM_LOCKERS =
                 register("gym_lockers", () -> new GymLockersBlock(properties()));
+        public static final RegistrySupplier<StadiumSeatBlock> STADIUM_SEAT =
+                register("stadium_seat", () -> new StadiumSeatBlock(StadiumSeatBlock.Design.STANDARD, properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<StadiumSeatBlock> VIP_STADIUM_SEAT =
+                register("vip_stadium_seat", () -> new StadiumSeatBlock(StadiumSeatBlock.Design.VIP, properties().sound(SoundType.WOOL)));
+        public static final RegistrySupplier<StadiumSeatBlock> DUGOUT_SEAT =
+                register("dugout_seat", () -> new StadiumSeatBlock(StadiumSeatBlock.Design.DUGOUT, properties().sound(SoundType.WOOL)));
+        public static final RegistrySupplier<StadiumAdvertisingBoardBlock> ADVERTISING_BOARD =
+                register("advertising_board", () -> new StadiumAdvertisingBoardBlock(properties().sound(SoundType.METAL)));
+        public static final RegistrySupplier<PlayerLockerBlock> PLAYER_LOCKER =
+                register("player_locker", () -> new PlayerLockerBlock(properties().sound(SoundType.WOOD)));
+        public static final RegistrySupplier<PlayerLockerBlock> EMPTY_PLAYER_LOCKER =
+                register("empty_player_locker", () -> new PlayerLockerBlock(properties().sound(SoundType.WOOD)));
+        public static final RegistrySupplier<LockerRoomIslandBlock> LOCKER_ROOM_ISLAND =
+                register("locker_room_island", () -> new LockerRoomIslandBlock(properties().sound(SoundType.WOOD)));
         public static final RegistrySupplier<FootballGoalPostBlock> FOOTBALL_GOAL_POST =
                 register("football_goal_post", () -> new FootballGoalPostBlock(properties().strength(1.5F)));
         public static final RegistrySupplier<FootballGoalNetBlock> FOOTBALL_GOAL_NET =
