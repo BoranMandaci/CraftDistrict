@@ -159,6 +159,7 @@ public final class CraftDistrictClient {
                     CraftDistrictBlocks.Game.TABLE_TENNIS_TABLE.get(), CraftDistrictBlocks.Game.DART_BOARD.get(),
                     CraftDistrictBlocks.Game.BASKETBALL_ARCADE_MACHINE.get(),
                     CraftDistrictBlocks.Game.FOUR_IN_A_ROW.get(), CraftDistrictBlocks.Game.CLAW_MACHINE.get(),
+                    CraftDistrictBlocks.Mall.GAMING_CONSOLE_DISPLAY.get(),
                     CraftDistrictBlocks.Game.HORIZONTAL_GAME_CONSOLE.get(), CraftDistrictBlocks.Game.UPRIGHT_GAME_CONSOLE.get(),
                     CraftDistrictBlocks.Game.TOWER_GAME_CONSOLE.get(), CraftDistrictBlocks.Game.VR_HEADSET.get(),
                     CraftDistrictBlocks.Game.GAMING_PC_TOWER.get(), CraftDistrictBlocks.Game.GAMING_PC_SETUP.get());

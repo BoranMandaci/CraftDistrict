@@ -442,6 +442,19 @@ public final class CraftDistrictBlocks {
                 () -> new MovingWalkwayBlock(BlockBehaviour.Properties.of().sound(SoundType.METAL)
                         .strength(2).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
+        public static final RegistrySupplier<MallDisplayBlock.Wide> LUGGAGE_DISPLAY = register("luggage_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.LUGGAGE, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> CAMERA_DISPLAY = register("camera_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.CAMERAS, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> GAMING_CONSOLE_DISPLAY = register("gaming_console_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.CONSOLES, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> VIDEO_GAME_SHELF = register("video_game_shelf",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.VIDEO_GAMES, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> HAT_DISPLAY = register("hat_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.HATS, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> TIE_DISPLAY = register("tie_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.TIES, fixture(SoundType.WOOD)));
+
         private static BlockBehaviour.Properties fixture(SoundType sound) {
             return BlockBehaviour.Properties.of().sound(sound).strength(1.4F).noOcclusion().pushReaction(PushReaction.BLOCK);
         }
