@@ -226,6 +226,10 @@ public final class EscalatorBlock extends StairBlock {
         BlockPos pos = ridingBlock(player);
         if (pos == null) return movement;
         BlockState state = player.level().getBlockState(pos);
+        if (state.getBlock() instanceof MovingWalkwayBlock) {
+            Direction direction = MovingWalkwayBlock.travelDirection(state);
+            return movement.add(direction.getStepX() * SPEED, 0, direction.getStepZ() * SPEED);
+        }
         if (state.getBlock() instanceof EscalatorLandingBlock landing) {
             BlockPos stair = landing.attachedFlight(state, player.level(), pos);
             if (stair == null) return movement;
@@ -282,6 +286,8 @@ public final class EscalatorBlock extends StairBlock {
             steps = block.treadBoxes[state.getValue(SHAPE).ordinal()][RestaurantKitchenBlock.turn(state)];
         } else if (state.getBlock() instanceof EscalatorLandingBlock landing && landing.attachedFlight(state, level, pos) != null) {
             steps = landing.movingSurfaces(state);
+        } else if (state.getBlock() instanceof MovingWalkwayBlock) {
+            steps = MovingWalkwayBlock.movingSurfaces(state);
         } else return Double.POSITIVE_INFINITY;
         double gap = Double.POSITIVE_INFINITY;
         for (AABB step : steps) {

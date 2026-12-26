@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "w": "craftdistrict:block/mall/mall_showroom",
+    "particle": "craftdistrict:block/mall/particle_metal",
+    "tread": "craftdistrict:block/mall/escalator_tread_up",
+    "comb": "craftdistrict:block/mall/escalator_comb",
+    "landing": "craftdistrict:block/mall/moving_walkway_landing"
+  },
+  "elements": [
+    {"name":"recessed deck","from":[0,0,0],"to":[16,0.125,16],"faces":{"down":{"texture":"#w","uv":[6.018,0.018,6.982,1.315333],"cullface":"down"}}},
+    {"name":"moving belt","from":[0,0,3],"to":[16,0.125,16],"faces":{"up":{"texture":"#tread","uv":[0.018,3.018,15.982,15.982]}}},
+    {"name":"stationary ribbed landing","from":[0,0,0],"to":[16,0.125,2.74],"faces":{"up":{"texture":"#landing","uv":[0.018,0.018,15.982,15.982]}}},
+    {"name":"metal comb edge","from":[0,0,2.74],"to":[16,0.125,3],"faces":{"up":{"texture":"#comb","uv":[0.018,0.018,15.982,1.982]}}}
+  ]
+}

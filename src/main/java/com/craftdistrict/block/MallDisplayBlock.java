@@ -78,6 +78,17 @@ public final class MallDisplayBlock extends GameFixtureBlock {
                     box(2, 16.65, 10.8, 14, 23.2, 14.2), box(18, 16.65, 10.8, 30, 23.2, 14.2)))),
             KEYBOARDS(electronicsTable(32, Shapes.or(
                     box(2, 16, 3, 15.5, 17.15, 12), box(16.5, 16, 3, 30, 17.15, 12)))),
+            JEWELRY(Shapes.or(box(.75, 0, 2, 31.25, 11, 14), box(.5, 11, 1.5, 31.5, 23, 14.5))),
+            BOOKS(Shapes.or(box(1, 0, 1.5, 31, 11, 14.5), box(.5, 11, 1, 31.5, 12, 15),
+                    box(1, 12, 1.5, 31, 16, 7), box(1, 12, 7, 31, 21, 10.5), box(1, 12, 10.5, 31, 25, 14.5))),
+            SPORTS(Shapes.or(box(.5, 0, 2, 31.5, 1, 14), box(.5, 1, 12.5, 31.5, 32, 14),
+                    box(.5, 31, 3, 31.5, 32, 12.5), box(1, 2, 4, 11, 30, 12.5),
+                    box(11, 1, 3, 31, 17, 12.5), box(12, 17, 6, 30, 31, 12.5))),
+            BALLS(Shapes.or(box(.5, 0, 2, 31.5, 1.5, 14), box(.5, 1.5, 12.5, 31.5, 32, 14),
+                    box(1, 1.5, 3, 31, 30, 12.5), box(.5, 30, 9, 31.5, 32, 12.5))),
+            TELEVISIONS(Shapes.or(box(1, 0, 2, 31, 10, 14), box(.5, 10, 1.5, 31.5, 11, 14.5),
+                    box(4, 11, 5, 7, 13, 11), box(25, 11, 5, 28, 13, 11),
+                    box(1, 13, 7, 31, 30.5, 8.5), box(7, 15, 8.5, 25, 24, 10))),
             SHELF(Shapes.or(box(.5, 0, 2, 31.5, 1.5, 14), box(.5, 1.5, 2, 1.5, 31, 14),
                     box(30.5, 1.5, 2, 31.5, 31, 14), box(1.5, 1.5, 3, 30.5, 31, 14),
                     box(.5, 31, 2, 31.5, 32, 14)));
@@ -100,7 +111,7 @@ public final class MallDisplayBlock extends GameFixtureBlock {
 
         @Override public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
             VoxelShape shape = super.getBlockSupportShape(state, level, pos);
-            return design == Design.SHELF && layout(state).height(partIndex(state)) == 1
+            return (design == Design.SHELF || design == Design.SPORTS) && layout(state).height(partIndex(state)) == 1
                     ? DecorationSupport.withTop(shape) : shape;
         }
 

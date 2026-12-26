@@ -177,6 +177,8 @@ import com.craftdistrict.item.EscalatorLandingBlockItem;
 import com.craftdistrict.block.EscalatorBlock;
 import com.craftdistrict.block.EscalatorLandingBlock;
 import com.craftdistrict.block.MallDisplayBlock;
+import com.craftdistrict.block.MovingWalkwayBlock;
+import com.craftdistrict.block.WallTelevisionDisplayBlock;
 import com.craftdistrict.block.MassageChairBlock;
 import com.craftdistrict.block.BaggageScannerBlock;
 import com.craftdistrict.block.HotelFixedShowerPanelBlock;
@@ -424,6 +426,21 @@ public final class CraftDistrictBlocks {
                 () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.SHELF, fixture(SoundType.WOOD)));
         public static final RegistrySupplier<MallDisplayBlock.Wide> KEYBOARD_MOUSE_DISPLAY = register("keyboard_mouse_display",
                 () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.KEYBOARDS, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> JEWELRY_DISPLAY = register("jewelry_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.JEWELRY, fixture(SoundType.GLASS)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> BOOK_DISPLAY = register("book_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.BOOKS, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> SPORTS_EQUIPMENT_SHELF = register("sports_equipment_shelf",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.SPORTS, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> TELEVISION_DISPLAY = register("television_display",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.TELEVISIONS, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MallDisplayBlock.Wide> BALL_RACK = register("ball_rack",
+                () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.BALLS, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<WallTelevisionDisplayBlock> WALL_TELEVISION_DISPLAY = register("wall_television_display",
+                () -> new WallTelevisionDisplayBlock(fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MovingWalkwayBlock> MOVING_WALKWAY = register("moving_walkway",
+                () -> new MovingWalkwayBlock(BlockBehaviour.Properties.of().sound(SoundType.METAL)
+                        .strength(2).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
         private static BlockBehaviour.Properties fixture(SoundType sound) {
             return BlockBehaviour.Properties.of().sound(sound).strength(1.4F).noOcclusion().pushReaction(PushReaction.BLOCK);

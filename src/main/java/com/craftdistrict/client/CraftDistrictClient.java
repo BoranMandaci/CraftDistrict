@@ -53,6 +53,10 @@ public final class CraftDistrictClient {
                 lines.add(Component.translatable("tooltip.craftdistrict.escalator_landing.place").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("tooltip.craftdistrict.escalator_landing.wrench").withStyle(ChatFormatting.GRAY));
             }
+            if (stack.is(CraftDistrictBlocks.Mall.MOVING_WALKWAY.get().asItem())) {
+                lines.add(Component.translatable("tooltip.craftdistrict.moving_walkway.place").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("tooltip.craftdistrict.moving_walkway.reverse").withStyle(ChatFormatting.GRAY));
+            }
         });
         // NeoForge's RegisterMenuScreensEvent runs before CLIENT_SETUP. Listen as soon as the menu types exist.
         // Fabric/Forge register directly, retaining their existing client-setup timing.
@@ -76,6 +80,7 @@ public final class CraftDistrictClient {
             ColorHandlerRegistry.registerItemColors((stack, tint) -> tint == 0 ? AccessCardScreen.cardColor(AccessCardItem.color(stack)) : -1,
                     CraftDistrictItems.ACCESS_CARD.get());
             RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Mall.ESCALATOR.get(),
+                    CraftDistrictBlocks.Mall.JEWELRY_DISPLAY.get(), CraftDistrictBlocks.Mall.MOVING_WALKWAY.get(),
                     CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get(), CraftDistrictBlocks.Mall.SHOE_DISPLAY.get(),
                     CraftDistrictBlocks.Mall.EYEWEAR_DISPLAY.get(),
                     CraftDistrictBlocks.Mall.WATCH_DISPLAY.get(), CraftDistrictBlocks.Mall.KEYBOARD_MOUSE_DISPLAY.get(),

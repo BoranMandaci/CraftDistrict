@@ -10,6 +10,7 @@ import com.craftdistrict.block.DiscoBallBlock;
 import com.craftdistrict.block.IndustrialPipeBlock;
 import com.craftdistrict.block.EscalatorBlock;
 import com.craftdistrict.block.EscalatorLandingBlock;
+import com.craftdistrict.block.MovingWalkwayBlock;
 import com.craftdistrict.block.KitchenExhaustDuctBlock;
 import com.craftdistrict.block.ModularDiningTableBlock;
 import com.craftdistrict.block.ConferenceTableBlock;
@@ -109,6 +110,8 @@ public final class WrenchItem extends Item {
             return action(context, state, () -> IndustrialPipeBlock.toggleSupport(state, level, pos, player));
         if (block instanceof EscalatorBlock escalator)
             return action(context, state, () -> escalator.reverse(state, level, pos, player));
+        if (block instanceof MovingWalkwayBlock walkway)
+            return action(context, state, () -> walkway.reverse(state, level, pos, player));
         if (block instanceof EscalatorLandingBlock landing)
             return action(context, state, () -> landing.configure(state, level, pos, player));
         if (block instanceof KitchenExhaustDuctBlock duct)
