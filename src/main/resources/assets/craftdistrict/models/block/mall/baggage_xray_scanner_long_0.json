@@ -3,7 +3,7 @@
   "ambientocclusion": false,
   "textures": {
     "atlas": "craftdistrict:block/mall/mall_equipment",
-    "particle": "craftdistrict:block/mall/particle_metal"
+    "particle": "craftdistrict:block/particles/particle_metal"
   },
   "elements": [
     {"name":"recessed foundation plinth","from":[0.55,0,0],"to":[15.45,1.35,16],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]}}},
@@ -12,19 +12,11 @@
     {"name":"rubber tunnel belt","from":[3.05,9.5,0],"to":[12.95,11.1,16],"faces":{"west":{"texture":"#atlas","uv":[8.125,0.25,9.875,3.75]},"east":{"texture":"#atlas","uv":[8.125,0.25,9.875,3.75]},"up":{"texture":"#atlas","uv":[6.125,0.25,7.875,3.75]},"down":{"texture":"#atlas","uv":[8.125,0.25,9.875,3.75]}}},
     {"name":"left shielded tunnel wall","from":[0.35,10.1,0],"to":[3.05,16,16],"faces":{"west":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]}}},
     {"name":"right shielded tunnel wall","from":[12.95,10.1,0],"to":[15.65,16,16],"faces":{"west":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"east":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]},"down":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]}}},
-    {"name":"bolted access skin","from":[0.23,12,0],"to":[0.35,16,7.6],"faces":{"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"south":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"service panel fastening","from":[0.2,12.45,6.82],"to":[0.23,12.77,7.14],"faces":{"west":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"bolted access skin","from":[0.23,12,8.0],"to":[0.35,16,16],"faces":{"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"north":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"safety marking","from":[0.2,12.7,9.1],"to":[0.23,15.2,11.6],"faces":{"west":{"texture":"#atlas","uv":[8.125,8.25,9.875,11.75]}}},
-    {"name":"service panel fastening","from":[0.2,12.45,8.45],"to":[0.23,12.77,8.77],"faces":{"west":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
+    {"name":"bolted access skin","from":[0.23,12,0],"to":[0.35,16,16],"faces":{"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"safety marking","from":[0.2,12.7,6.75],"to":[0.23,15.2,9.25],"faces":{"west":{"texture":"#atlas","uv":[8.125,8.25,9.875,11.75]}}},
     {"name":"base removable service cover","from":[0.86,2.1,0],"to":[1,7.5,16],"faces":{"west":{"texture":"#atlas","uv":[6.125,8.25,7.875,11.75]}}},
-    {"name":"base ventilation grille","from":[0.835,3,0],"to":[0.86,6.6,16],"faces":{"west":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}},
-    {"name":"bolted access skin","from":[15.65,12,0],"to":[15.77,16,7.6],"faces":{"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"south":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"service panel fastening","from":[15.77,12.45,6.82],"to":[15.8,12.77,7.14],"faces":{"east":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"bolted access skin","from":[15.65,12,8.0],"to":[15.77,16,16],"faces":{"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"north":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"safety marking","from":[15.77,12.7,9.1],"to":[15.8,15.2,11.6],"faces":{"east":{"texture":"#atlas","uv":[8.125,8.25,9.875,11.75]}}},
-    {"name":"service panel fastening","from":[15.77,12.45,8.45],"to":[15.8,12.77,8.77],"faces":{"east":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"base removable service cover","from":[15,2.1,0],"to":[15.14,7.5,16],"faces":{"east":{"texture":"#atlas","uv":[6.125,8.25,7.875,11.75]}}},
-    {"name":"base ventilation grille","from":[15.14,3,0],"to":[15.165,6.6,16],"faces":{"east":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}}
+    {"name":"bolted access skin","from":[15.65,12,0],"to":[15.77,16,16],"faces":{"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"down":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"safety marking","from":[15.77,12.7,6.75],"to":[15.8,15.2,9.25],"faces":{"east":{"texture":"#atlas","uv":[8.125,8.25,9.875,11.75]}}},
+    {"name":"base removable service cover","from":[15,2.1,0],"to":[15.14,7.5,16],"faces":{"east":{"texture":"#atlas","uv":[6.125,8.25,7.875,11.75]}}}
   ]
 }

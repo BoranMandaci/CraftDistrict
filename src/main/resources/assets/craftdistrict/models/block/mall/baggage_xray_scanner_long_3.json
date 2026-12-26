@@ -3,7 +3,7 @@
   "ambientocclusion": false,
   "textures": {
     "atlas": "craftdistrict:block/mall/mall_equipment",
-    "particle": "craftdistrict:block/mall/particle_metal"
+    "particle": "craftdistrict:block/particles/particle_metal"
   },
   "elements": [
     {"name":"left shielded tunnel wall","from":[0.35,0,0],"to":[3.05,6.55,16],"faces":{"west":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]},"east":{"texture":"#atlas","uv":[4.125,0.25,5.875,3.75]},"up":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]}}},
@@ -16,17 +16,9 @@
     {"name":"flush top service lid","from":[1.45,11.65,8.0],"to":[14.55,11.82,16],"faces":{"north":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]},"west":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]},"east":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]},"up":{"texture":"#atlas","uv":[2.125,0.25,3.875,3.75]},"down":{"texture":"#atlas","uv":[4.125,8.25,5.875,11.75]}}},
     {"name":"recessed lid fastening","from":[1.85,11.82,8.38],"to":[2.2,11.86,8.73],"faces":{"up":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
     {"name":"recessed lid fastening","from":[13.8,11.82,8.38],"to":[14.15,11.86,8.73],"faces":{"up":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"bolted access skin","from":[0.23,0,0],"to":[0.35,5.25,7.6],"faces":{"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"south":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"cooling grille inset","from":[0.2,0.5,0],"to":[0.23,3.9,6.5],"faces":{"west":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}},
-    {"name":"service panel fastening","from":[0.2,4.45,6.82],"to":[0.23,4.77,7.14],"faces":{"west":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"bolted access skin","from":[0.23,0,8.0],"to":[0.35,5.25,16],"faces":{"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"north":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"cooling grille inset","from":[0.2,0.5,9.1],"to":[0.23,3.9,16],"faces":{"west":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}},
-    {"name":"service panel fastening","from":[0.2,4.45,8.45],"to":[0.23,4.77,8.77],"faces":{"west":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"bolted access skin","from":[15.65,0,0],"to":[15.77,5.25,7.6],"faces":{"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"south":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"cooling grille inset","from":[15.77,0.5,0],"to":[15.8,3.9,6.5],"faces":{"east":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}},
-    {"name":"service panel fastening","from":[15.77,4.45,6.82],"to":[15.8,4.77,7.14],"faces":{"east":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}},
-    {"name":"bolted access skin","from":[15.65,0,8.0],"to":[15.77,5.25,16],"faces":{"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"north":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
-    {"name":"cooling grille inset","from":[15.77,0.5,9.1],"to":[15.8,3.9,16],"faces":{"east":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}},
-    {"name":"service panel fastening","from":[15.77,4.45,8.45],"to":[15.8,4.77,8.77],"faces":{"east":{"texture":"#atlas","uv":[12.125,4.25,13.875,7.75]}}}
+    {"name":"bolted access skin","from":[0.23,0,0],"to":[0.35,5.25,16],"faces":{"west":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"cooling grille inset","from":[0.2,0.5,1.0],"to":[0.23,3.9,15.0],"faces":{"west":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}},
+    {"name":"bolted access skin","from":[15.65,0,0],"to":[15.77,5.25,16],"faces":{"east":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]},"up":{"texture":"#atlas","uv":[0.125,0.25,1.875,3.75]}}},
+    {"name":"cooling grille inset","from":[15.77,0.5,1.0],"to":[15.8,3.9,15.0],"faces":{"east":{"texture":"#atlas","uv":[2.125,4.25,3.875,7.75]}}}
   ]
 }
