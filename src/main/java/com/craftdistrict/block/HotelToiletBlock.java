@@ -14,9 +14,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Uses the same server-owned seat and cleanup as the other decorative chairs. */
 public final class HotelToiletBlock extends RestaurantSeatBlock {
     private static final VoxelShape[] SHAPES = RestaurantKitchenBlock.rotations(Shapes.or(
-            box(4, 0, 3, 12, 5.5, 15.5), box(2.625, 5.5, 1.625, 13.375, 9.875, 12.375),
-            box(5.75, 5.5, 12.25, 10.25, 9.25, 13), box(3.75, 4.25, 13, 12.25, 15.75, 16),
-            box(3.25, 10.25, 12.125, 12.75, 19.5, 12.625)).optimize());
+            box(4.3, 0, 3.7, 11.7, 4.35, 15.5),
+            box(3.9, 4.35, 2.95, 12.1, 5.65, 12.5),
+            box(3.35, 5.65, 2.45, 12.65, 7, 12.5),
+            box(2.4, 7, 1.3, 13.6, 9.875, 13.1),
+            box(4.65, 4.35, 12.5, 11.35, 9.15, 15.6),
+            box(3.55, 9.15, 13, 12.45, 15.82, 16),
+            box(4, 9.875, 11.83, 12, 10.4, 13.15),
+            box(5, 10.25, 12.3, 11, 11.1, 13.04),
+            box(3.8, 11.1, 12.3, 12.2, 12.5, 13.04),
+            box(3.25, 12.5, 12.3, 12.75, 16.75, 13.04),
+            box(3.8, 16.75, 12.3, 12.2, 18.15, 13.04),
+            box(5, 18.15, 12.3, 11, 19, 13.04)).optimize());
     //? if >=1.21 {
     public static final MapCodec<HotelToiletBlock> CODEC = simpleCodec(HotelToiletBlock::new);
     //?}

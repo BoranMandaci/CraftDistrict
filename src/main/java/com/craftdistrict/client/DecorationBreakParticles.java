@@ -132,6 +132,11 @@ public final class DecorationBreakParticles {
                 || state.getBlock() instanceof PoliceTabletopWeaponBlock
                 || state.is(CraftDistrictBlocks.Hotel.THREE_BLOCK_ELEVATOR_DOOR.get())
                 || state.is(CraftDistrictBlocks.Hotel.MODERN_BATHTUB.get())
+                || state.is(CraftDistrictBlocks.Hospital.MORGUE_DRAWER.get())
+                || state.is(CraftDistrictBlocks.Hospital.AUTOPSY_TABLE.get())
+                || state.is(CraftDistrictBlocks.Hospital.BENCHTOP_CENTRIFUGE.get())
+                || state.is(CraftDistrictBlocks.Hospital.SAMPLE_TUBE_RACK.get())
+                || state.is(CraftDistrictBlocks.Hospital.SAMPLE_REFRIGERATOR.get())
                 || state.is(CraftDistrictBlocks.Restaurant.CAFE_MENU_SCREEN.get())
                 || state.is(CraftDistrictBlocks.Bank.ATM_MACHINE.get())
                 || state.is(CraftDistrictBlocks.Bank.LOGO_SIGN.get())
