@@ -1,11 +1,5 @@
 {
-  "parent": "minecraft:block/block",
-  "ambientocclusion": true,
-  "textures": {
-    "fixtures": "craftdistrict:block/hotel/bathroom_fixtures",
-    "particle": "craftdistrict:block/particles/particle_white",
-    "rounded": "craftdistrict:block/hotel/bathroom_round_surfaces"
-  },
+  "parent": "craftdistrict:block/hotel/hotel_toilet_paper_holder",
   "display": {
     "gui": {
       "rotation": [
@@ -126,34 +120,5 @@
         0.55
       ]
     }
-  },
-  "elements": [
-    {"name":"wall mounting plate","from":[4.25,8.35,15.62],"to":[5.95,10.65,16],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"south":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"west":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"down":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"up":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"rounded wall plate lower bevel","from":[4.55,8.1,15.72],"to":[5.65,8.35,16],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"south":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"west":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"down":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"rounded wall plate upper bevel","from":[4.55,10.65,15.72],"to":[5.65,10.9,16],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"south":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"west":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"up":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"mount collar","from":[4.57,9.08,15.27],"to":[5.63,9.92,15.62],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"west":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"down":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"up":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"brushed metal support","from":[4.75,9.2,12.78],"to":[5.45,9.8,15.27],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"west":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"down":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"up":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"roll spindle","from":[5.45,9.23,12.73],"to":[11.12,9.77,13.27],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"south":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"west":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"down":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"up":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"raised metal end stop","from":[10.7,9.07,12.56],"to":[11.16,9.93,13.44],"faces":{"north":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"south":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"east":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"down":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]},"up":{"texture":"#fixtures","uv":[4.018,4.018,7.982,7.982]}}},
-    {"name":"hanging paper sheet","from":[5.9,5.95,11.11],"to":[10.52,9.5,11.2],"faces":{"north":{"texture":"#fixtures","uv":[4.018,8.018,7.982,11.982]},"south":{"texture":"#fixtures","uv":[4.018,8.018,7.982,11.982]},"west":{"texture":"#fixtures","uv":[4.018,8.018,7.982,11.982]},"east":{"texture":"#fixtures","uv":[4.018,8.018,7.982,11.982]},"down":{"texture":"#fixtures","uv":[4.018,8.018,7.982,11.982]},"up":{"texture":"#fixtures","uv":[4.018,8.018,7.982,11.982]}}},
-    {"name":"gently curled paper end","from":[5.9,5.15,11.11],"to":[10.52,5.95,11.2],"faces":{"north":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]},"south":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]},"west":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]},"east":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]},"down":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]},"up":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":22.5,"origin":[8,5.95,11.11]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,11.3,12.641958],"to":[10.7,11.3,13.358042],"faces":{"up":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}}},
-    {"name":"faceted paper roll outer surface","from":[5.72,11.162983,13.330788],"to":[10.7,11.162983,14.046872],"faces":{"up":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":22.5,"origin":[8,11.162983,13.68883]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,10.772792,13.91475],"to":[10.7,10.772792,14.630834],"faces":{"up":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":45.0,"origin":[8,10.772792,14.272792]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,9.830788,14.662983],"to":[10.7,10.546872,14.662983],"faces":{"south":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":-22.5,"origin":[8,10.18883,14.662983]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,9.141958,14.8],"to":[10.7,9.858042,14.8],"faces":{"south":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}}},
-    {"name":"faceted paper roll outer surface","from":[5.72,8.453128,14.662983],"to":[10.7,9.169212,14.662983],"faces":{"south":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":22.5,"origin":[8,8.81117,14.662983]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,8.227208,13.91475],"to":[10.7,8.227208,14.630834],"faces":{"down":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":-45.0,"origin":[8,8.227208,14.272792]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,7.837017,13.330788],"to":[10.7,7.837017,14.046872],"faces":{"down":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":-22.5,"origin":[8,7.837017,13.68883]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,7.7,12.641958],"to":[10.7,7.7,13.358042],"faces":{"down":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}}},
-    {"name":"faceted paper roll outer surface","from":[5.72,7.837017,11.953128],"to":[10.7,7.837017,12.669212],"faces":{"down":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":22.5,"origin":[8,7.837017,12.31117]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,8.227208,11.369166],"to":[10.7,8.227208,12.08525],"faces":{"down":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":45.0,"origin":[8,8.227208,11.727208]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,8.453128,11.337017],"to":[10.7,9.169212,11.337017],"faces":{"north":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":-22.5,"origin":[8,8.81117,11.337017]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,9.141958,11.2],"to":[10.7,9.858042,11.2],"faces":{"north":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}}},
-    {"name":"faceted paper roll outer surface","from":[5.72,9.830788,11.337017],"to":[10.7,10.546872,11.337017],"faces":{"north":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":22.5,"origin":[8,10.18883,11.337017]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,10.772792,11.369166],"to":[10.7,10.772792,12.08525],"faces":{"up":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":-45.0,"origin":[8,10.772792,11.727208]}},
-    {"name":"faceted paper roll outer surface","from":[5.72,11.162983,11.953128],"to":[10.7,11.162983,12.669212],"faces":{"up":{"texture":"#fixtures","uv":[12.018,4.018,15.982,7.982]}},"rotation":{"axis":"x","angle":-22.5,"origin":[8,11.162983,12.31117]}},
-    {"name":"faceted paper wound end","from":[5.72,7.7,11.2],"to":[5.72,11.3,14.8],"faces":{"west":{"texture":"#rounded","uv":[12.004,4.004,15.996,7.996]}}},
-    {"name":"faceted paper wound end","from":[10.7,7.7,11.2],"to":[10.7,11.3,14.8],"faces":{"east":{"texture":"#rounded","uv":[12.004,4.004,15.996,7.996]}}}
-  ]
+  }
 }

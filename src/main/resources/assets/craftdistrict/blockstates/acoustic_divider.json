@@ -198,9 +198,19 @@
     },
     {
       "when": {
-        "connections": "5",
-        "down": "false",
-        "up": "false"
+        "OR": [
+          {
+            "connections": "5",
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "east|west",
+            "down": "false",
+            "up": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_5_00"
@@ -208,9 +218,19 @@
     },
     {
       "when": {
-        "connections": "5",
-        "down": "false",
-        "up": "true"
+        "OR": [
+          {
+            "connections": "5",
+            "down": "false",
+            "up": "true"
+          },
+          {
+            "connections": "0",
+            "facing": "east|west",
+            "down": "false",
+            "up": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_5_01"
@@ -218,9 +238,19 @@
     },
     {
       "when": {
-        "connections": "5",
-        "down": "true",
-        "up": "false"
+        "OR": [
+          {
+            "connections": "5",
+            "down": "true",
+            "up": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "east|west",
+            "down": "true",
+            "up": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_5_10"
@@ -228,9 +258,19 @@
     },
     {
       "when": {
-        "connections": "5",
-        "down": "true",
-        "up": "true"
+        "OR": [
+          {
+            "connections": "5",
+            "down": "true",
+            "up": "true"
+          },
+          {
+            "connections": "0",
+            "facing": "east|west",
+            "down": "true",
+            "up": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_5_11"
@@ -238,8 +278,17 @@
     },
     {
       "when": {
-        "connections": "5",
-        "up": "false"
+        "OR": [
+          {
+            "connections": "5",
+            "up": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "east|west",
+            "up": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_top_5"
@@ -443,9 +492,19 @@
     },
     {
       "when": {
-        "connections": "10",
-        "down": "false",
-        "up": "false"
+        "OR": [
+          {
+            "connections": "10",
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "north|south",
+            "down": "false",
+            "up": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_10_00"
@@ -453,9 +512,19 @@
     },
     {
       "when": {
-        "connections": "10",
-        "down": "false",
-        "up": "true"
+        "OR": [
+          {
+            "connections": "10",
+            "down": "false",
+            "up": "true"
+          },
+          {
+            "connections": "0",
+            "facing": "north|south",
+            "down": "false",
+            "up": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_10_01"
@@ -463,9 +532,19 @@
     },
     {
       "when": {
-        "connections": "10",
-        "down": "true",
-        "up": "false"
+        "OR": [
+          {
+            "connections": "10",
+            "down": "true",
+            "up": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "north|south",
+            "down": "true",
+            "up": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_10_10"
@@ -473,9 +552,19 @@
     },
     {
       "when": {
-        "connections": "10",
-        "down": "true",
-        "up": "true"
+        "OR": [
+          {
+            "connections": "10",
+            "down": "true",
+            "up": "true"
+          },
+          {
+            "connections": "0",
+            "facing": "north|south",
+            "down": "true",
+            "up": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_panel_10_11"
@@ -483,8 +572,17 @@
     },
     {
       "when": {
-        "connections": "10",
-        "up": "false"
+        "OR": [
+          {
+            "connections": "10",
+            "up": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "north|south",
+            "up": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_top_10"
@@ -737,224 +835,17 @@
     },
     {
       "when": {
-        "connections": "0",
-        "facing": "north",
-        "down": "false",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_00"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "north",
-        "down": "false",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_01"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "north",
-        "down": "true",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_10"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "north",
-        "down": "true",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_11"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "north",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_top_10"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "east",
-        "down": "false",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_00"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "east",
-        "down": "false",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_01"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "east",
-        "down": "true",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_10"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "east",
-        "down": "true",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_11"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "east",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_top_5"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "south",
-        "down": "false",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_00"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "south",
-        "down": "false",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_01"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "south",
-        "down": "true",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_10"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "south",
-        "down": "true",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_10_11"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "south",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_top_10"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "west",
-        "down": "false",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_00"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "west",
-        "down": "false",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_01"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "west",
-        "down": "true",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_10"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "west",
-        "down": "true",
-        "up": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_panel_5_11"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "west",
-        "up": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_top_5"
-      }
-    },
-    {
-      "when": {
-        "connections": "2|8|10|11|14|15",
-        "down": "false"
+        "OR": [
+          {
+            "connections": "10|11|14|15|2|8",
+            "down": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "north|south",
+            "down": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_floor_support"
@@ -962,8 +853,17 @@
     },
     {
       "when": {
-        "connections": "1|4|5|7|13",
-        "down": "false"
+        "OR": [
+          {
+            "connections": "1|13|4|5|7",
+            "down": "false"
+          },
+          {
+            "connections": "0",
+            "facing": "east|west",
+            "down": "false"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_floor_support",
@@ -986,48 +886,6 @@
       },
       "apply": {
         "model": "craftdistrict:block/office/acoustic_divider_floor_support_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "north",
-        "down": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_floor_support"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "east",
-        "down": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_floor_support",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "south",
-        "down": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_floor_support"
-      }
-    },
-    {
-      "when": {
-        "connections": "0",
-        "facing": "west",
-        "down": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/acoustic_divider_floor_support",
         "y": 90
       }
     }

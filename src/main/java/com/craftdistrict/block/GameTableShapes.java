@@ -153,14 +153,21 @@ final class GameTableShapes {
     }
 
     private static Layout layout(int width, int length, VoxelShape collision, VoxelShape details) {
-        VoxelShape outline = Shapes.or(collision, details);
+        boolean shared = details.isEmpty();
+        VoxelShape outline = shared ? collision : Shapes.or(collision, details);
         VoxelShape[][] collisions = new VoxelShape[width * length][];
-        VoxelShape[][] outlines = new VoxelShape[width * length][];
+        VoxelShape[][] outlines = shared ? collisions : new VoxelShape[width * length][];
         for (int i = 0; i < collisions.length; i++) {
             int x = i % width;
             int z = i / width;
-            collisions[i] = rotations(Shapes.join(collision.move(-x, 0, -z), Shapes.block(), BooleanOp.AND));
-            outlines[i] = rotations(Shapes.join(outline.move(-x, 0, -z), Shapes.block(), BooleanOp.AND));
+            VoxelShape cell = Shapes.join(collision.move(-x, 0, -z), Shapes.block(), BooleanOp.AND);
+            collisions[i] = rotations(cell);
+            if (!shared) {
+                VoxelShape outlineCell = Shapes.join(outline.move(-x, 0, -z), Shapes.block(), BooleanOp.AND);
+                outlines[i] = !Shapes.joinIsNotEmpty(outlineCell, cell, BooleanOp.ONLY_FIRST)
+                        && !Shapes.joinIsNotEmpty(cell, outlineCell, BooleanOp.ONLY_FIRST)
+                        ? collisions[i] : rotations(outlineCell);
+            }
         }
         return new Layout(width, collisions, outlines);
     }

@@ -23,19 +23,51 @@ object DistributionJson {
     }
 
     @Suppress("UNCHECKED_CAST")
-    fun model(value: Any?, key: String = ""): Any? = when (value) {
+    private fun omitDefaultUvs(element: MutableMap<String, Any?>) {
+        fun coordinates(key: String): List<Float>? {
+            val values = element[key] as? List<*> ?: return null
+            if (values.size != 3 || values.any { it !is Number }) return null
+            return values.map { (it as Number).toFloat() }
+        }
+        val (x, y, z) = coordinates("from") ?: return
+        val (X, Y, Z) = coordinates("to") ?: return
+        val faces = element["faces"] as? Map<*, *> ?: return
+        for ((direction, value) in faces) {
+            val face = value as? MutableMap<String, Any?> ?: continue
+            val uv = face["uv"] as? List<*> ?: continue
+            if (uv.size != 4 || uv.any { it !is Number }) continue
+            // Vanilla BlockElement.uvsByFace (1.20.1 and 1.21.1).
+            val defaultUv = when (direction) {
+                "down" -> floatArrayOf(x, 16f - Z, X, 16f - z)
+                "up" -> floatArrayOf(x, z, X, Z)
+                "north" -> floatArrayOf(16f - X, 16f - Y, 16f - x, 16f - y)
+                "south" -> floatArrayOf(x, 16f - Y, X, 16f - y)
+                "west" -> floatArrayOf(z, 16f - Y, Z, 16f - y)
+                "east" -> floatArrayOf(16f - Z, 16f - Y, 16f - z, 16f - y)
+                else -> continue
+            }
+            if (uv.indices.all { (uv[it] as Number).toFloat().toRawBits() == defaultUv[it].toRawBits() }) {
+                face.remove("uv")
+            }
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    fun model(value: Any?, key: String = "", vanillaUvs: Boolean = true): Any? = when (value) {
         is MutableMap<*, *> -> (value as MutableMap<String, Any?>).apply {
-            keys.toList().forEach { name -> this[name] = model(this[name], name) }
+            val useVanillaUvs = vanillaUvs && !(key.isEmpty() && containsKey("loader"))
+            keys.toList().forEach { name -> this[name] = model(this[name], name, useVanillaUvs) }
             if (containsKey("from") && containsKey("to")) {
                 remove("name") // Editor-only labels remain in the editable source models.
                 if (get("shade") == true) remove("shade") // Vanilla's element default.
+                if (useVanillaUvs && key == "elements") omitDefaultUvs(this)
             }
             if (key == "rotation" && get("rescale") == false) remove("rescale")
             if (containsKey("texture") && (get("rotation") as? Number)?.toDouble() == 0.0) remove("rotation")
         }
         is List<*> -> if (key in vectors && value.all { it is Number }) {
             value.map { modelFloat(it as Number) }
-        } else value.map { model(it, key) }
+        } else value.map { model(it, key, vanillaUvs) }
         else -> value
     }
 }

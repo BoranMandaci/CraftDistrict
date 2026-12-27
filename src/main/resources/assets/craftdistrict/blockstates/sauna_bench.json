@@ -3,7 +3,7 @@
     {
       "when": {
         "facing": "north",
-        "connection": "single"
+        "connection": "left_end|middle|right_end|single|supported_middle"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_straight"
@@ -12,7 +12,7 @@
     {
       "when": {
         "facing": "north",
-        "connection": "single"
+        "connection": "left_end|single"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end"
@@ -21,7 +21,7 @@
     {
       "when": {
         "facing": "north",
-        "connection": "single"
+        "connection": "right_end|single"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end"
@@ -29,17 +29,102 @@
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "left_end"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "inner_left_left_end|inner_left_middle|inner_left_right_end|inner_left_single"
+          },
+          {
+            "facing": "east",
+            "connection": "inner_right_left_end|inner_right_middle|inner_right_right_end|inner_right_single"
+          },
+          {
+            "facing": "south",
+            "connection": "outer_left_left_end|outer_left_middle|outer_left_right_end|outer_left_single"
+          },
+          {
+            "facing": "west",
+            "connection": "outer_right_left_end|outer_right_middle|outer_right_right_end|outer_right_single"
+          }
+        ]
       },
       "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight"
+        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
       }
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "left_end"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "inner_left_left_end|inner_left_single"
+          },
+          {
+            "facing": "east",
+            "connection": "inner_right_left_end|inner_right_single"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "inner_left_right_end|inner_left_single"
+          },
+          {
+            "facing": "east",
+            "connection": "inner_right_right_end|inner_right_single"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "inner_right_left_end|inner_right_middle|inner_right_right_end|inner_right_single"
+          },
+          {
+            "facing": "east",
+            "connection": "outer_left_left_end|outer_left_middle|outer_left_right_end|outer_left_single"
+          },
+          {
+            "facing": "south",
+            "connection": "outer_right_left_end|outer_right_middle|outer_right_right_end|outer_right_single"
+          },
+          {
+            "facing": "west",
+            "connection": "inner_left_left_end|inner_left_middle|inner_left_right_end|inner_left_single"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "inner_right_left_end|inner_right_single"
+          },
+          {
+            "facing": "west",
+            "connection": "inner_left_left_end|inner_left_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end"
@@ -47,128 +132,64 @@
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "right_end"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "inner_right_right_end|inner_right_single"
+          },
+          {
+            "facing": "south",
+            "connection": "outer_left_right_end"
+          },
+          {
+            "facing": "west",
+            "connection": "inner_left_right_end|inner_left_single|outer_right_right_end"
+          }
+        ]
       },
       "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "supported_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
+        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
         "y": 270
       }
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "inner_right_single"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "outer_left_left_end|outer_left_middle|outer_left_right_end|outer_left_single"
+          },
+          {
+            "facing": "east",
+            "connection": "outer_right_left_end|outer_right_middle|outer_right_right_end|outer_right_single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_left_left_end|inner_left_middle|inner_left_right_end|inner_left_single"
+          },
+          {
+            "facing": "west",
+            "connection": "inner_right_left_end|inner_right_middle|inner_right_right_end|inner_right_single"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "outer_left_left_end|outer_left_single"
+          },
+          {
+            "facing": "east",
+            "connection": "outer_right_left_end|outer_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end"
@@ -176,86 +197,16 @@
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "inner_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_single"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "outer_left_right_end|outer_left_single"
+          },
+          {
+            "facing": "east",
+            "connection": "outer_right_right_end|outer_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end",
@@ -264,57 +215,24 @@
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_right_single"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "outer_right_left_end|outer_right_middle|outer_right_right_end|outer_right_single"
+          },
+          {
+            "facing": "east",
+            "connection": "inner_left_left_end|inner_left_middle|inner_left_right_end|inner_left_single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_right_left_end|inner_right_middle|inner_right_right_end|inner_right_single"
+          },
+          {
+            "facing": "west",
+            "connection": "outer_left_left_end|outer_left_middle|outer_left_right_end|outer_left_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
@@ -323,8 +241,20 @@
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "outer_right_single"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "outer_right_left_end|outer_right_single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_left_left_end|inner_left_single"
+          },
+          {
+            "facing": "west",
+            "connection": "inner_right_left_end|inner_right_single|outer_left_left_end|outer_left_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end",
@@ -333,255 +263,16 @@
     },
     {
       "when": {
-        "facing": "north",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "connection": "outer_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "supported_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_right_single"
+        "OR": [
+          {
+            "facing": "north",
+            "connection": "outer_right_right_end|outer_right_single"
+          },
+          {
+            "facing": "west",
+            "connection": "outer_left_right_end|outer_left_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end"
@@ -590,16 +281,25 @@
     {
       "when": {
         "facing": "east",
-        "connection": "inner_right_left_end"
+        "connection": "left_end|middle|right_end|single|supported_middle"
       },
       "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
+        "model": "craftdistrict:block/hotel/sauna_bench_straight",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "east",
-        "connection": "inner_right_left_end"
+        "OR": [
+          {
+            "facing": "east",
+            "connection": "left_end|outer_left_left_end|outer_left_single|single"
+          },
+          {
+            "facing": "south",
+            "connection": "outer_right_left_end|outer_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end",
@@ -608,134 +308,56 @@
     },
     {
       "when": {
-        "facing": "east",
-        "connection": "inner_right_right_end"
+        "OR": [
+          {
+            "facing": "east",
+            "connection": "inner_left_right_end|right_end|single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_right_right_end"
+          }
+        ]
       },
       "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
+        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
+        "y": 90
       }
     },
     {
       "when": {
-        "facing": "east",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "inner_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_single"
+        "OR": [
+          {
+            "facing": "east",
+            "connection": "inner_left_left_end|inner_left_single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_right_left_end|inner_right_single|outer_left_left_end|outer_left_single"
+          },
+          {
+            "facing": "west",
+            "connection": "outer_right_left_end|outer_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
         "y": 180
       }
     },
     {
       "when": {
-        "facing": "east",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_single"
+        "OR": [
+          {
+            "facing": "east",
+            "connection": "inner_left_single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end",
@@ -744,57 +366,30 @@
     },
     {
       "when": {
-        "facing": "east",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_right_end"
+        "OR": [
+          {
+            "facing": "east",
+            "connection": "outer_left_right_end|outer_left_single"
+          },
+          {
+            "facing": "south",
+            "connection": "inner_left_right_end|inner_left_single|outer_right_right_end|outer_right_single"
+          },
+          {
+            "facing": "west",
+            "connection": "inner_right_right_end|inner_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "connection": "outer_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
         "y": 180
       }
     },
     {
       "when": {
         "facing": "south",
-        "connection": "single"
+        "connection": "left_end|middle|right_end|single|supported_middle"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_straight",
@@ -804,7 +399,7 @@
     {
       "when": {
         "facing": "south",
-        "connection": "single"
+        "connection": "left_end|single"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end",
@@ -814,7 +409,7 @@
     {
       "when": {
         "facing": "south",
-        "connection": "single"
+        "connection": "right_end|single"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end",
@@ -823,384 +418,26 @@
     },
     {
       "when": {
-        "facing": "south",
-        "connection": "left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "right_end"
+        "OR": [
+          {
+            "facing": "south",
+            "connection": "outer_left_single"
+          },
+          {
+            "facing": "west",
+            "connection": "outer_right_single"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "supported_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "inner_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "connection": "outer_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
         "y": 270
       }
     },
     {
       "when": {
         "facing": "west",
-        "connection": "single"
+        "connection": "left_end|middle|right_end|single|supported_middle"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_straight",
@@ -1210,7 +447,7 @@
     {
       "when": {
         "facing": "west",
-        "connection": "single"
+        "connection": "left_end|single"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_left_end",
@@ -1220,383 +457,11 @@
     {
       "when": {
         "facing": "west",
-        "connection": "single"
+        "connection": "right_end|single"
       },
       "apply": {
         "model": "craftdistrict:block/hotel/sauna_bench_right_end",
         "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "supported_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_straight",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "inner_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_left_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_single"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_left_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_left_end",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_right_end"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_right_end",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "connection": "outer_right_middle"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/sauna_bench_diagonal"
       }
     }
   ]

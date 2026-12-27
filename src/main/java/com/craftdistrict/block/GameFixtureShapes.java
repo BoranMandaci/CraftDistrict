@@ -168,12 +168,22 @@ final class GameFixtureShapes {
 
     static Layout packed(int width, int depth, int upperRows, int topRows, VoxelShape collision, VoxelShape details) {
         int size = width * (depth + upperRows + topRows);
-        var layout = new Layout(width, depth, upperRows, topRows, new VoxelShape[size][], new VoxelShape[size][]);
-        VoxelShape outline = Shapes.or(collision, details);
+        VoxelShape[][] collisionShapes = new VoxelShape[size][];
+        boolean shared = details.isEmpty();
+        VoxelShape[][] outlineShapes = shared ? collisionShapes : new VoxelShape[size][];
+        var layout = new Layout(width, depth, upperRows, topRows, collisionShapes, outlineShapes);
+        VoxelShape outline = shared ? collision : Shapes.or(collision, details);
         for (int i = 0; i < size; i++) {
             int x = layout.column(i), y = layout.height(i), z = layout.row(i);
-            layout.collision()[i] = rotations(Shapes.join(collision.move(-x, -y, -z), Shapes.block(), BooleanOp.AND));
-            layout.outline()[i] = rotations(Shapes.join(outline.move(-x, -y, -z), Shapes.block(), BooleanOp.AND));
+            VoxelShape cell = Shapes.join(collision.move(-x, -y, -z), Shapes.block(), BooleanOp.AND);
+            collisionShapes[i] = rotations(cell);
+            if (!shared) {
+                VoxelShape outlineCell = Shapes.join(outline.move(-x, -y, -z), Shapes.block(), BooleanOp.AND);
+                // Details outside this cell do not require another four rotated shapes.
+                outlineShapes[i] = !Shapes.joinIsNotEmpty(outlineCell, cell, BooleanOp.ONLY_FIRST)
+                        && !Shapes.joinIsNotEmpty(cell, outlineCell, BooleanOp.ONLY_FIRST)
+                        ? collisionShapes[i] : rotations(outlineCell);
+            }
         }
         return layout;
     }

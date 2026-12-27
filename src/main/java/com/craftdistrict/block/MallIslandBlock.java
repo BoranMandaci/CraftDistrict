@@ -49,14 +49,18 @@ public abstract class MallIslandBlock extends RotatableDecorationBlock {
     static {
         VoxelShape[] pads = RestaurantKitchenBlock.rotations(box(2.2,7.5,1.4,13.8,8.65,11.1));
         VoxelShape cornerPad = box(2.4,7.5,2.4,13.6,8.65,13.6);
+        VoxelShape foliage = box(1.3,12.1,1.3,14.7,20.6,14.7);
+        VoxelShape[] rims = new VoxelShape[16];
+        for (int joined = 0; joined < rims.length; joined++) rims[joined] = footprint(joined, 1.6, 7.5, 12.1);
         for (int base = 0; base < 16; base++) {
             VoxelShape deck = footprint(base, .25, 0, 7.5);
-            for (int turn = 0; turn < 4; turn++) SEAT_SHAPES[base][turn] = Shapes.or(deck, isCorner(base) ? cornerPad : pads[turn]).optimize();
+            if (isCorner(base)) java.util.Arrays.fill(SEAT_SHAPES[base], Shapes.or(deck, cornerPad).optimize());
+            else for (int turn = 0; turn < 4; turn++) SEAT_SHAPES[base][turn] = Shapes.or(deck, pads[turn]).optimize();
             for (int joined = 0; joined < 16; joined++) {
                 if ((joined & ~base) != 0) continue;
-                VoxelShape planter = Shapes.or(deck, footprint(joined, 1.6, 7.5, 12.1)).optimize();
+                VoxelShape planter = Shapes.or(deck, rims[joined]).optimize();
                 PLANTER_COLLISION[base][joined] = planter;
-                PLANTER_OUTLINE[base][joined] = Shapes.or(planter, box(1.3,12.1,1.3,14.7,20.6,14.7)).optimize();
+                PLANTER_OUTLINE[base][joined] = Shapes.or(planter, foliage).optimize();
             }
         }
     }

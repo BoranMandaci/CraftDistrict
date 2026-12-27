@@ -2,7 +2,7 @@
   "multipart": [
     {
       "when": {
-        "facing": "north"
+        "facing": "north|south"
       },
       "apply": {
         "model": "craftdistrict:block/office/conference_table_center_core_z"
@@ -19,7 +19,7 @@
     },
     {
       "when": {
-        "facing": "east"
+        "facing": "east|west"
       },
       "apply": {
         "model": "craftdistrict:block/office/conference_table_center_core_x"
@@ -39,24 +39,8 @@
         "facing": "south"
       },
       "apply": {
-        "model": "craftdistrict:block/office/conference_table_center_core_z"
-      }
-    },
-    {
-      "when": {
-        "facing": "south"
-      },
-      "apply": {
         "model": "craftdistrict:block/office/conference_table_center_insert",
         "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west"
-      },
-      "apply": {
-        "model": "craftdistrict:block/office/conference_table_center_core_x"
       }
     },
     {

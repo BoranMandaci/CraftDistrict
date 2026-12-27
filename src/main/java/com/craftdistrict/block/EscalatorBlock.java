@@ -268,12 +268,13 @@ public final class EscalatorBlock extends StairBlock {
         int topY = Mth.floor(feet.minY - 1e-5), bottomY = Mth.floor(feet.minY - maxGap - 1e-5);
         BlockPos best = null;
         double bestGap = Double.POSITIVE_INFINITY;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int y = topY; y >= bottomY; y--) {
             for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
-                BlockPos pos = new BlockPos(x, y, z);
-                if (!level.hasChunkAt(pos)) continue;
-                double gap = ridingGap(level, pos, feet, maxGap);
-                if (gap < bestGap) { best = pos; bestGap = gap; }
+                cursor.set(x, y, z);
+                if (!level.hasChunkAt(cursor)) continue;
+                double gap = ridingGap(level, cursor, feet, maxGap);
+                if (gap < bestGap) { best = cursor.immutable(); bestGap = gap; }
             }
         }
         return best;

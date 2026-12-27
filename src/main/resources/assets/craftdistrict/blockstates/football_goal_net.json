@@ -38,11 +38,22 @@
     },
     {
       "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "trimmed"
+        "OR": [
+          {
+            "axis": "z",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "false|trimmed|true",
+            "top_right": "trimmed"
+          },
+          {
+            "axis": "z",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom"
@@ -54,7 +65,7 @@
         "bottom_left": "false|true",
         "bottom_right": "trimmed",
         "top_left": "trimmed",
-        "top_right": "trimmed"
+        "top_right": "false|trimmed|true"
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left"
@@ -65,7 +76,7 @@
         "axis": "z",
         "bottom_left": "trimmed",
         "bottom_right": "false|true",
-        "top_left": "trimmed",
+        "top_left": "false|trimmed|true",
         "top_right": "trimmed"
       },
       "apply": {
@@ -74,11 +85,22 @@
     },
     {
       "when": {
-        "axis": "z",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "false|true"
+        "OR": [
+          {
+            "axis": "z",
+            "bottom_left": "false|trimmed|true",
+            "bottom_right": "trimmed",
+            "top_left": "false|true",
+            "top_right": "false|true"
+          },
+          {
+            "axis": "z",
+            "bottom_left": "trimmed",
+            "bottom_right": "false|true",
+            "top_left": "false|true",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top"
@@ -86,11 +108,22 @@
     },
     {
       "when": {
-        "axis": "z",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "trimmed"
+        "OR": [
+          {
+            "axis": "z",
+            "bottom_left": "trimmed",
+            "bottom_right": "false|trimmed|true",
+            "top_left": "false|true",
+            "top_right": "trimmed"
+          },
+          {
+            "axis": "z",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "false|true",
+            "top_right": "trimmed"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top_left"
@@ -98,122 +131,25 @@
     },
     {
       "when": {
-        "axis": "z",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
+        "OR": [
+          {
+            "axis": "z",
+            "bottom_left": "false|trimmed|true",
+            "bottom_right": "trimmed",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          },
+          {
+            "axis": "z",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top_right"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_right"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_left"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_left"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_right"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_right"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top"
       }
     },
     {
@@ -226,18 +162,6 @@
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left"
-      }
-    },
-    {
-      "when": {
-        "axis": "z",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top"
       }
     },
     {
@@ -461,11 +385,22 @@
     },
     {
       "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "trimmed"
+        "OR": [
+          {
+            "axis": "x",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "false|trimmed|true",
+            "top_right": "trimmed"
+          },
+          {
+            "axis": "x",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom",
@@ -478,7 +413,7 @@
         "bottom_left": "false|true",
         "bottom_right": "trimmed",
         "top_left": "trimmed",
-        "top_right": "trimmed"
+        "top_right": "false|trimmed|true"
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left",
@@ -490,7 +425,7 @@
         "axis": "x",
         "bottom_left": "trimmed",
         "bottom_right": "false|true",
-        "top_left": "trimmed",
+        "top_left": "false|trimmed|true",
         "top_right": "trimmed"
       },
       "apply": {
@@ -500,11 +435,22 @@
     },
     {
       "when": {
-        "axis": "x",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "false|true"
+        "OR": [
+          {
+            "axis": "x",
+            "bottom_left": "false|trimmed|true",
+            "bottom_right": "trimmed",
+            "top_left": "false|true",
+            "top_right": "false|true"
+          },
+          {
+            "axis": "x",
+            "bottom_left": "trimmed",
+            "bottom_right": "false|true",
+            "top_left": "false|true",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top",
@@ -513,11 +459,22 @@
     },
     {
       "when": {
-        "axis": "x",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "trimmed"
+        "OR": [
+          {
+            "axis": "x",
+            "bottom_left": "trimmed",
+            "bottom_right": "false|trimmed|true",
+            "top_left": "false|true",
+            "top_right": "trimmed"
+          },
+          {
+            "axis": "x",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "false|true",
+            "top_right": "trimmed"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top_left",
@@ -526,131 +483,25 @@
     },
     {
       "when": {
-        "axis": "x",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
+        "OR": [
+          {
+            "axis": "x",
+            "bottom_left": "false|trimmed|true",
+            "bottom_right": "trimmed",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          },
+          {
+            "axis": "x",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top_right",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_right",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_left",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_left",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_right",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_right",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top",
         "y": 90
       }
     },
@@ -664,19 +515,6 @@
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "x",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top",
         "y": 90
       }
     },
@@ -918,11 +756,22 @@
     },
     {
       "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "trimmed"
+        "OR": [
+          {
+            "axis": "y",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "false|trimmed|true",
+            "top_right": "trimmed"
+          },
+          {
+            "axis": "y",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom",
@@ -935,7 +784,7 @@
         "bottom_left": "false|true",
         "bottom_right": "trimmed",
         "top_left": "trimmed",
-        "top_right": "trimmed"
+        "top_right": "false|trimmed|true"
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left",
@@ -947,7 +796,7 @@
         "axis": "y",
         "bottom_left": "trimmed",
         "bottom_right": "false|true",
-        "top_left": "trimmed",
+        "top_left": "false|trimmed|true",
         "top_right": "trimmed"
       },
       "apply": {
@@ -957,11 +806,22 @@
     },
     {
       "when": {
-        "axis": "y",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "false|true"
+        "OR": [
+          {
+            "axis": "y",
+            "bottom_left": "false|trimmed|true",
+            "bottom_right": "trimmed",
+            "top_left": "false|true",
+            "top_right": "false|true"
+          },
+          {
+            "axis": "y",
+            "bottom_left": "trimmed",
+            "bottom_right": "false|true",
+            "top_left": "false|true",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top",
@@ -970,11 +830,22 @@
     },
     {
       "when": {
-        "axis": "y",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "trimmed"
+        "OR": [
+          {
+            "axis": "y",
+            "bottom_left": "trimmed",
+            "bottom_right": "false|trimmed|true",
+            "top_left": "false|true",
+            "top_right": "trimmed"
+          },
+          {
+            "axis": "y",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "false|true",
+            "top_right": "trimmed"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top_left",
@@ -983,131 +854,25 @@
     },
     {
       "when": {
-        "axis": "y",
-        "bottom_left": "trimmed",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
+        "OR": [
+          {
+            "axis": "y",
+            "bottom_left": "false|trimmed|true",
+            "bottom_right": "trimmed",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          },
+          {
+            "axis": "y",
+            "bottom_left": "false|true",
+            "bottom_right": "false|true",
+            "top_left": "trimmed",
+            "top_right": "false|true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_top_right",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_right",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_left",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "trimmed"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_left",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_right",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_bottom",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "false|true",
-        "top_left": "trimmed",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top_right",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "false|true",
-        "bottom_right": "trimmed",
-        "top_left": "false|true",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top",
         "x": 90
       }
     },
@@ -1121,19 +886,6 @@
       },
       "apply": {
         "model": "craftdistrict:block/sports/football_goal_net_panel_bottom_left",
-        "x": 90
-      }
-    },
-    {
-      "when": {
-        "axis": "y",
-        "bottom_left": "trimmed",
-        "bottom_right": "false|true",
-        "top_left": "false|true",
-        "top_right": "false|true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/sports/football_goal_net_panel_top",
         "x": 90
       }
     },

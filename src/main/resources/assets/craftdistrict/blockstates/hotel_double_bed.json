@@ -2,9 +2,18 @@
   "multipart": [
     {
       "when": {
-        "facing": "north",
-        "part": "0",
-        "foot_origin": "false"
+        "OR": [
+          {
+            "facing": "north",
+            "part": "0",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "north",
+            "part": "2",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_0",
@@ -13,9 +22,18 @@
     },
     {
       "when": {
-        "facing": "east",
-        "part": "0",
-        "foot_origin": "false"
+        "OR": [
+          {
+            "facing": "east",
+            "part": "0",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "east",
+            "part": "2",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_0",
@@ -24,9 +42,18 @@
     },
     {
       "when": {
-        "facing": "south",
-        "part": "0",
-        "foot_origin": "false"
+        "OR": [
+          {
+            "facing": "south",
+            "part": "0",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "south",
+            "part": "2",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_0",
@@ -35,273 +62,18 @@
     },
     {
       "when": {
-        "facing": "west",
-        "part": "0",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_0",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "1",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_1",
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "1",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_1",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "1",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_1",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "1",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_1",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "2",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "2",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "2",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "2",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "3",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "3",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "3",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "3",
-        "foot_origin": "false"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "0",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "0",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "0",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "0",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "1",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "1",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "1",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "1",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north",
-        "part": "2",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_0",
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "facing": "east",
-        "part": "2",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_0",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "facing": "south",
-        "part": "2",
-        "foot_origin": "true"
-      },
-      "apply": {
-        "model": "craftdistrict:block/hotel/hotel_double_bed_0",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "facing": "west",
-        "part": "2",
-        "foot_origin": "true"
+        "OR": [
+          {
+            "facing": "west",
+            "part": "0",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "west",
+            "part": "2",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_0",
@@ -310,9 +82,18 @@
     },
     {
       "when": {
-        "facing": "north",
-        "part": "3",
-        "foot_origin": "true"
+        "OR": [
+          {
+            "facing": "north",
+            "part": "1",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "north",
+            "part": "3",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_1",
@@ -321,9 +102,18 @@
     },
     {
       "when": {
-        "facing": "east",
-        "part": "3",
-        "foot_origin": "true"
+        "OR": [
+          {
+            "facing": "east",
+            "part": "1",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "east",
+            "part": "3",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_1",
@@ -332,9 +122,18 @@
     },
     {
       "when": {
-        "facing": "south",
-        "part": "3",
-        "foot_origin": "true"
+        "OR": [
+          {
+            "facing": "south",
+            "part": "1",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "south",
+            "part": "3",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_1",
@@ -343,12 +142,181 @@
     },
     {
       "when": {
-        "facing": "west",
-        "part": "3",
-        "foot_origin": "true"
+        "OR": [
+          {
+            "facing": "west",
+            "part": "1",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "west",
+            "part": "3",
+            "foot_origin": "true"
+          }
+        ]
       },
       "apply": {
         "model": "craftdistrict:block/hotel/hotel_double_bed_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "part": "2",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "north",
+            "part": "0",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "part": "2",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "east",
+            "part": "0",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "part": "2",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "south",
+            "part": "0",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "part": "2",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "west",
+            "part": "0",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "north",
+            "part": "3",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "north",
+            "part": "1",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "east",
+            "part": "3",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "east",
+            "part": "1",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "south",
+            "part": "3",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "south",
+            "part": "1",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "facing": "west",
+            "part": "3",
+            "foot_origin": "false"
+          },
+          {
+            "facing": "west",
+            "part": "1",
+            "foot_origin": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/hotel/hotel_double_bed_3",
         "y": 270
       }
     }

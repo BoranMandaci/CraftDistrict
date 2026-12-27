@@ -62,6 +62,11 @@ public class RestaurantKitchenBlock extends CashRegisterBlock {
     static VoxelShape[] rotations(VoxelShape north) {
         VoxelShape[] result = new VoxelShape[4];
         result[0] = north.optimize();
+        // Empty and canonical full-cube shapes are invariant under horizontal rotation.
+        if (result[0].isEmpty() || result[0] == Shapes.block()) {
+            java.util.Arrays.fill(result, result[0]);
+            return result;
+        }
         for (int turn = 1; turn < 4; turn++) {
             VoxelShape next = Shapes.empty();
             for (AABB box : result[turn - 1].toAabbs()) {
