@@ -64,6 +64,45 @@ public final class MallDisplayBlock extends GameFixtureBlock {
     @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
     //?}
 
+    /** Legacy primary/secondary cells remain valid; new racks occupy a full 2x2x2 footprint. */
+    public static final class RoundRack extends GameFixtureBlock {
+        private static final IntegerProperty PART = IntegerProperty.create("part", 0, 8);
+        private static final GameFixtureShapes.Layout EXPANDED = packed(2, 2, 2, Shapes.or(
+                box(7.8, 0, 7.8, 24.2, 1.08, 24.2), box(15.016, 1.08, 15.016, 16.984, 6.57, 16.984),
+                box(4.11, 6.57, 7.8, 27.89, 21.384, 24.2), box(7.8, 6.57, 4.11, 24.2, 21.384, 27.89),
+                box(7.8, 21.384, 7.8, 24.2, 24.66, 24.2)), Shapes.empty());
+
+        public RoundRack(Properties properties) { super(Design.ROUND_RACK.layout, properties); }
+
+        @Override protected void addPartProperties(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+            super.addPartProperties(builder);
+            builder.add(PART);
+        }
+
+        @Override protected GameFixtureShapes.Layout layout(BlockState state) {
+            return state.getValue(PART) == 0 ? super.layout(state) : EXPANDED;
+        }
+
+        @Override protected int partIndex(BlockState state) {
+            int part = state.getValue(PART);
+            return part == 0 ? super.partIndex(state) : part - 1;
+        }
+
+        @Override protected BlockState stateForPart(BlockState state, int index) {
+            return super.stateForPart(state, index).setValue(PART, state.getValue(PART) == 0 ? 0 : index + 1);
+        }
+
+        @Override protected BlockState getPlacementState(net.minecraft.world.item.context.BlockPlaceContext context) {
+            BlockState state = super.getPlacementState(context);
+            return state == null ? null : state.setValue(PART, 1);
+        }
+
+        //? if >=1.21 {
+        public static final MapCodec<RoundRack> CODEC = simpleCodec(RoundRack::new);
+        @Override protected MapCodec<? extends HorizontalDirectionalBlock> codec() { return CODEC; }
+        //?}
+    }
+
     public static class Wide extends GameFixtureBlock.Indexed {
         private static final IntegerProperty PART = IntegerProperty.create("part", 0, 3);
         public enum Design implements StringRepresentable {

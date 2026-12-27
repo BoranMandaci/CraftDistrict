@@ -33,15 +33,25 @@ public final class OfficeTurnstileSideBarrierBlock extends CashRegisterBlock {
     private static final VoxelShape[] STANDALONE = RestaurantKitchenBlock.rotations(Shapes.or(POST,
             rails(1, 7.25, 6.5, 8.75), rails(9.5, 7.25, 15, 8.75)));
     private static final VoxelShape[] CONNECTED = new VoxelShape[1 << SIDES.length];
+    private static final VoxelShape COLLISION_POST = box(5.75, 0, 5.75, 10.25, 24, 10.25);
+    private static final VoxelShape[] COLLISION_STANDALONE = RestaurantKitchenBlock.rotations(Shapes.or(COLLISION_POST,
+            barrierCollision(1, 7.25, 6.5, 8.75), barrierCollision(9.5, 7.25, 15, 8.75)));
+    private static final VoxelShape[] COLLISION_CONNECTED = new VoxelShape[1 << SIDES.length];
 
     static {
         VoxelShape[] arms = RestaurantKitchenBlock.rotations(rails(7.25, 0, 8.75, 6.5));
+        VoxelShape[] collisionArms = RestaurantKitchenBlock.rotations(barrierCollision(7.25, 0, 8.75, 6.5));
         for (int mask = 1; mask < CONNECTED.length; mask++) {
             VoxelShape shape = POST;
+            VoxelShape collision = COLLISION_POST;
             for (int edge = 0; edge < SIDES.length; edge++) {
-                if ((mask & (1 << edge)) != 0) shape = Shapes.or(shape, arms[edge]);
+                if ((mask & (1 << edge)) != 0) {
+                    shape = Shapes.or(shape, arms[edge]);
+                    collision = Shapes.or(collision, collisionArms[edge]);
+                }
             }
             CONNECTED[mask] = shape.optimize();
+            COLLISION_CONNECTED[mask] = collision.optimize();
         }
     }
 
@@ -54,6 +64,11 @@ public final class OfficeTurnstileSideBarrierBlock extends CashRegisterBlock {
 
     static VoxelShape rails(double minX, double minZ, double maxX, double maxZ) {
         return Shapes.or(box(minX, 5.25, minZ, maxX, 6.75, maxZ), box(minX, 11.5, minZ, maxX, 13, maxZ));
+    }
+
+    /** Fence-height collision prevents jumping over the connected security lane. */
+    static VoxelShape barrierCollision(double minX, double minZ, double maxX, double maxZ) {
+        return box(minX, 0, minZ, maxX, 24, maxZ);
     }
 
     private static BooleanProperty connection(Direction side) {
@@ -101,12 +116,22 @@ public final class OfficeTurnstileSideBarrierBlock extends CashRegisterBlock {
         return result;
     }
 
-    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    private static int connectionMask(BlockState state) {
         int mask = 0;
         for (int edge = 0; edge < CONNECTIONS.length; edge++) {
             if (state.getValue(CONNECTIONS[edge])) mask |= 1 << edge;
         }
+        return mask;
+    }
+
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        int mask = connectionMask(state);
         return mask != 0 ? CONNECTED[mask] : STANDALONE[RestaurantKitchenBlock.turn(state)];
+    }
+
+    @Override public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        int mask = connectionMask(state);
+        return mask != 0 ? COLLISION_CONNECTED[mask] : COLLISION_STANDALONE[RestaurantKitchenBlock.turn(state)];
     }
 
     //? if >=1.21 {

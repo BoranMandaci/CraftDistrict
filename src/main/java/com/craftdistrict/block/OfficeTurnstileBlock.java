@@ -27,24 +27,27 @@ public final class OfficeTurnstileBlock extends OfficeTurnstileFixtureBlock impl
     //? if >=1.21 {
     public static final MapCodec<OfficeTurnstileBlock> CODEC = simpleCodec(OfficeTurnstileBlock::new);
     //?}
-    public static final double HUB_X = 6.875 / 16, HUB_Y = 9.625 / 16, HUB_Z = .5;
+    public static final double HUB_X = 4.875 / 16, HUB_Y = 9.625 / 16, HUB_Z = .5;
+    private static final double ARM_LENGTH = 9.5;
     public static final float AXLE_X = .8F, AXLE_Y = -.6F;
     public static final int APPROACH_LOOKAHEAD = 2;
     private static final double MAX_APPROACH_CLEARANCE = .25, SERVER_POSITION_TOLERANCE = .125, CONTACT_TOLERANCE = .025;
     private static final double ARM_THICKNESS = .375 / 16;
     private static final VoxelShape PEDESTAL = Shapes.or(
-            box(1, 0, 2.5, 5.5, 1, 13.5), box(1, 1, 3, 5.5, 15, 13),
-            box(1, 15, 3.25, 5.5, 15.5, 12.75), box(1.625, 15.5, 4, 4.875, 15.75, 7),
-            box(2, 15.5, 10, 4.5, 15.625, 10.5));
-    private static final VoxelShape BEARING = Shapes.or(box(5.5, 8.5, 7, 6.5, 10.75, 9),
-            box(6.5, 8.75, 7.125, 7.25, 10.5, 8.875));
-    private static final VoxelShape WAIST_BAR = box(7.25, 9.25, 7.625, 14.5, 10, 8.375);
+            box(.5, 0, 2.5, 3.5, 1, 13.5), box(.5, 1, 3, 3.5, 15, 13),
+            box(.5, 15, 3.25, 3.5, 15.5, 12.75), box(.916667, 15.5, 4, 3.083333, 15.75, 7),
+            box(1.166667, 15.5, 10, 2.833333, 15.625, 10.5));
+    private static final VoxelShape BEARING = Shapes.or(box(3.5, 8.5, 7, 4.5, 10.75, 9),
+            box(4.5, 8.75, 7.125, 5.25, 10.5, 8.875));
+    private static final VoxelShape WAIST_BAR = box(5.25, 9.25, 7.625, 4.875 + ARM_LENGTH, 10, 8.375);
     private static final double WAIST_BAR_TOP = WAIST_BAR.max(Direction.Axis.Y);
     private static final VoxelShape RESTING_GATE = Shapes.or(BEARING, WAIST_BAR);
-    private static final VoxelShape RAIL_MOUNT = OfficeTurnstileSideBarrierBlock.rails(0, 7.25, 1, 8.75);
-    private static final VoxelShape[][] BODY = mountedShapes(PEDESTAL, RAIL_MOUNT);
-    private static final VoxelShape[][] BLOCKED = mountedShapes(Shapes.or(PEDESTAL, RESTING_GATE), RAIL_MOUNT);
-    private static final VoxelShape[][] WALKING_BLOCKED = mountedShapes(closedWalkingShape(), RAIL_MOUNT);
+    private static final VoxelShape RAIL_MOUNT = OfficeTurnstileSideBarrierBlock.rails(0, 7.25, .5, 8.75);
+    private static final VoxelShape COLLISION_PEDESTAL = box(.5, 0, 2.5, 3.5, 24, 13.5);
+    private static final VoxelShape COLLISION_MOUNT = OfficeTurnstileSideBarrierBlock.barrierCollision(0, 7.25, .5, 8.75);
+    private static final VoxelShape[][] BODY = mountedShapes(COLLISION_PEDESTAL, COLLISION_MOUNT);
+    private static final VoxelShape[][] BLOCKED = mountedShapes(Shapes.or(COLLISION_PEDESTAL, RESTING_GATE), COLLISION_MOUNT);
+    private static final VoxelShape[][] WALKING_BLOCKED = mountedShapes(closedWalkingShape(), COLLISION_MOUNT);
     private static final VoxelShape[][] OUTLINE = mountedShapes(restingOutline(), RAIL_MOUNT);
     private static final AABB[] BAR_BOUNDS = new AABB[4];
 
@@ -58,10 +61,10 @@ public final class OfficeTurnstileBlock extends OfficeTurnstileFixtureBlock impl
     @Override Direction barrierSide(BlockState state) { return state.getValue(FACING).getCounterClockWise(); }
 
     private static VoxelShape closedWalkingShape() {
-        VoxelShape shape = PEDESTAL;
+        VoxelShape shape = COLLISION_PEDESTAL;
         // A closed gate stops forward movement without giving vanilla a step-height ledge.
         for (AABB part : RESTING_GATE.toAabbs()) {
-            shape = Shapes.or(shape, Shapes.box(part.minX, part.minY, part.minZ, part.maxX, 1.25, part.maxZ));
+            shape = Shapes.or(shape, Shapes.box(part.minX, part.minY, part.minZ, part.maxX, 1.5, part.maxZ));
         }
         return shape;
     }
@@ -74,10 +77,10 @@ public final class OfficeTurnstileBlock extends OfficeTurnstileFixtureBlock impl
         double z = -AXLE_Y * Math.sqrt(3) / 2;
         for (int side : new int[]{-1, 1}) {
             for (int segment = 0; segment < 4; segment++) {
-                double a = .375 + 7.25 * segment / 4, b = a + 7.25 / 4;
+                double a = .375 + (ARM_LENGTH - .375) * segment / 4, b = a + (ARM_LENGTH - .375) / 4;
                 double z1 = 8 + side * z * a, z2 = 8 + side * z * b;
-                shape = Shapes.or(shape, box(6.875 + x * a - .4, 9.625 + y * b - .4, Math.min(z1, z2) - .4,
-                        6.875 + x * b + .4, 9.625 + y * a + .4, Math.max(z1, z2) + .4));
+                shape = Shapes.or(shape, box(4.875 + x * a - .4, 9.625 + y * b - .4, Math.min(z1, z2) - .4,
+                        4.875 + x * b + .4, 9.625 + y * a + .4, Math.max(z1, z2) + .4));
             }
         }
         return shape;
@@ -93,8 +96,6 @@ public final class OfficeTurnstileBlock extends OfficeTurnstileFixtureBlock impl
 
     @Override public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (context instanceof EntityCollisionContext entity && entity.getEntity() instanceof Player player) {
-            // Above the real bar there is no extended surface to land on.
-            if (player.getBoundingBox().minY >= pos.getY() + WAIST_BAR_TOP) return fixtureShape(BODY, state);
             // A player straddling a returning bar can leave in either direction.
             // The shallow bearing is also cleared during passage so a row has a usable shoulder width.
             if (overlapsBar(state, pos, player)
@@ -128,7 +129,7 @@ public final class OfficeTurnstileBlock extends OfficeTurnstileFixtureBlock impl
 
     private static boolean nearLane(BlockPos pos, Player player, double across) {
         var box = player.getBoundingBox();
-        return across >= 5.5 / 16 + player.getBbWidth() * .5 - CONTACT_TOLERANCE && across < 1
+        return across >= 3.5 / 16 + player.getBbWidth() * .5 - CONTACT_TOLERANCE && across < 1
                 && box.maxY > pos.getY() + 9.25 / 16 && box.minY < pos.getY() + WAIST_BAR_TOP;
     }
 
@@ -156,7 +157,7 @@ public final class OfficeTurnstileBlock extends OfficeTurnstileFixtureBlock impl
         double radius = player.getBbWidth() * .5;
         // Near the cabinet the bearing is the first surface the player reaches.
         double innerEdge = across - radius;
-        double contact = innerEdge < 6.5 / 16 ? 1 / 16.0 : innerEdge < 7.25 / 16 ? .875 / 16 : ARM_THICKNESS;
+        double contact = innerEdge < 4.5 / 16 ? 1 / 16.0 : innerEdge < 5.25 / 16 ? .875 / 16 : ARM_THICKNESS;
         double clearance = Math.abs(offset) - radius - contact;
         // A movement update may reach the server just after the push request.
         double reach = movement == null ? MAX_APPROACH_CLEARANCE + SERVER_POSITION_TOLERANCE : MAX_APPROACH_CLEARANCE;

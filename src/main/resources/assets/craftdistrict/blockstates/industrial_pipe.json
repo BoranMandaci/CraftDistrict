@@ -185,10 +185,21 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "smooth": "0|1|2|3|8|9|10|11"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "smooth": "4|5|6|7|12|13|14|15"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_smooth_south",
+        "y": 180
       }
     },
     {
@@ -219,10 +230,20 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "smooth": "0|2|4|6|8|10|12|14"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "smooth": "1|3|5|7|9|11|13|15"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_smooth_south"
       }
     },
     {
@@ -253,10 +274,21 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "smooth": "0|1|4|5|8|9|12|13"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "smooth": "2|3|6|7|10|11|14|15"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_smooth_south",
+        "y": 90
       }
     },
     {
@@ -287,10 +319,21 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "smooth": "0|1|2|3|4|5|6|7"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "smooth": "8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_arm_smooth_south",
+        "y": 270
       }
     },
     {

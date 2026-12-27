@@ -66,6 +66,8 @@ public abstract class OfficeTurnstileFixtureBlock extends CashRegisterBlock {
         private static final VoxelShape[][] SHAPES = mountedShapes(Shapes.or(box(1, 0, 2.5, 4, 1, 13.5),
                 box(1.25, 1, 3, 3.75, 15, 13), box(1.25, 15, 3.25, 3.75, 15.5, 12.75)),
                 OfficeTurnstileSideBarrierBlock.rails(3.75, 7.25, 16, 8.75));
+        private static final VoxelShape[][] COLLISION = mountedShapes(box(1, 0, 2.5, 4, 24, 13.5),
+                OfficeTurnstileSideBarrierBlock.barrierCollision(3.75, 7.25, 16, 8.75));
 
         public EndPost(Properties properties) { super(properties); }
 
@@ -73,6 +75,10 @@ public abstract class OfficeTurnstileFixtureBlock extends CashRegisterBlock {
 
         @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return fixtureShape(SHAPES, state);
+        }
+
+        @Override public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return fixtureShape(COLLISION, state);
         }
 
         //? if >=1.21 {

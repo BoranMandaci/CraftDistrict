@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -33,6 +34,8 @@ import static net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION;
 public final class IndustrialPipeBlock extends Block {
     private static final Direction[] SIDES = Direction.values();
     private static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
+    // Four horizontal ends may join the back of a fitting without a flange.
+    private static final IntegerProperty SMOOTH = IntegerProperty.create("smooth", 0, 15);
     private static final BooleanProperty[] PORT_PROPERTIES = new BooleanProperty[SIDES.length];
     private static final int[] AXIS_PORTS = new int[Direction.Axis.values().length];
     static {
@@ -46,13 +49,13 @@ public final class IndustrialPipeBlock extends Block {
 
     public IndustrialPipeBlock(Properties properties) {
         super(properties);
-        BlockState state = defaultBlockState().setValue(AXIS, Direction.Axis.Y).setValue(PipeMount.PROPERTY, PipeMount.NONE);
+        BlockState state = defaultBlockState().setValue(AXIS, Direction.Axis.Y).setValue(PipeMount.PROPERTY, PipeMount.NONE).setValue(SMOOTH, 0);
         for (var property : PROPERTY_BY_DIRECTION.values()) state = state.setValue(property, false);
         registerDefaultState(state);
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AXIS, PipeMount.PROPERTY);
+        builder.add(AXIS, PipeMount.PROPERTY, SMOOTH);
         for (Direction side : SIDES) builder.add(PROPERTY_BY_DIRECTION.get(side));
     }
 
@@ -62,21 +65,33 @@ public final class IndustrialPipeBlock extends Block {
         BlockState state = defaultBlockState().setValue(AXIS, context.getClickedFace().getAxis());
         for (Direction side : SIDES) {
             BlockPos other = pos.relative(side);
-            state = state.setValue(PROPERTY_BY_DIRECTION.get(side),
-                    level.hasChunkAt(other) && connects(level.getBlockState(other), side.getOpposite()));
+            if (level.hasChunkAt(other)) state = withConnection(state, side, level.getBlockState(other));
         }
         return withMount(state, level, pos, null, null);
     }
 
     @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                             LevelAccessor level, BlockPos pos, BlockPos otherPos) {
-        return withMount(state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(neighbor, side.getOpposite())),
+        return withMount(withConnection(state, side, neighbor),
                 level, pos, side, neighbor);
+    }
+
+    private BlockState withConnection(BlockState state, Direction side, BlockState neighbor) {
+        Direction port = side.getOpposite();
+        state = state.setValue(PROPERTY_BY_DIRECTION.get(side), connects(neighbor, port));
+        if (side.getAxis().isHorizontal()) {
+            int bit = 1 << side.get2DDataValue();
+            boolean smooth = neighbor.getBlock() instanceof Fitting && Fitting.rearPort(neighbor) == port;
+            int mask = state.getValue(SMOOTH);
+            state = state.setValue(SMOOTH, smooth ? mask | bit : mask & ~bit);
+        }
+        return state;
     }
 
     private boolean connects(BlockState neighbor, Direction port) {
         return neighbor.is(this)
-                || neighbor.getBlock() instanceof Fitting && neighbor.getValue(AXIS) == port.getAxis()
+                || neighbor.getBlock() instanceof Fitting && (neighbor.getValue(AXIS) == port.getAxis()
+                        || Fitting.rearPort(neighbor) == port)
                 || neighbor.getBlock() instanceof FactoryFixtureBlock fixture && fixture.hasPipePort(neighbor, port);
     }
 
@@ -91,11 +106,14 @@ public final class IndustrialPipeBlock extends Block {
     private static BlockState transform(BlockState state, UnaryOperator<Direction> transform) {
         Direction axis = Direction.fromAxisAndDirection(state.getValue(AXIS), Direction.AxisDirection.POSITIVE);
         BlockState result = state.setValue(AXIS, transform.apply(axis).getAxis());
+        int smooth = 0;
         for (Direction side : SIDES) {
             result = result.setValue(PROPERTY_BY_DIRECTION.get(transform.apply(side)),
                     state.getValue(PROPERTY_BY_DIRECTION.get(side)));
+            if (side.getAxis().isHorizontal() && (state.getValue(SMOOTH) & 1 << side.get2DDataValue()) != 0)
+                smooth |= 1 << transform.apply(side).get2DDataValue();
         }
-        return PipeMount.rotate(state, result, transform);
+        return PipeMount.rotate(state, result.setValue(SMOOTH, smooth), transform);
     }
 
     private static int ports(Direction.Axis axis) {
@@ -118,6 +136,8 @@ public final class IndustrialPipeBlock extends Block {
     private static BlockState withMount(BlockState state, LevelReader level, BlockPos pos,
                                         Direction changed, BlockState neighbor) {
         int ports = state.getBlock() instanceof IndustrialPipeBlock ? pipePorts(state) : ports(state.getValue(AXIS));
+        if (state.getBlock() instanceof Fitting && state.getValue(Fitting.REAR))
+            ports |= 1 << Fitting.rearPort(state).ordinal();
         return state.setValue(PipeMount.PROPERTY, PipeMount.choose(state, level, pos, ports, changed, neighbor));
     }
 
@@ -181,6 +201,10 @@ public final class IndustrialPipeBlock extends Block {
     //?}
 
     public static class Fitting extends RotatedPillarBlock {
+        protected static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+        private static final BooleanProperty REAR = BooleanProperty.create("rear");
+        private static final VoxelShape[] REAR_CONNECTOR = RestaurantKitchenBlock.rotations(
+                box(6.06, 6.06, 8, 9.94, 9.94, 16));
         private static final VoxelShape HORIZONTAL_TUBE = box(0, 5.7, 5.7, 16, 10.3, 10.3);
         private static final VoxelShape VERTICAL_TUBE = box(5.7, 0, 5.7, 10.3, 16, 10.3);
         private static final VoxelShape[] HORIZONTAL_VALVE = RestaurantKitchenBlock.rotations(Shapes.or(
@@ -194,32 +218,83 @@ public final class IndustrialPipeBlock extends Block {
                 mountShapes(Direction.Axis.Y, VERTICAL_VALVE, Direction.NORTH),
                 mountShapes(Direction.Axis.Z, HORIZONTAL_VALVE[1], null)
         };
+        private static final VoxelShape[][] VERTICAL_VALVE_SHAPES = verticalValveShapes();
+        private static final VoxelShape[][][] REAR_VALVE_SHAPES = rearValveShapes();
+
+        private static VoxelShape[][][] rearValveShapes() {
+            VoxelShape[][][] shapes = new VoxelShape[3][4][];
+            for (Direction.Axis axis : Direction.Axis.values()) {
+                for (int turn = 0; turn < 4; turn++) {
+                    Direction front = Direction.from2DDataValue((turn + 2) & 3);
+                    if (front.getAxis() == axis) continue;
+                    VoxelShape[] base = axis == Direction.Axis.Y ? VERTICAL_VALVE_SHAPES[turn] : VALVE_SHAPES[axis.ordinal()];
+                    shapes[axis.ordinal()][turn] = addRear(base, turn);
+                }
+            }
+            return shapes;
+        }
+
+        static VoxelShape[] addRear(VoxelShape[] base, int turn) {
+            VoxelShape[] result = new VoxelShape[base.length];
+            for (int i = 0; i < base.length; i++) result[i] = Shapes.or(base[i], REAR_CONNECTOR[turn]).optimize();
+            return result;
+        }
+
+        static Direction parallelFacing(Direction.Axis axis, Direction facing) {
+            if (facing.getAxis() != axis) return facing;
+            return axis == Direction.Axis.X ? Direction.NORTH : Direction.EAST;
+        }
+
+        static Direction rearPort(BlockState state) {
+            return parallelFacing(state.getValue(AXIS), state.getValue(FACING)).getOpposite();
+        }
+
+        static BlockState withRear(BlockState state, LevelReader level, BlockPos pos, Direction changed, BlockState neighbor) {
+            Direction rear = rearPort(state);
+            BlockPos other = pos.relative(rear);
+            boolean connected = rear == changed ? neighbor.getBlock() instanceof IndustrialPipeBlock
+                    : level.hasChunkAt(other) && level.getBlockState(other).getBlock() instanceof IndustrialPipeBlock;
+            return withMount(state.setValue(REAR, connected), level, pos, changed, neighbor);
+        }
+
+        private static VoxelShape[][] verticalValveShapes() {
+            VoxelShape[] rotated = RestaurantKitchenBlock.rotations(VERTICAL_VALVE);
+            VoxelShape[][] shapes = new VoxelShape[4][];
+            for (int turn = 0; turn < 4; turn++) {
+                Direction front = Direction.from2DDataValue((turn + 2) & 3);
+                shapes[turn] = mountShapes(Direction.Axis.Y, rotated[turn], front);
+            }
+            return shapes;
+        }
 
         public Fitting(Properties properties) {
             super(properties);
-            registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X).setValue(PipeMount.PROPERTY, PipeMount.NONE));
+            registerDefaultState(defaultBlockState().setValue(AXIS, Direction.Axis.X).setValue(PipeMount.PROPERTY, PipeMount.NONE)
+                    .setValue(FACING, Direction.NORTH).setValue(REAR, false));
         }
 
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             super.createBlockStateDefinition(builder);
-            builder.add(PipeMount.PROPERTY);
+            builder.add(PipeMount.PROPERTY, FACING, REAR);
         }
 
         @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-            return withMount(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos(), null, null);
+            BlockState state = super.getStateForPlacement(context);
+            return withRear(state.setValue(FACING, parallelFacing(state.getValue(AXIS), context.getHorizontalDirection().getOpposite())),
+                    context.getLevel(), context.getClickedPos(), null, null);
         }
 
         @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                                 LevelAccessor level, BlockPos pos, BlockPos otherPos) {
-            return withMount(state, level, pos, side, neighbor);
+            return withRear(state, level, pos, side, neighbor);
         }
 
         @Override public BlockState rotate(BlockState state, Rotation rotation) {
-            return PipeMount.rotate(state, super.rotate(state, rotation), rotation::rotate);
+            return PipeMount.rotate(state, super.rotate(state, rotation).setValue(FACING, rotation.rotate(parallelFacing(state.getValue(AXIS), state.getValue(FACING)))), rotation::rotate);
         }
 
         @Override public BlockState mirror(BlockState state, Mirror mirror) {
-            return PipeMount.rotate(state, state, mirror::mirror);
+            return PipeMount.rotate(state, state.setValue(FACING, mirror.mirror(parallelFacing(state.getValue(AXIS), state.getValue(FACING)))), mirror::mirror);
         }
 
         static VoxelShape[] mountShapes(Direction.Axis axis, VoxelShape base, Direction fittingFront) {
@@ -234,6 +309,15 @@ public final class IndustrialPipeBlock extends Block {
         }
 
         @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            if (state.getValue(REAR)) {
+                Direction.Axis axis = state.getValue(AXIS);
+                int turn = (parallelFacing(axis, state.getValue(FACING)).get2DDataValue() + 2) & 3;
+                return REAR_VALVE_SHAPES[axis.ordinal()][turn][state.getValue(PipeMount.PROPERTY).ordinal()];
+            }
+            if (state.getValue(AXIS) == Direction.Axis.Y) {
+                int turn = (state.getValue(FACING).get2DDataValue() + 2) & 3;
+                return VERTICAL_VALVE_SHAPES[turn][state.getValue(PipeMount.PROPERTY).ordinal()];
+            }
             return VALVE_SHAPES[state.getValue(AXIS).ordinal()][state.getValue(PipeMount.PROPERTY).ordinal()];
         }
 
@@ -248,7 +332,6 @@ public final class IndustrialPipeBlock extends Block {
     }
 
     public static final class Gauge extends Fitting {
-        private static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
         private static final VoxelShape[] HORIZONTAL_GAUGE = RestaurantKitchenBlock.rotations(Shapes.or(
                 box(7.02, 9.56, 7.02, 8.98, 10.25, 8.98),
                 box(4.85, 9.47, 6.7, 11.15, 15.77, 9.3)));
@@ -256,15 +339,19 @@ public final class IndustrialPipeBlock extends Block {
                 box(6.57, 6.57, 4.38, 9.43, 9.43, 6.55),
                 box(4.85, 4.85, 3.2, 11.15, 11.15, 5.83)));
         private static final VoxelShape[][][] GAUGE_SHAPES = gaugeShapes();
+        private static final VoxelShape[][][] REAR_GAUGE_SHAPES = rearGaugeShapes();
+
+        private static VoxelShape[][][] rearGaugeShapes() {
+            VoxelShape[][][] shapes = new VoxelShape[3][4][];
+            for (int axis = 0; axis < shapes.length; axis++)
+                for (int turn = 0; turn < 4; turn++)
+                    if (GAUGE_SHAPES[axis][turn] != null) shapes[axis][turn] = addRear(GAUGE_SHAPES[axis][turn], turn);
+            return shapes;
+        }
 
         public Gauge(Properties properties) {
             super(properties);
             registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
-        }
-
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            super.createBlockStateDefinition(builder);
-            builder.add(FACING);
         }
 
         @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -284,9 +371,8 @@ public final class IndustrialPipeBlock extends Block {
                     }
                 }
             }
-            Direction facing = axis == Direction.Axis.Y ? Direction.NORTH
-                    : parallelFacing(axis, context.getHorizontalDirection().getOpposite());
-            return withMount(defaultBlockState().setValue(AXIS, axis).setValue(FACING, facing), level, pos, null, null);
+            Direction facing = parallelFacing(axis, context.getHorizontalDirection().getOpposite());
+            return withRear(defaultBlockState().setValue(AXIS, axis).setValue(FACING, facing), level, pos, null, null);
         }
 
         private static boolean adjacentPort(LevelReader level, BlockPos pos, Direction.Axis axis) {
@@ -303,11 +389,6 @@ public final class IndustrialPipeBlock extends Block {
             if (state.getBlock() instanceof IndustrialPipeBlock) return (pipePorts(state) & 1 << port.ordinal()) != 0;
             if (state.getBlock() instanceof Fitting) return state.getValue(AXIS) == port.getAxis();
             return state.getBlock() instanceof FactoryFixtureBlock fixture && fixture.hasPipePort(state, port);
-        }
-
-        private static Direction parallelFacing(Direction.Axis axis, Direction facing) {
-            if (facing.getAxis() != axis) return facing;
-            return axis == Direction.Axis.X ? Direction.NORTH : Direction.EAST;
         }
 
         private static VoxelShape[][][] gaugeShapes() {
@@ -336,7 +417,7 @@ public final class IndustrialPipeBlock extends Block {
         @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             Direction.Axis axis = state.getValue(AXIS);
             int turn = (parallelFacing(axis, state.getValue(FACING)).get2DDataValue() + 2) & 3;
-            return GAUGE_SHAPES[axis.ordinal()][turn][state.getValue(PipeMount.PROPERTY).ordinal()];
+            return (state.getValue(Fitting.REAR) ? REAR_GAUGE_SHAPES : GAUGE_SHAPES)[axis.ordinal()][turn][state.getValue(PipeMount.PROPERTY).ordinal()];
         }
 
         //? if >=1.21 {

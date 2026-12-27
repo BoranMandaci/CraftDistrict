@@ -25,7 +25,7 @@ import java.util.List;
 /** The static pedestal stays in the chunk mesh. The inventory model supplies one reusable arm. */
 public final class OfficeTurnstileRenderer implements BlockEntityRenderer<OfficeTurnstileBlockEntity> {
     // The inventory model has a uniform authoring offset relative to the placed hub.
-    private static final double ITEM_HUB_X = 7.125 / 16, ITEM_HUB_Y = 9.75 / 16, ITEM_HUB_Z = 7.921573 / 16;
+    private static final double ITEM_HUB_X = 5.125 / 16, ITEM_HUB_Y = 9.75 / 16, ITEM_HUB_Z = 7.921573 / 16;
     private static final Quaternionf[] FACINGS = new Quaternionf[4];
     private static final Quaternionf ARM_SPACING = axleRotation(120);
     private static final Quaternionf FORWARD_HALF = axleRotation(60), BACKWARD_HALF = axleRotation(-60);
@@ -70,9 +70,9 @@ public final class OfficeTurnstileRenderer implements BlockEntityRenderer<Office
                 float x = Float.intBitsToFloat(vertices[offset]) * 16;
                 float y = Float.intBitsToFloat(vertices[offset + 1]) * 16;
                 float z = Float.intBitsToFloat(vertices[offset + 2]) * 16;
-                inArm &= x >= 7.5 - 1e-4 && x <= 14.75 + 1e-4 && y >= 9.375 - 1e-4 && y <= 10.125 + 1e-4
+                inArm &= x >= 5.5 - 1e-4 && x <= 14.625 + 1e-4 && y >= 9.375 - 1e-4 && y <= 10.125 + 1e-4
                         && z >= 7.546573 - 1e-4 && z <= 8.296573 + 1e-4;
-                reachesTip |= x >= 14.75 - 1e-4;
+                reachesTip |= x >= 14.625 - 1e-4;
             }
             if (inArm && reachesTip) arm.add(quad);
         }

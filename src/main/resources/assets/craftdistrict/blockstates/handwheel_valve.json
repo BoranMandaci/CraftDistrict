@@ -10,10 +10,41 @@
     },
     {
       "when": {
-        "axis": "y"
+        "axis": "y",
+        "facing": "north"
       },
       "apply": {
         "model": "craftdistrict:block/factory/handwheel_valve_vertical"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/handwheel_valve_vertical",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/handwheel_valve_vertical",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/handwheel_valve_vertical",
+        "y": 270
       }
     },
     {
@@ -37,10 +68,21 @@
     {
       "when": {
         "mount": "north",
-        "axis": "y"
+        "axis": "y",
+        "facing": "north"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_support_north_y_fork"
+      }
+    },
+    {
+      "when": {
+        "mount": "north",
+        "axis": "y",
+        "facing": "east|south|west"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_north_y"
       }
     },
     {
@@ -55,7 +97,18 @@
     {
       "when": {
         "mount": "south",
-        "axis": "y"
+        "axis": "y",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_south_y_fork"
+      }
+    },
+    {
+      "when": {
+        "mount": "south",
+        "axis": "y",
+        "facing": "north|east|west"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_support_south_y"
@@ -64,7 +117,18 @@
     {
       "when": {
         "mount": "west",
-        "axis": "y"
+        "axis": "y",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_west_y_fork"
+      }
+    },
+    {
+      "when": {
+        "mount": "west",
+        "axis": "y",
+        "facing": "north|east|south"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_support_west_y"
@@ -82,7 +146,18 @@
     {
       "when": {
         "mount": "east",
-        "axis": "y"
+        "axis": "y",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_support_east_y_fork"
+      }
+    },
+    {
+      "when": {
+        "mount": "east",
+        "axis": "y",
+        "facing": "north|south|west"
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_support_east_y"
@@ -131,6 +206,85 @@
       },
       "apply": {
         "model": "craftdistrict:block/factory/industrial_pipe_support_up_z"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "axis": "y",
+            "facing": "north",
+            "rear": "true"
+          },
+          {
+            "axis": "x",
+            "facing": "north|east|west",
+            "rear": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_fitting_rear"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "axis": "y",
+            "facing": "east",
+            "rear": "true"
+          },
+          {
+            "axis": "z",
+            "facing": "east|north|south",
+            "rear": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_fitting_rear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "axis": "y",
+            "facing": "south",
+            "rear": "true"
+          },
+          {
+            "axis": "x",
+            "facing": "south",
+            "rear": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_fitting_rear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "axis": "y",
+            "facing": "west",
+            "rear": "true"
+          },
+          {
+            "axis": "z",
+            "facing": "west",
+            "rear": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "craftdistrict:block/factory/industrial_pipe_fitting_rear",
+        "y": 270
       }
     }
   ]

@@ -401,8 +401,8 @@ public final class CraftDistrictBlocks {
                 () -> new MassageChairBlock(fixture(SoundType.WOOL)));
         public static final RegistrySupplier<MallDisplayBlock.Wide> CLOTHING_RACK = register("clothing_rack",
                 () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.CLOTHING_RACK, fixture(SoundType.METAL)));
-        public static final RegistrySupplier<MallDisplayBlock> ROUND_CLOTHING_RACK = register("round_clothing_rack",
-                () -> new MallDisplayBlock(MallDisplayBlock.Design.ROUND_RACK, fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MallDisplayBlock.RoundRack> ROUND_CLOTHING_RACK = register("round_clothing_rack",
+                () -> new MallDisplayBlock.RoundRack(fixture(SoundType.METAL)));
         public static final RegistrySupplier<MallDisplayBlock.Wide> FOLDED_CLOTHES_DISPLAY = register("folded_clothes_display",
                 () -> new MallDisplayBlock.Wide(MallDisplayBlock.Wide.Design.FOLDED_CLOTHES, fixture(SoundType.WOOD)));
         public static final RegistrySupplier<MallDisplayBlock> DISPLAY_MANNEQUIN = register("display_mannequin",
