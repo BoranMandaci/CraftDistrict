@@ -116,6 +116,7 @@ public final class DecorationBreakParticles {
         return collections.contains(DecorationCollection.SPORTS) || collections.contains(DecorationCollection.GAME)
                 || collections.contains(DecorationCollection.SCHOOL)
                 || collections.contains(DecorationCollection.FACTORY)
+                || collections.contains(DecorationCollection.MUSIC)
                 || state.is(CraftDistrictBlocks.Mall.ESCALATOR.get())
                 || state.is(CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get())
                 || state.is(CraftDistrictBlocks.Mall.MOVING_WALKWAY.get())

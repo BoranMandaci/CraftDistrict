@@ -10,6 +10,8 @@ public interface SittableBlock {
     default double seatHeight(BlockState state) { return seatHeight(); }
     default double forwardOffset() { return 0; }
     default double forwardOffset(BlockState state) { return forwardOffset(); }
+    /** Positive values shift the seat toward the clockwise side of its facing. */
+    default double lateralOffset(BlockState state) { return 0; }
     default boolean isSittable(BlockState state) { return true; }
     default Direction seatFacing(BlockState state) { return state.getValue(BlockStateProperties.HORIZONTAL_FACING); }
 }

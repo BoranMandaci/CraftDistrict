@@ -823,7 +823,14 @@ public enum DecorationCollection {
             // Entrance and security.
             CraftDistrictBlocks.Supermarket.SECURITY_GATE,
             CraftDistrictBlocks.Police.VISITOR_SECURITY_SCANNER,
-            CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER);
+            CraftDistrictBlocks.Mall.BAGGAGE_XRAY_SCANNER),
+    MUSIC("music", CraftDistrictBlocks.Music.GRAND_PIANO,
+            CraftDistrictBlocks.Music.GRAND_PIANO,
+            CraftDistrictBlocks.Music.UPRIGHT_PIANO,
+            CraftDistrictBlocks.Music.PIANO_BENCH,
+            CraftDistrictBlocks.Music.DRUM_KIT,
+            CraftDistrictBlocks.Music.ELECTRIC_GUITAR,
+            CraftDistrictBlocks.Music.ACOUSTIC_GUITAR);
 
     private final String id;
     private final Supplier<? extends ItemLike> icon;

@@ -79,7 +79,8 @@ public final class CraftDistrictClient {
             LightingColors.init();
             ColorHandlerRegistry.registerItemColors((stack, tint) -> tint == 0 ? AccessCardScreen.cardColor(AccessCardItem.color(stack)) : -1,
                     CraftDistrictItems.ACCESS_CARD.get());
-            RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Mall.ESCALATOR.get(),
+            RenderTypeRegistry.register(RenderType.cutout(), CraftDistrictBlocks.Music.DRUM_KIT.get(),
+                    CraftDistrictBlocks.Music.ELECTRIC_GUITAR.get(), CraftDistrictBlocks.Music.ACOUSTIC_GUITAR.get(), CraftDistrictBlocks.Mall.ESCALATOR.get(),
                     CraftDistrictBlocks.Mall.JEWELRY_DISPLAY.get(), CraftDistrictBlocks.Mall.MOVING_WALKWAY.get(), CraftDistrictBlocks.Mall.GIFT_SHOP_SHELF.get(), CraftDistrictBlocks.Mall.MALL_ISLAND_PLANTER.get(),
                     CraftDistrictBlocks.Mall.ESCALATOR_LANDING.get(), CraftDistrictBlocks.Mall.SHOE_DISPLAY.get(),
                     CraftDistrictBlocks.Mall.EYEWEAR_DISPLAY.get(),

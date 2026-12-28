@@ -56,8 +56,10 @@ public final class Seating {
         }
         Direction facing=block.seatFacing(state);
         double forward=block.forwardOffset(state);
-        double x=pos.getX()+.5+facing.getStepX()*forward;
-        double z=pos.getZ()+.5+facing.getStepZ()*forward;
+        double lateral=block.lateralOffset(state);
+        Direction right=facing.getClockWise();
+        double x=pos.getX()+.5+facing.getStepX()*forward+right.getStepX()*lateral;
+        double z=pos.getZ()+.5+facing.getStepZ()*forward+right.getStepZ()*lateral;
         double top=pos.getY()+block.seatHeight(state);
         AABB headroom=new AABB(x-.25,top+.0625,z-.25,x+.25,top+1.125,z+.25);
         if(!level.noCollision(player,headroom) || SeatEntity.safeExit(level,pos,facing,player)==null) return InteractionResult.FAIL;

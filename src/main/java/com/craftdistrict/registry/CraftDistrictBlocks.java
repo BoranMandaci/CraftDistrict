@@ -184,6 +184,7 @@ import com.craftdistrict.item.EscalatorLandingBlockItem;
 import com.craftdistrict.block.EscalatorBlock;
 import com.craftdistrict.block.EscalatorLandingBlock;
 import com.craftdistrict.block.MallDisplayBlock;
+import com.craftdistrict.block.MusicInstrumentBlock;
 import com.craftdistrict.block.MovingWalkwayBlock;
 import com.craftdistrict.block.WallTelevisionDisplayBlock;
 import com.craftdistrict.block.MassageChairBlock;
@@ -362,6 +363,7 @@ public final class CraftDistrictBlocks {
         School.initialize();
         Factory.initialize();
         Mall.initialize();
+        Music.initialize();
         BLOCKS.register();
     }
 
@@ -385,6 +387,27 @@ public final class CraftDistrictBlocks {
                 ? new EscalatorLandingBlockItem(block.get(), new Item.Properties())
                 : new BlockItem(block.get(), new Item.Properties()));
         return block;
+    }
+
+    public static final class Music {
+        public static final RegistrySupplier<MusicInstrumentBlock> GRAND_PIANO = register("grand_piano",
+                () -> new MusicInstrumentBlock(MusicInstrumentBlock.Design.GRAND_PIANO, fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MusicInstrumentBlock.Upright> UPRIGHT_PIANO = register("upright_piano",
+                () -> new MusicInstrumentBlock.Upright(fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MusicInstrumentBlock.Bench> PIANO_BENCH = register("piano_bench",
+                () -> new MusicInstrumentBlock.Bench(fixture(SoundType.WOOL)));
+        public static final RegistrySupplier<MusicInstrumentBlock.DrumKit> DRUM_KIT = register("drum_kit",
+                () -> new MusicInstrumentBlock.DrumKit(fixture(SoundType.METAL)));
+        public static final RegistrySupplier<MusicInstrumentBlock.Guitar> ELECTRIC_GUITAR = register("electric_guitar",
+                () -> new MusicInstrumentBlock.Guitar(fixture(SoundType.WOOD)));
+        public static final RegistrySupplier<MusicInstrumentBlock.Guitar> ACOUSTIC_GUITAR = register("acoustic_guitar",
+                () -> new MusicInstrumentBlock.Guitar(fixture(SoundType.WOOD)));
+
+        private static BlockBehaviour.Properties fixture(SoundType sound) {
+            return BlockBehaviour.Properties.of().sound(sound).strength(1.4F).noOcclusion().pushReaction(PushReaction.BLOCK);
+        }
+
+        private static void initialize() { }
     }
 
     public static final class Mall {
